@@ -1,96 +1,91 @@
-PRISM — THE UI DIRECTION FOR VOCABX
+FOLIO — THE UI DIRECTION FOR VOCABX
 
-  vocabx-prism.html   standalone. Open it in any browser. No build, no server.
-  prism-body.html     the same page without the <html>/<head> wrapper, which
+  vocabx-folio.html   standalone. Open it in any browser. No build, no server.
+  folio-body.html     the same page without the <html>/<head> wrapper, which
                       is the shape the artifact host publishes.
 
-Edit prism-body.html and rebuild the standalone from it, or the two drift:
+Edit folio-body.html and rebuild the standalone from it, or the two drift:
 
   python3 - <<'PY'
-  body = open('prism-body.html', encoding='utf-8').read()
-  cut = body.index('<!-- ── icons')        # first thing that is not head content
-  open('vocabx-prism.html', 'w', encoding='utf-8').write(
+  body = open('folio-body.html', encoding='utf-8').read()
+  cut = body.index('<!-- body -->')
+  open('vocabx-folio.html', 'w', encoding='utf-8').write(
       '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-      '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+      '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
       + body[:cut].rstrip() + '\n</head>\n<body>\n\n'
-      + body[cut:].rstrip() + '\n</body>\n</html>\n')
+      + body[cut + len('<!-- body -->'):].strip() + '\n</body>\n</html>\n')
   PY
 
-It replaces the two earlier directions, Frost and Voltage. Both are in git
-history if you want them back: Frost at 1a3f1f6, Voltage at 6e2ce9b.
+Earlier directions are in git history: Frost at 1a3f1f6, Voltage at
+6e2ce9b, Prism at b1e7a50.
 
 
 THE IDEA
 
-  White light, split into six. The page is white, and colour appears only
-  where it means something: the six CEFR bands, A1 to C2, each one hue, in
-  spectrum order — green, cyan, blue, violet, magenta, orange.
+  A learner's dictionary bound into a study ledger, set like a professional
+  web app. White page, one sober blue, cool grey neutrals, fine borders, no
+  decoration that does not carry information.
 
-  Because every colour is a level, colour turns into information. A word's
-  chip, a module's range meter, the retention bars, the "your spectrum" bar
-  on Home and the ring around your avatar all draw from the same six, so
-  you can tell how hard something is before you read a word of it. The ring
-  is a chart, not a flourish: each arc is the share of your known words in
-  that band.
+  Serif means a word you are learning. Headwords, examples, synonyms and the
+  word lists are set in Source Serif 4, the way a printed dictionary sets
+  them. Everything else (the interface, numbers, IPA) is Inter. So you can
+  tell content from controls at a glance, in every view.
 
-  Actions are ink: a black pill on white by day, a white one at night. Colour
-  never has to compete with "press here".
+  Colour is rationed. Blue leads: actions, the current item, chart marks.
+  Red only for "Again" and words that keep slipping. Green only for done.
+  Amber only for words still being learned.
 
-  The rail's six study destinations are glossy colour tiles in spectrum
-  order, so the rail reads top to bottom as the prism it is named for. The
-  phone dock carries the same six in the same order. The logo is a beam of
-  light entering a triangle and leaving as six rays.
-
-  No 3D, by request.
+  CEFR levels are ordinal, so they are drawn as order: a six-step signal,
+  lit up to the level (or across a module's range), in the one blue. It
+  reads without colour and stays quiet in a dense table.
 
 
 TYPE
 
-  Bricolage Grotesque   display. Headwords are set condensed (font-stretch
-                        78%) and heavy, so a long word like "equanimity" still
-                        fits a phone at a size you can read across a room.
-  Figtree               interface text.
-  Source Code Pro       IPA and figures. Of the seven monospace and sans faces
-                        tried, it was the only one carrying every IPA glyph
-                        the word list uses (ɪ ə ˈ ˌ ʒ θ ð ŋ æ ʌ ɑ ɔ ʊ ɜ ː ɒ ɡ ʃ).
-                        Anything else drops a glyph to a fallback face
-                        mid-word.
-  Anek Bangla           the Bangla gloss. It is also the second face in the
-                        interface stack, so Bangla typed into any field
-                        renders in it rather than a system fallback.
+  Inter            interface, figures, IPA. With its Greek subset (θ) it
+                   carries every IPA symbol the word list uses:
+                   ɪ ə ˈ ˌ ʒ θ ð ŋ æ ʌ ɑ ɔ ʊ ɜ ː ɒ ɡ ʃ. Source Serif 4,
+                   IBM Plex Sans, Newsreader and Geist were checked and each
+                   lacks several, so the IPA is never set in the serif.
+  Source Serif 4   headwords, examples, synonyms, word lists.
+  Anek Bangla      the Bangla gloss, and second in the interface stack so
+                   Bangla typed into any field renders in it.
 
 
-SKINS
+THEMES
 
-  Day is the bare :root. Night is declared for each way it can be asked for:
-  the page's own switch (data-skin="night"), the host's theme when the switch
-  is on Auto (data-theme="dark"), and the OS preference. The switch uses its
-  own attribute rather than data-theme because the host stamps that one, and
-  two writers on one attribute fight.
-
-  Tints are mixed, not listed: color-mix(in oklab, var(--lv) 14%, var(--card))
-  for a chip's ground, and the level mixed toward --ink for its text. --ink
-  flips between skins, so the same rule stays readable in both.
+  Every colour is one light-dark() token, so light and dark are a single
+  list. color-scheme decides which half applies: the OS by default, the
+  host's data-theme when it sets one, and the page's own switch
+  (data-skin="day"|"night") last, so the user's choice wins. The switch has
+  its own attribute because the host stamps data-theme, and two writers on
+  one attribute fight.
 
 
 WHAT IS IN IT
 
-  Home, Learn (a working deck: reveal, grade, the graded pause with Next word
-  and Undo, the end of a round; keys Space, 1–4, U), Modules (the fourteen
-  real modules with their real level ranges and blurbs, filterable), Test
-  (the five real modes and a live quiz question), Ask, Progress, Words,
-  Profile, Settings (the skin picker works and is remembered), and the
-  Assist sheet. The numbers are a sample learner; the words, definitions,
-  IPA, modules and modes are the app's own.
+  Overview (figures row; a chart of reviews done and due on one axis, with
+  today's remainder hatched; today's session; word of the day as a
+  dictionary entry; words by level; a signed Gemini suggestion), Learn (a
+  working deck: reveal, grade, the graded pause with Next word and Undo,
+  the end of a round; keys Space, 1 to 4, U), Modules (all fourteen real
+  modules as a grouped table, tabs and filter), Test (setup form with the
+  five real formats and a live quiz; keys A to D), Ask a tutor, Progress
+  (weekly retention line, retention by level, six months of study days,
+  words that keep slipping), My words (sortable, filterable table), Profile,
+  Settings, and the Assistant as a side drawer. On a phone: one column and
+  five tabs, with the rest under More.
+
+  The words, definitions, IPA, Bangla, modules and formats are the app's
+  own. The learner's numbers are a sample.
 
 
 IF IT IS ADOPTED
 
-  The tokens become a fifth entry in the palette block at the top of
+  The tokens become a fifth theme in the palette block at the top of
   vocab/styles.css, beside iris/paper/linen/ink, and THEMES in js/config.js
   grows one row. tests/design.test.mjs already enforces that every theme
-  restates every colour token, so a half-ported theme fails before it ships.
-  The six level hues are new tokens; the app's level chips would read them.
-
-  Class names here were picked not to collide with the app's (the 3D field's
-  .field once overrode every form label in the app). Check before porting.
+  restates every colour token. The level signal replaces the level chips.
+  Check class names against the app's before porting: the 3D field's .field
+  once overrode every form label in the app, which is why this page's form
+  rows are .form-field.
