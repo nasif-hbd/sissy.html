@@ -1,0 +1,1899 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VocabX Margin</title>
+<meta name="claude:search" content="An interactive prototype of a vocabulary study app made to feel like a learner's notebook. An overview on a quiet dotted desk with a tilting deck of blue index cards and ephemeral on top, a flashcard that flips, a quiz, a tutor chat, progress charts, a word list, rubber-stamp achievements and settings, in light and dark. Humanist type throughout; the blue lives on the cards themselves (the deck, the flashcard front and the word of the day) while the page stays white, with handwritten blue-pen notes in the margins.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..800&family=Caveat:wght@400..700&family=Source+Sans+3:ital,wght@0,400..800;1,400..800&family=Tiro+Bangla&display=swap">
+
+<style>
+/* VOICE   everyday study, calm and human: a notebook someone actually writes in.
+   IDEA    a learner's notebook: index cards and a blue pen. The book speaks in
+           a humanist serif, the tool in a humanist sans, and the learner's own
+           notes are handwritten in the margins.
+   PICTURE today's deck of blue index cards on a quiet dotted desk, leaning
+           toward the pointer, with ephemeral on the top card.
+   COLOUR  the page stays white and cool grey, ink #161a22. Blue belongs to the
+           cards: the deck, the flashcard front and the word of the day are
+           cut from blue stock #2340b5, fading paler toward the back of the
+           pile. The same blue marks actions, charts and handwriting. Red only
+           for Again and slipping words, green only for done. No yellow.
+   TYPE    Alegreya for titles and the words you learn; Source Sans 3 for the
+           interface and the IPA (it has every symbol); Caveat for pen notes.
+   LAYOUT  laptop: sidebar, a desk hero with the deck on the right, a ruled
+           figures row, panels 2:1. phone: the hero stacks, five tabs below. */
+
+:root {
+  color-scheme: light dark;
+  --bg:        light-dark(#ffffff, #0f1115);
+  --side:      light-dark(#f6f7f9, #0b0d10);
+  --panel:     light-dark(#ffffff, #161920);
+  --sunk:      light-dark(#f1f3f6, #1f232b);
+  --hover:     light-dark(#edf0f4, #222630);
+  --line:      light-dark(#e3e6eb, #2a2f39);
+  --line-2:    light-dark(#cfd4dc, #3b424f);
+  --ink:       light-dark(#161a22, #eef0f5);
+  --ink-2:     light-dark(#474e5c, #c0c6d1);
+  --ink-3:     light-dark(#667080, #9098a7);
+  /* ballpoint blue: actions, chart marks and every handwritten note */
+  --blue:      light-dark(#2340b5, #94a9ff);
+  --blue-btn:  light-dark(#2340b5, #3a57d1);
+  --blue-btn-h:light-dark(#1c3597, #3150c2);
+  --blue-ink:  light-dark(#1d3594, #bccaff);
+  --blue-tint: light-dark(#eef1fc, #1b2140);
+  --blue-tint-2: light-dark(#d9e0fa, #27315c);
+  --blue-edge: light-dark(#14287a, #1f3389);
+  /* the desk the day's cards lie on: a quiet surface with a dot grid */
+  --desk:      light-dark(#f5f7fb, #13161c);
+  --dot:       light-dark(#c9d0dc, #2e3440);
+  /* blue card stock: the top card is a soft gradient, the cards behind it
+     fade paler (or, at night, darker) toward the back of the pile */
+  --card-a:    light-dark(#3a5ad8, #2f4bc0);
+  --card-b:    light-dark(#2643b8, #22389e);
+  --card-c:    light-dark(#1c3598, #192b7c);
+  --card-2:    light-dark(#5c77de, #27409f);
+  --card-3:    light-dark(#90a3ea, #20337f);
+  --card-4:    light-dark(#c3cef4, #1a2862);
+  --card-edge: light-dark(#14287a, #0d1747);
+  --card-back: light-dark(#f6f8ff, #171d33);
+  --card-glow: light-dark(rgba(35, 64, 181, .42), rgba(0, 0, 0, .7));
+  --card-glow-2: light-dark(rgba(35, 64, 181, .2), rgba(0, 0, 0, .45));
+  /* a pale blue marker, for the page you are on */
+  --mark:      light-dark(#dde5fb, rgba(148, 169, 255, .2));
+  --tab:       light-dark(#ffffff, #dfe6ff);
+  --tab-ink:   #1d3594;
+  --red:       light-dark(#c4321f, #ff8b74);
+  --red-tint:  light-dark(#fcefec, #34191a);
+  --green:     light-dark(#1d7a45, #6fcf97);
+  --green-tint:light-dark(#e9f5ee, #12291c);
+  --amber:     light-dark(#b0500c, #f29a5a);
+  --amber-tint:light-dark(#fdeee4, #33200f);
+  --gold:      light-dark(#e4572e, #ff8a5c);
+  --shade:     light-dark(rgba(16, 24, 40, .06), rgba(0, 0, 0, .4));
+  --shade-2:   light-dark(rgba(16, 24, 40, .16), rgba(0, 0, 0, .6));
+  /* index cards: white stock, a red rule at the head, faint blue lines */
+  --paper-card:light-dark(#ffffff, #1c2029);
+  --rule-red:  light-dark(rgba(214, 70, 58, .75), rgba(226, 104, 90, .7));
+  --rule-blue: light-dark(rgba(64, 110, 210, .2), rgba(140, 170, 255, .14));
+  --hi:        light-dark(rgba(255, 255, 255, .85), rgba(255, 255, 255, .06));
+  --glare:     light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .06));
+  --serif: "Alegreya", "Iowan Old Style", Georgia, serif;
+  --sans:  "Source Sans 3", "Tiro Bangla", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand:  "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --bangla: "Tiro Bangla", "Noto Serif Bengali", serif;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+/* The page's own switch sits on its own attribute and comes last, so it wins
+   over the host's theme without the two writing to one attribute. */
+:root[data-skin="day"]   { color-scheme: light; }
+:root[data-skin="night"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.num { font-variant-numeric: tabular-nums; }
+.serif { font-family: var(--serif); }
+.bn { font-family: var(--bangla); }
+.muted { color: var(--ink-3); }
+
+/* ── shell ─────────────────────────────────────────────────────────────── */
+.app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; background: linear-gradient(90deg, var(--side) 239px, var(--line) 239px 240px, transparent 240px); }
+.side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 22px; padding: 16px 12px 14px; background: var(--side); border-right: 1px solid var(--line); overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px; text-decoration: none; }
+.brand svg { width: 28px; height: 28px; flex: none; }
+.brand b { font-family: var(--serif); font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
+.nav { display: flex; flex-direction: column; gap: 1px; }
+.nav h2 { margin: 0 0 4px; padding: 0 10px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.nav a { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 7px; color: var(--ink-2); font-size: 15px; font-weight: 500; text-decoration: none; }
+.nav a:hover { background: var(--hover); color: var(--ink); }
+.nav a[aria-current="page"] { background: var(--mark); color: var(--ink); font-weight: 650; border-radius: 4px 12px 5px 14px / 12px 5px 14px 4px; }
+.nav a .count { margin-left: auto; }
+.count { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--sunk); color: var(--ink-2); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.nav a[aria-current="page"] .count { background: var(--ink); color: var(--bg); }
+.goal { margin-top: auto; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.goal b { display: block; font-size: 15px; font-weight: 600; }
+.goal p { margin: 2px 0 10px; font-size: 14px; color: var(--ink-3); line-height: 1.4; }
+.me { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; text-decoration: none; }
+.me:hover { background: var(--hover); }
+.me b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.me small { display: block; font-size: 14px; color: var(--ink-3); line-height: 1.3; }
+.avatar { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--blue-tint-2); color: var(--blue-ink); font-size: 14px; font-weight: 650; border: 0; padding: 0; cursor: pointer; }
+
+.stage { min-width: 0; display: flex; flex-direction: column; }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 max(28px, env(safe-area-inset-right, 0px)) 0 28px; background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .brand { display: none; padding: 0; }
+.crumbs { font-size: 15px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crumbs b { color: var(--ink); font-weight: 600; }
+.find { margin-left: auto; display: flex; align-items: center; gap: 8px; width: 280px; height: 36px; padding: 0 6px 0 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel); color: var(--ink-3); cursor: text; }
+.find input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 15px; color: var(--ink); }
+.find input::placeholder { color: var(--ink-3); }
+kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; background: var(--panel); color: var(--ink-2); font: 500 13px/1 var(--sans); }
+.icon-btn { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2); cursor: pointer; }
+.icon-btn:hover { background: var(--hover); color: var(--ink); }
+.top .tools { display: flex; align-items: center; gap: 8px; }
+.streak { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 8px; color: var(--ink-2); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.streak .ico { color: var(--gold); fill: color-mix(in srgb, var(--gold) 30%, transparent); transform-origin: 50% 90%; animation: flicker 2.6s ease-in-out infinite; }
+@keyframes flicker { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(-5deg); } }
+
+.main { padding: 28px max(28px, env(safe-area-inset-right, 0px)) 72px 28px; max-width: 1280px; width: 100%; }
+.view { animation: rise .2s ease-out; }
+@keyframes rise { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ── shared parts ──────────────────────────────────────────────────────── */
+/* Buttons are keys: an edge underneath, and they travel down onto it when pressed. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color .15s, border-color .15s, transform .08s, box-shadow .08s; }
+.btn:active:not(:disabled) { transform: translateY(2px); }
+.btn .ico { width: 16px; height: 16px; }
+.btn-primary { background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 60%) var(--blue-btn); color: #fff; box-shadow: 0 2px 0 var(--blue-edge), 0 8px 18px -10px color-mix(in srgb, var(--blue-btn) 80%, transparent); }
+.btn-primary:hover { background-color: var(--blue-btn-h); }
+.btn-primary:active:not(:disabled) { box-shadow: 0 0 0 var(--blue-edge); }
+.btn-secondary { background: var(--panel); color: var(--ink); border-color: var(--line-2); box-shadow: 0 2px 0 var(--line-2); }
+.btn-secondary:hover { background: var(--hover); }
+.btn-secondary:active:not(:disabled) { box-shadow: 0 0 0 var(--line-2); }
+.btn-quiet { background: none; color: var(--ink-2); }
+.btn-quiet:hover { background: var(--hover); color: var(--ink); }
+.btn-sm { height: 32px; padding: 0 11px; font-size: 14px; }
+.btn-lg { height: 46px; padding: 0 20px; font-size: 16px; }
+.btn-block { width: 100%; }
+.btn:disabled { opacity: .45; cursor: default; }
+
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.page-head > div:first-child { min-width: 0; flex: 1 1 320px; }
+.page-head h1 { margin: 0; font-family: var(--serif); font-size: clamp(30px, 3.4vw, 38px); font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+.page-head p { margin: 6px 0 0; color: var(--ink-2); font-size: 16px; max-width: 70ch; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 0 var(--shade); min-width: 0; }
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; padding: 18px 20px 0; }
+.panel-head > div:first-child { flex: 1 1 220px; min-width: 0; }
+.panel-head h3 { margin: 0; font-size: 17px; font-weight: 650; line-height: 1.3; }
+.panel-head p { margin: 3px 0 0; font-size: 14px; color: var(--ink-3); }
+.panel-body { padding: 16px 20px 20px; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 0 var(--shade); }
+.kpi { padding: 16px 20px; min-width: 0; }
+.kpi + .kpi { border-left: 1px solid var(--line); }
+.kpi > span { display: block; font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.kpi b { display: block; margin-top: 2px; font-size: 32px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kpi small { display: block; margin-top: 2px; font-size: 14px; color: var(--ink-3); }
+.up { color: var(--green); }
+.down { color: var(--red); }
+
+.meter { height: 6px; border-radius: 3px; background: var(--sunk); overflow: hidden; }
+.meter > i { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
+.meter.done > i { background: var(--green); }
+
+.tag { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 6px; background: var(--sunk); color: var(--ink-2); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.tag-new { background: var(--sunk); color: var(--ink-2); }
+.tag-learning { background: var(--amber-tint); color: var(--amber); }
+.tag-review { background: var(--blue-tint); color: var(--blue-ink); }
+.tag-mastered { background: var(--green-tint); color: var(--green); }
+.tag-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* A level is a six-step signal in one blue: ordinal data drawn as order. A
+   range lights its span and keeps the steps below it faint. */
+.lv { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lv-g { display: inline-grid; grid-template-columns: repeat(6, 3px); gap: 1.5px; align-items: end; height: 12px; }
+.lv-g b { display: block; border-radius: 1px; background: var(--line-2); }
+.lv-g b:nth-child(1) { height: 30%; }
+.lv-g b:nth-child(2) { height: 44%; }
+.lv-g b:nth-child(3) { height: 58%; }
+.lv-g b:nth-child(4) { height: 72%; }
+.lv-g b:nth-child(5) { height: 86%; }
+.lv-g b:nth-child(6) { height: 100%; }
+.lv-g b.on { background: var(--blue); }
+.lv-g b.lo { background: color-mix(in srgb, var(--blue) 35%, var(--line-2)); }
+
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--sunk); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg button { height: 30px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); font-size: 14px; font-weight: 550; cursor: pointer; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px var(--shade-2); }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; overflow-x: auto; scrollbar-width: none; }
+.tabs button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--ink-3); font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); font-weight: 600; }
+
+.table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 0 var(--shade); }
+table { width: 100%; border-collapse: collapse; }
+th { padding: 10px 16px; text-align: left; font-size: 14px; font-weight: 550; color: var(--ink-3); background: var(--side); border-bottom: 1px solid var(--line); white-space: nowrap; }
+th.r, td.r { text-align: right; }
+th button { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+th button[aria-sort] { color: var(--ink); }
+th button .ico { width: 14px; height: 14px; }
+td { padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: color-mix(in srgb, var(--hover) 60%, transparent); }
+tr.group td { padding: 9px 16px; background: var(--side); font-size: 14px; font-weight: 600; color: var(--ink-2); }
+tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
+.cell-word b { display: block; font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.2; }
+.cell-word small { display: block; font-size: 14px; color: var(--ink-3); }
+.cell-prog { display: flex; align-items: center; gap: 10px; }
+.cell-prog .meter { width: 96px; flex: none; }
+.foot-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+
+.switch { position: relative; width: 40px; height: 24px; flex: none; border: 0; border-radius: 12px; background: var(--line-2); cursor: pointer; transition: background .15s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .18s; }
+.switch[aria-checked="true"] { background: var(--blue-btn); }
+.switch[aria-checked="true"]::after { transform: translateX(16px); }
+
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field > label, .form-field > span { font-size: 15px; font-weight: 600; }
+.select { height: 38px; padding: 0 34px 0 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23687184' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center; font-size: 15px; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.text-input { height: 40px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel); font-size: 17px; outline: 0; min-width: 0; }
+.text-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent); }
+
+.chip-btn { height: 32px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 16px; background: var(--panel); color: var(--ink-2); font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.chip-btn:hover { background: var(--hover); color: var(--ink); }
+.chip-btn[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-tint); color: var(--blue-ink); }
+
+.say { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--ink-2); }
+.ipa { font-family: var(--sans); color: var(--ink-2); }
+.pos { font-family: var(--serif); font-style: italic; color: var(--ink-2); }
+.speak { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2); cursor: pointer; }
+.speak:hover { color: var(--blue); border-color: var(--blue); }
+.speak .ico { width: 15px; height: 15px; }
+
+/* ── overview ──────────────────────────────────────────────────────────── */
+.grid-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.grid-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; align-items: stretch; }
+.grid-three > .panel, .grid-main > .panel { display: flex; flex-direction: column; }
+
+.act { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; }
+.act-y { position: relative; height: 240px; }
+.act-y span { position: absolute; right: 0; transform: translateY(50%); font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.act-plot { position: relative; height: 240px; border-bottom: 1px solid var(--line-2); }
+.act-plot .gl { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--line); }
+.act-bars { position: absolute; inset: 0; display: grid; gap: 3px; align-items: end; }
+.col { position: relative; display: flex; flex-direction: column-reverse; min-height: 1px; }
+.col i { display: block; min-height: 0; }
+.col .done { background: var(--blue); border-radius: 0; }
+.col .due { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--blue) 45%, transparent) 0 1.5px, transparent 1.5px 5px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 55%, transparent); }
+.col > i:last-child { border-radius: 2px 2px 0 0; }
+.col .val { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.act-x { grid-column: 2; display: grid; gap: 3px; margin-top: 8px; font-size: 14px; color: var(--ink-3); white-space: nowrap; }
+.act-x b { font-weight: 600; color: var(--ink); }
+.act-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.act-figs span { display: block; font-size: 14px; color: var(--ink-3); }
+.act-figs b { display: block; margin-top: 2px; font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--blue); }
+.legend i.hatch { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--blue) 45%, transparent) 0 1.5px, transparent 1.5px 4px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 55%, transparent); }
+
+.queue { list-style: none; margin: 0; padding: 0; }
+.queue li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.queue li b { margin-left: auto; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.queue li i { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--dot); }
+.queue-total { display: flex; justify-content: space-between; padding: 12px 0 0; font-size: 14px; color: var(--ink-3); }
+.firstup { list-style: none; margin: 0; padding: 0; }
+.firstup li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; }
+.firstup li > span:not(.lv) { font-family: var(--serif); font-size: 19px; font-weight: 700; }
+.sub-h { margin: 18px 0 4px; font-size: 14px; font-weight: 600; color: var(--ink-3); }
+.panel-foot { margin-top: auto; padding: 0 20px 20px; }
+
+.entry h4 { margin: 0; font-family: var(--serif); font-size: 44px; font-weight: 700; letter-spacing: -.01em; line-height: 1.05; overflow-wrap: anywhere; }
+.entry .say { margin-top: 8px; }
+.sense { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 2px 6px; margin-top: 14px; font-size: 16px; }
+.sense > b { font-weight: 700; color: var(--ink-2); }
+.sense .ex { grid-column: 2; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink-2); }
+.gloss { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+.gloss .bn { font-size: 18px; color: var(--ink); }
+
+.lvl-rows { display: flex; flex-direction: column; gap: 4px; }
+.lvl-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 40px; gap: 12px; align-items: center; height: 30px; }
+.lvl-row .meter { height: 8px; border-radius: 4px; }
+.lvl-row .num { text-align: right; font-size: 15px; font-weight: 600; }
+
+.insight-head { display: flex; align-items: center; gap: 10px; }
+.bot { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 8px; background: linear-gradient(160deg, var(--blue-tint), var(--blue-tint-2)); color: var(--blue); box-shadow: inset 0 1px 0 var(--hi), 0 2px 0 color-mix(in srgb, var(--blue) 24%, transparent); }
+.insight-head b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.insight-head small { display: block; font-size: 14px; color: var(--ink-3); line-height: 1.3; }
+.insight p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; }
+.insight .actions { margin-top: 14px; }
+.signed { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--line-2); font-size: 14px; color: var(--ink-3); line-height: 1.45; }
+.resume { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.mod-ico { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 9px; background: linear-gradient(160deg, var(--blue-tint), var(--blue-tint-2)); color: var(--blue); box-shadow: inset 0 1px 0 var(--hi), 0 2px 0 color-mix(in srgb, var(--blue) 24%, transparent); }
+.resume b { display: block; font-size: 15px; font-weight: 600; }
+.resume small { display: block; font-size: 14px; color: var(--ink-3); margin-bottom: 8px; }
+
+/* ── learn ─────────────────────────────────────────────────────────────── */
+.learn { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.study-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 15px; color: var(--ink-2); }
+.study-bar .meter { flex: 1; }
+.study-bar b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* The card is an index card with two faces. The deck underneath peeks out
+   below it; the card tilts a little toward the pointer and flips on reveal. */
+.flip-wrap { position: relative; perspective: 1600px; }
+.flip-wrap::before, .flip-wrap::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -9px; height: 48px; border-radius: 0 0 10px 10px; background: var(--card-2); box-shadow: 0 1px 2px var(--shade); }
+.flip-wrap::after { left: 30px; right: 30px; bottom: -18px; background: var(--card-3); z-index: -1; }
+.flip-tilt { position: relative; z-index: 1; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease-out; }
+.flip-tilt.deal { animation: deal .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes deal { from { transform: translateY(-28px) rotateX(22deg) scale(.97); opacity: .3; } to { transform: none; opacity: 1; } }
+.flip { display: grid; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.3, .7, .2, 1); }
+.flip[data-side="back"] { transform: rotateY(180deg); }
+.flip.instant { transition: none; }
+.face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 16px; min-height: 460px; padding: clamp(22px, 3vw, 36px); border-radius: 10px; background: var(--paper-card); border: 1px solid var(--line); box-shadow: 0 1px 2px var(--shade), 0 28px 50px -28px var(--shade-2); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.face-back { transform: rotateY(180deg); background: var(--card-back); border-color: color-mix(in srgb, var(--blue) 18%, var(--line)); }
+.face-front { cursor: pointer; }
+.card-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 2px solid var(--rule-red); }
+.card-meta [data-k="lv"] { margin-left: auto; }
+.headword { margin: 4px 0 0; font-family: var(--serif); font-size: clamp(40px, 4.6vw, 56px); font-weight: 700; letter-spacing: -.015em; line-height: 1; overflow-wrap: anywhere; }
+.front-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px 0; }
+.face-front .headword { font-size: clamp(60px, 8vw, 104px); margin: 0; }
+.face .say { margin-top: 12px; }
+.face-front .say { justify-content: center; margin-top: 16px; }
+.face .say .ipa { font-size: 18px; }
+.face .say .pos { font-size: 18px; }
+.turn-hint { margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; color: var(--ink-3); }
+.turn-hint .ico { width: 16px; height: 16px; }
+.back { display: flex; flex-direction: column; gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
+.def { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; margin: 0; font-size: 19px; line-height: 1.5; max-width: 62ch; }
+.def b { font-size: 18px; color: var(--ink-3); }
+.back .gloss { margin: 0 0 0 28px; padding: 0; border: 0; }
+.examples { list-style: none; margin: 0 0 0 28px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.examples li { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--ink-2); }
+.examples li b { font-style: normal; font-weight: 650; color: var(--ink); }
+.syn { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: 28px; font-size: 14px; color: var(--ink-3); }
+.syn .tag { font-family: var(--serif); font-size: 16px; color: var(--ink); background: var(--sunk); }
+/* The memory aid is the learner's own note, in pen, in the margin. */
+.aid { display: flex; gap: 8px; align-items: flex-start; margin: 2px 0 0 28px; font-family: var(--hand); font-size: 24px; font-weight: 500; line-height: 1.2; color: var(--blue); transform: rotate(-1deg); transform-origin: left center; }
+.aid .ico { width: 20px; height: 20px; margin-top: 4px; stroke-width: 2; }
+.aid b { font-weight: 700; }
+.card-foot { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; }
+.grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.grade { --g: var(--ink-3); --gt: var(--hover); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 64px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel); cursor: pointer; box-shadow: 0 3px 0 var(--line-2); transition: border-color .15s, background .15s, transform .08s, box-shadow .08s; }
+.grade:hover { border-color: var(--g); background: var(--gt); box-shadow: 0 3px 0 color-mix(in srgb, var(--g) 55%, transparent); }
+.grade:active { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
+.grade b { font-size: 16px; font-weight: 600; color: var(--g); }
+.grade span { font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.grade kbd { position: absolute; top: 6px; right: 6px; }
+.g-again { --g: var(--red); --gt: var(--red-tint); }
+.g-hard  { --g: var(--amber); --gt: var(--amber-tint); }
+.g-good  { --g: var(--green); --gt: var(--green-tint); }
+.g-easy  { --g: var(--blue); --gt: var(--blue-tint); }
+.verdict { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; font-size: 16px; font-weight: 600; color: var(--vc, var(--green)); background: var(--vt, var(--green-tint)); }
+.undo { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--ink-3); }
+.undo b { color: var(--ink); font-weight: 600; }
+.keyhint { margin: 0; text-align: center; font-size: 14px; color: var(--ink-3); }
+.done-card { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; min-height: 480px; padding: clamp(24px, 4vw, 48px); border-radius: 10px; }
+.confetti { position: absolute; inset: 0; pointer-events: none; perspective: 700px; }
+.done-card > :not(.confetti) { position: relative; z-index: 1; }
+.confetti i { position: absolute; top: -24px; left: var(--x); width: 10px; height: 14px; border-radius: 1px; background: var(--c); animation: drop var(--d) cubic-bezier(.25, .6, .4, 1) var(--w) both; }
+@keyframes drop { from { transform: translate3d(0, 0, 0) rotate3d(1, .5, .2, 0deg); opacity: 1; } 80% { opacity: 1; } to { transform: translate3d(var(--dx), 560px, 0) rotate3d(1, .5, .2, var(--r)); opacity: 0; } }
+/* A tick in pen, drawn as you watch. */
+.pen-tick { width: 68px; height: 68px; fill: none; stroke: var(--blue); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.pen-tick path { stroke-dasharray: 1; animation: draw .55s .15s ease-out both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.done-card h3 { margin: 4px 0 0; font-family: var(--serif); font-size: 36px; font-weight: 800; letter-spacing: -.01em; }
+.done-card p { margin: 0; max-width: 52ch; font-size: 16px; color: var(--ink-2); }
+.side-stack { display: flex; flex-direction: column; gap: 20px; }
+.dl { margin: 0; display: grid; grid-template-columns: 1fr auto; }
+.dl dt, .dl dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.dl dt { color: var(--ink-2); }
+.dl dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.dl dt:nth-last-of-type(1), .dl dd:last-child { border-bottom: 0; }
+.nextlist { list-style: none; margin: 0; padding: 0; }
+.nextlist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.nextlist li:last-child { border-bottom: 0; }
+.nextlist li > span:not(.lv) { font-family: var(--serif); font-size: 19px; font-weight: 700; }
+.nextlist li small { grid-column: 1; font-size: 14px; color: var(--ink-3); }
+.nextlist li .lv { grid-row: 1 / span 2; grid-column: 2; }
+
+/* ── test ──────────────────────────────────────────────────────────────── */
+.test { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: start; }
+.form { display: flex; flex-direction: column; gap: 20px; }
+.radio-list { display: flex; flex-direction: column; gap: 6px; }
+.radio { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; padding: 11px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); text-align: left; cursor: pointer; }
+.radio:hover { border-color: var(--line-2); }
+.radio[aria-checked="true"] { border-color: var(--blue); background: var(--blue-tint); }
+.radio .dot { width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; border: 1.5px solid var(--line-2); background: var(--panel); }
+.radio[aria-checked="true"] .dot { border: 5px solid var(--blue-btn); }
+.radio b { display: block; font-size: 15px; font-weight: 600; }
+.radio small { display: block; font-size: 14px; color: var(--ink-3); line-height: 1.4; }
+.quiz { padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 20px; }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 15px; color: var(--ink-2); }
+.quiz-top b { color: var(--ink); font-weight: 600; }
+.steps { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; width: 100%; }
+.steps i { height: 4px; border-radius: 2px; background: var(--sunk); }
+.steps i.ok { background: var(--green); }
+.steps i.now { background: var(--blue); }
+.prompt-q { margin: 0; font-size: clamp(20px, 2.2vw, 24px); font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.prompt-q q { display: block; margin-top: 8px; font-family: var(--serif); font-weight: 500; font-style: italic; font-size: 1.1em; color: var(--ink-2); quotes: "“" "”"; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.option { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel); text-align: left; cursor: pointer; font-family: var(--serif); font-size: 20px; font-weight: 700; }
+.option:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-tint); }
+.option kbd { font-family: var(--sans); }
+.option .ico { margin-left: auto; }
+.option.right { border-color: var(--green); background: var(--green-tint); }
+.option.right .ico { color: var(--green); }
+.option.wrong { border-color: var(--red); background: var(--red-tint); }
+.option.wrong .ico { color: var(--red); }
+.option:disabled { cursor: default; }
+.option:disabled:not(.right):not(.wrong) { opacity: .55; }
+.quiz-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 15px; color: var(--ink-2); min-height: 38px; }
+
+/* ── ask ───────────────────────────────────────────────────────────────── */
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+.thread { display: flex; flex-direction: column; gap: 22px; padding-bottom: 8px; }
+.msg-me { align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--sunk); font-size: 16px; }
+.msg-ai { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; max-width: 92%; }
+.msg-ai .who { font-size: 14px; color: var(--ink-3); margin-bottom: 4px; }
+.msg-ai .who b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+.msg-ai p { margin: 0 0 10px; font-size: 16px; line-height: 1.65; }
+.msg-ai p:last-child { margin: 0; }
+.msg-ai em { font-family: var(--serif); font-size: 17px; color: var(--ink-2); }
+.msg-ai strong { font-family: var(--serif); font-size: 17px; font-weight: 650; }
+.composer { position: sticky; bottom: 16px; margin-top: 18px; padding: 10px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); box-shadow: 0 8px 24px var(--shade-2); }
+.composer .row { display: flex; gap: 8px; align-items: center; }
+.composer .text-input { flex: 1; border: 0; box-shadow: none; padding: 0 6px; }
+.composer .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.wordlist { list-style: none; margin: 0; padding: 0; }
+.wordlist li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.wordlist li:last-child { border-bottom: 0; }
+.wordlist li > span:first-child { font-family: var(--serif); font-size: 19px; font-weight: 700; }
+
+/* ── progress ──────────────────────────────────────────────────────────── */
+.fig { position: relative; height: 240px; }
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fig text { font: 400 14px var(--sans); fill: var(--ink-3); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+.fig text.lead { fill: var(--ink); font-weight: 650; }
+/* Half a year of days. Squares shrink with the panel rather than scroll, so the newest week is never cut off. */
+.heat { display: grid; grid-template-columns: 32px repeat(26, minmax(0, 1fr)); grid-template-rows: 18px repeat(7, auto); gap: 3px; max-width: 820px; }
+.heat i { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--sunk); }
+.heat i[data-v="1"] { background: color-mix(in srgb, var(--blue) 22%, var(--sunk)); }
+.heat i[data-v="2"] { background: color-mix(in srgb, var(--blue) 45%, var(--sunk)); }
+.heat i[data-v="3"] { background: color-mix(in srgb, var(--blue) 70%, var(--sunk)); }
+.heat i[data-v="4"] { background: var(--blue); }
+.heat .lab { font-size: 14px; line-height: 18px; color: var(--ink-3); white-space: nowrap; overflow: visible; }
+.heat-key { display: flex; align-items: center; gap: 4px; margin-top: 14px; font-size: 14px; color: var(--ink-3); }
+.heat-key i { width: 12px; height: 12px; border-radius: 3px; }
+.ret-table td { padding: 10px 0; }
+.ret-table tr + tr td { border-top: 1px solid var(--line); }
+.ret-table td:nth-child(2) { width: 100%; padding: 10px 12px; }
+.ret-table .meter { height: 8px; border-radius: 4px; }
+
+/* ── profile / settings ────────────────────────────────────────────────── */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; margin-bottom: 20px; }
+.acct { display: flex; align-items: center; gap: 16px; }
+.acct .avatar { width: 56px; height: 56px; font-size: 19px; cursor: default; }
+.acct b { display: block; font-family: var(--serif); font-size: 23px; font-weight: 800; }
+.acct small { display: block; font-size: 15px; color: var(--ink-3); }
+.big-level { display: flex; align-items: center; gap: 14px; }
+.big-level strong { font-family: var(--serif); font-size: 52px; font-weight: 800; letter-spacing: -.01em; line-height: 1; }
+.big-level .lv-g { grid-template-columns: repeat(6, 7px); gap: 3px; height: 30px; }
+.sync { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ink-2); }
+.sync i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.set-sec { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.set-sec:first-of-type { border-top: 0; padding-top: 0; }
+.set-sec h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.set-sec > div:first-child p { margin: 4px 0 0; font-size: 15px; color: var(--ink-3); }
+.set-rows { padding: 0 20px; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+.set-row + .set-row { border-top: 1px solid var(--line); }
+.set-row b { display: block; font-size: 15px; font-weight: 600; }
+.set-row small { display: block; font-size: 14px; color: var(--ink-3); }
+.set-row > div:first-child { min-width: 0; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+.stepper button { width: 34px; height: 34px; border: 0; background: var(--panel); cursor: pointer; font-size: 17px; color: var(--ink-2); }
+.stepper button:hover { background: var(--hover); }
+.stepper output { min-width: 44px; height: 34px; display: grid; place-items: center; border-left: 1px solid var(--line-2); border-right: 1px solid var(--line-2); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.theme { display: flex; flex-direction: column; gap: 8px; padding: 8px 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-align: left; cursor: pointer; }
+.theme[aria-checked="true"] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.theme b { padding: 0 4px; font-size: 15px; font-weight: 600; }
+.pv { display: grid; grid-template-columns: 26% 1fr; gap: 5px; height: 72px; padding: 6px; border-radius: 6px; }
+.pv i { display: block; border-radius: 3px; }
+.pv-light { background: #f6f7f9; box-shadow: inset 0 0 0 1px #e3e6eb; }
+.pv-light i:last-child { background: linear-gradient(#2340b5, #2340b5) 8px 9px / 46% 10px no-repeat, linear-gradient(#e3e6eb, #e3e6eb) 8px 28px / 62% 4px no-repeat, #fff; box-shadow: 0 0 0 1px #e3e6eb; }
+.pv-light i:first-child { background: linear-gradient(#dde5fb, #dde5fb) 4px 10px / 80% 6px no-repeat, #edf0f4; }
+.pv-dark { background: #0b0d10; box-shadow: inset 0 0 0 1px #2a2f39; }
+.pv-dark i:last-child { background: linear-gradient(#1b2552, #1b2552) 8px 9px / 46% 10px no-repeat, linear-gradient(#3b424f, #3b424f) 8px 28px / 62% 4px no-repeat, #161920; }
+.pv-dark i:first-child { background: linear-gradient(rgba(148, 169, 255, .3), rgba(148, 169, 255, .3)) 4px 10px / 80% 6px no-repeat, #1f232b; }
+.pv-auto { grid-template-columns: 1fr 1fr; background: linear-gradient(90deg, #f6f7f9 50%, #0b0d10 50%); box-shadow: inset 0 0 0 1px var(--line); }
+.pv-auto i:first-child { background: linear-gradient(#2340b5, #2340b5) 8px 9px / 60% 10px no-repeat, #fff; box-shadow: 0 0 0 1px #e3e6eb; }
+.pv-auto i:last-child { background: linear-gradient(#1b2552, #1b2552) 8px 9px / 60% 10px no-repeat, #161920; }
+
+/* ── assistant drawer ──────────────────────────────────────────────────── */
+.scrim { position: fixed; inset: 0; z-index: 60; background: rgba(10, 14, 22, .32); animation: fade .15s ease-out; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 61; display: flex; flex-direction: column; width: min(460px, 100%); background: var(--panel); border-left: 1px solid var(--line); box-shadow: -16px 0 40px var(--shade-2); animation: slide .22s ease-out; padding-top: env(safe-area-inset-top, 0px); }
+@keyframes slide { from { transform: translateX(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+.drawer-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.drawer-head h2 { margin: 0; font-size: 17px; font-weight: 650; }
+.drawer-head .icon-btn { margin-left: auto; }
+.drawer-body { flex: 1; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
+.context { padding: 12px 14px; border-radius: 10px; background: var(--sunk); font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+.context b { color: var(--ink); font-weight: 600; }
+.reply p { margin: 0 0 12px; font-size: 16px; line-height: 1.65; }
+.reply p:last-child { margin: 0; }
+.reply strong { font-weight: 650; }
+.drawer-foot { padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
+.drawer-foot .row { display: flex; gap: 8px; }
+.drawer-foot .text-input { flex: 1; }
+.drawer-foot small { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-3); }
+
+/* ── 3D: the hero deck ─────────────────────────────────────────────────
+   Real index cards in perspective: each has a face, a thickness along its
+   lower edge, and sits a step further back than the one above it. */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: clamp(22px, 3vw, 40px); margin-bottom: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--desk); overflow: hidden; isolation: isolate; }
+/* a dot grid, as on the page of a bullet journal, fading in behind the deck */
+.hero::before { content: ""; position: absolute; inset: 0 0 0 38%; z-index: -1; background: radial-gradient(circle, var(--dot) 1.15px, transparent 1.7px) 0 0 / 20px 20px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%); }
+.hero-date { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink-3); }
+.hero h1 { margin: 4px 0 0; font-family: var(--serif); font-size: clamp(36px, 4.4vw, 54px); font-weight: 800; letter-spacing: -.015em; line-height: 1.02; }
+.hero-copy > p:not(.hero-date) { margin: 14px 0 0; max-width: 44ch; font-size: 18px; line-height: 1.5; color: var(--ink-2); }
+.hero .actions { margin-top: 22px; }
+.stage3d { position: relative; height: 300px; display: grid; place-items: center; perspective: 850px; cursor: pointer; outline-offset: 6px; }
+.float { position: relative; left: -24px; top: 0; width: min(370px, 78%); aspect-ratio: 8 / 5; transform-style: preserve-3d; animation: bob 7s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
+.deck { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(22deg + var(--rx, 0deg))) rotateY(calc(-28deg + var(--ry, 0deg))) rotateZ(-4deg); transition: transform .4s ease-out; }
+.ix { position: absolute; inset: 0; border-radius: 7px; background: var(--c, var(--card-2)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); transform-style: preserve-3d; transform: translate3d(calc(var(--i) * 12px), calc(var(--i) * 14px), calc(var(--i) * -30px)) rotateZ(calc(var(--i) * 3deg)); }
+.ix::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 4px; background: color-mix(in srgb, var(--c, var(--card-c)) 62%, var(--card-edge)); transform-origin: bottom; transform: rotateX(-90deg); }
+.ix-top { --c: var(--card-c); display: flex; flex-direction: column; padding: 14px 18px 16px; }
+.ix-top::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(55% 60% at var(--gx, 28%) var(--gy, 18%), var(--glare), transparent 70%); pointer-events: none; }
+.ix-tab { position: absolute; top: -26px; right: 24px; display: grid; place-items: center; height: 26px; padding: 0 12px; border-radius: 6px 6px 0 0; background: var(--tab); color: var(--tab-ink); box-shadow: 0 -1px 3px var(--card-glow-2); font-size: 15px; font-weight: 700; }
+.ix-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid var(--rule-red); font-size: 14px; font-weight: 600; color: var(--ink-3); }
+.ix-word { font-family: var(--serif); font-size: clamp(34px, 3.6vw, 46px); font-weight: 700; color: var(--ink); letter-spacing: -.01em; line-height: 1.05; }
+.ix-ipa { margin-top: 4px; font-size: 16px; color: var(--ink-2); }
+.ix-ipa em { font-family: var(--serif); }
+.ix-lines { flex: 1; margin-top: 12px; background: repeating-linear-gradient(to bottom, transparent 0 15px, var(--rule-blue) 15px 16px); }
+.ground { position: absolute; left: 19%; right: 23%; bottom: 2px; height: 30px; border-radius: 50%; background: radial-gradient(closest-side, var(--card-glow), transparent); animation: ground 7s ease-in-out infinite; }
+@keyframes ground { 0%, 100% { transform: scaleX(.9); opacity: .65; } 50% { transform: scaleX(1.04); opacity: 1; } }
+
+/* A panel you can pick up: it leans toward the pointer and catches the light. */
+.tilt-card { position: relative; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease-out, box-shadow .3s ease-out; }
+.tilt-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(60% 50% at var(--gx, 50%) var(--gy, 0%), var(--glare), transparent 70%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.tilt-card:hover { box-shadow: 0 1px 2px var(--shade), 0 22px 44px -22px var(--shade-2); }
+.tilt-card:hover::after { opacity: 1; }
+.index { background: var(--paper-card); }
+.index .panel-head { padding-bottom: 12px; margin: 0 20px; padding-left: 0; padding-right: 0; border-bottom: 2px solid var(--rule-red); }
+
+/* Blue card stock. Everything printed on a blue card re-maps to white ink,
+   so tags, level signals, rules and buttons adapt without their own rules. */
+.blue-card {
+  --ink: #ffffff; --ink-2: #dce4ff; --ink-3: #b3c1f4;
+  --line: rgba(255, 255, 255, .2); --line-2: rgba(255, 255, 255, .36);
+  --panel: transparent; --sunk: rgba(255, 255, 255, .13); --hover: rgba(255, 255, 255, .18);
+  --blue: #ffffff; --blue-ink: #ffffff; --blue-tint: rgba(255, 255, 255, .14);
+  --amber: #ffffff; --amber-tint: rgba(255, 255, 255, .14);
+  --green: #ffffff; --green-tint: rgba(255, 255, 255, .14);
+  --rule-red: rgba(255, 176, 160, .85); --rule-blue: rgba(255, 255, 255, .12);
+  --glare: rgba(255, 255, 255, .2);
+  color: var(--ink);
+  background: linear-gradient(155deg, var(--card-a), var(--card-b) 55%, var(--card-c)) border-box;
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 1px 2px var(--card-glow-2), 0 26px 48px -26px var(--card-glow);
+}
+.blue-card ::selection { background: rgba(255, 255, 255, .3); color: #fff; }
+.blue-card.tilt-card:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 2px 4px var(--card-glow-2), 0 30px 56px -24px var(--card-glow); }
+.blue-card .btn-secondary { background: #ffffff; color: var(--tab-ink); border-color: transparent; box-shadow: 0 2px 0 var(--card-edge); }
+.blue-card .btn-secondary:hover { background: #eef1fc; }
+.blue-card .speak:hover { background: rgba(255, 255, 255, .14); }
+.face.blue-card { border: 1px solid transparent; }
+
+/* Achievements are rubber stamps: two rings, the date set round the edge,
+   a little uneven where the ink missed. Each sits at its own angle and
+   straightens when you point at it. */
+.stamps { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 22px 12px; }
+.stamp { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.stamp svg { width: 112px; height: 112px; color: var(--sc); transform: rotate(var(--tilt)); transition: transform .3s cubic-bezier(.3, .7, .2, 1); }
+.stamp:hover svg { transform: rotate(0deg) scale(1.05); }
+.stamp .ring { fill: none; stroke: currentColor; }
+.stamp .arc { font: 700 15px var(--sans); letter-spacing: .14em; fill: currentColor; }
+.stamp .stamp-ico { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.stamp b { margin-top: 8px; font-size: 16px; font-weight: 650; }
+.stamp small { font-size: 14px; color: var(--ink-3); line-height: 1.35; }
+.s-red { --sc: var(--red); }
+.s-blue { --sc: var(--blue); }
+.s-none { --sc: color-mix(in srgb, var(--ink-3) 70%, transparent); }
+.s-none .ring { stroke-dasharray: 3 5; }
+.s-none b { color: var(--ink-2); }
+
+/* A note in pen beside the deck. */
+.hand-note { position: absolute; left: -19%; bottom: 22px; display: flex; align-items: flex-end; gap: 2px; font-family: var(--hand); font-size: 28px; font-weight: 600; line-height: 1; color: var(--blue); transform: rotate(-7deg); pointer-events: none; }
+.hand-note svg { width: 46px; height: 38px; margin-bottom: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── phone ─────────────────────────────────────────────────────────────── */
+.tabbar, .more { display: none; }
+
+@media (max-width: 1160px) {
+  .learn, .ask { grid-template-columns: minmax(0, 1fr); }
+  .learn .side-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ask > aside { display: none; }
+  .test { grid-template-columns: minmax(0, 1fr); }
+  .grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-three > :last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 1000px) {
+  .grid-main { grid-template-columns: minmax(0, 1fr); }
+  .find { width: 200px; }
+}
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); background: none; }
+  .side { display: none; }
+  .top { padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+  .top .brand { display: flex; }
+  .crumbs, .find { display: none; }
+  .top .tools { margin-left: auto; }
+  .main { padding: 20px max(16px, env(safe-area-inset-right, 0px)) calc(96px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(3) { border-left: 0; }
+  .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .set-sec { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); background: var(--panel); border-top: 1px solid var(--line); }
+  .tabbar a, .tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; border: 0; background: none; color: var(--ink-3); font-size: 13px; font-weight: 550; text-decoration: none; cursor: pointer; }
+  .tabbar .ico { width: 22px; height: 22px; }
+  .tabbar [aria-current="page"] { color: var(--blue); }
+  .more:not([hidden]) { position: fixed; right: 12px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); z-index: 31; display: flex; flex-direction: column; min-width: 200px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 12px 32px var(--shade-2); }
+  .more a { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px; border-radius: 8px; font-size: 16px; font-weight: 500; text-decoration: none; }
+  .more a:hover { background: var(--hover); }
+  .hand-note { display: none; }
+}
+@media (max-width: 640px) {
+  .grid-three, .learn .side-stack { grid-template-columns: minmax(0, 1fr); }
+  .grid-three > :last-child { grid-column: auto; }
+  .options { grid-template-columns: minmax(0, 1fr); }
+  .act-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .face, .done-card { min-height: 400px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .hero::before { inset: 52% 0 0 0; -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%); mask-image: linear-gradient(180deg, transparent, #000 30%); }
+  .stage3d { height: 230px; }
+  .float { left: -16px; top: -10px; width: min(260px, 72%); }
+  .ix-word { font-size: 34px; }
+  .hand-note { display: none; }
+  .study-bar { flex-wrap: wrap; gap: 8px 14px; }
+  .study-bar .meter { order: 9; flex: 1 0 100%; }
+  .study-bar .btn { margin-left: auto; }
+  .grade kbd { display: none; }
+  .back .gloss, .examples, .syn, .aid { margin-left: 0; }
+  .themes { gap: 8px; }
+  .pv { height: 56px; }
+  .streak span { display: none; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .stack tbody tr:last-child { border-bottom: 0; }
+  .stack td { padding: 0; border: 0; }
+  .stack td[data-l]::before { content: attr(data-l) " "; color: var(--ink-3); font-size: 14px; }
+  .stack td.wide { grid-column: 1 / -1; }
+  .stack tr.group { display: block; padding: 0; }
+  .stack tr.group td { display: block; padding: 9px 16px; }
+  .msg-me, .msg-ai { max-width: 100%; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .keyhint, .grade kbd, .option kbd, .find kbd { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.5 19.5l3.8-.9L19 7.9a2.1 2.1 0 0 0-3-3L5.4 15.7z"/><path d="M14.6 6.3l3 3"/></symbol>
+    <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.6"/><path d="M20 4v4.6h-4.6"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.4"/><path d="M4 20v-4.6h4.6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.4 12 4l8 6.4V19a1 1 0 0 1-1 1h-4.6v-5.4H9.6V20H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-learn" viewBox="0 0 24 24"><rect x="3.5" y="7" width="12.5" height="13" rx="2.2"/><path d="M8 3.6h9.4a3 3 0 0 1 3 3V16"/></symbol>
+    <symbol id="i-modules" viewBox="0 0 24 24"><path d="m12 3.8 8.4 4.4L12 12.6 3.6 8.2z"/><path d="m3.6 12.2 8.4 4.4 8.4-4.4"/><path d="m3.6 16.2 8.4 4.4 8.4-4.4"/></symbol>
+    <symbol id="i-test" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="m8.3 12.3 2.6 2.6 5-5.4"/></symbol>
+    <symbol id="i-ask" viewBox="0 0 24 24"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-progress" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-words" viewBox="0 0 24 24"><path d="M12 6.6c-1.6-1.3-4.3-2-7.4-2V18c3.1 0 5.8.7 7.4 2 1.6-1.3 4.3-2 7.4-2V4.6c-3.1 0-5.8.7-7.4 2z"/><path d="M12 6.6V20"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.8"/><path d="M4.6 20a7.4 7.4 0 0 1 14.8 0"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17.4 7H20M4 17h2.6M11 17h9"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="8.8" cy="17" r="2.2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c3.9 0 6.5-2.6 6.5-6.3 0-3.4-2.4-5.6-4-7.7-.6 1.9-1.6 3-2.8 3.4.3-2.9-.9-5.6-3.2-7.4.2 3.3-3 5.6-3 10.2C5.5 18.4 8.1 21 12 21z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M5.4 18.6l1.4-1.4M17.2 6.8l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.4 14.6A8 8 0 0 1 9.4 4.6a8 8 0 1 0 10 10z"/></symbol>
+    <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.4h3.4L12 5.6v12.8l-4.6-3.8H4z"/><path d="M15.6 9a4 4 0 0 1 0 6M18.2 6.4a7.6 7.6 0 0 1 0 11.2"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2h5c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.4c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5z"/><path d="M18.6 15.6c.3 1.5 1 2.2 2.4 2.4-1.4.3-2.1 1-2.4 2.4-.3-1.4-1-2.1-2.4-2.4 1.4-.2 2.1-.9 2.4-2.4z"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.6V8M9.4 13h.01M14.6 13h.01M9.6 16.2h4.8"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4.6 9.6 9 5.2"/><path d="M4.6 9.6H14a5.4 5.4 0 0 1 0 10.8h-3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-exam" viewBox="0 0 24 24"><rect x="5" y="4.6" width="14" height="16" rx="2.4"/><path d="M9 4.6V3.4h6v1.2"/><path d="m9 12.6 2 2 4-4.4"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m12 5 9.4 4.4L12 13.8 2.6 9.4z"/><path d="M6.4 11.4v4.2c0 1.4 2.5 3 5.6 3s5.6-1.6 5.6-3v-4.2"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3.6" y="7.6" width="16.8" height="12" rx="2.4"/><path d="M9 7.6V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.6M3.6 12.6h16.8"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.4 10.6 12 15.2l4.6-4.6M5 19.6h14"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-2.6-6.6z"/><path d="m11.4 13.4 3.4-3.4"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="side" aria-label="VocabX">
+    <a class="brand" href="#overview" data-go="overview">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#2340b5"/><path d="M8.2 8.6c1.9 3.9 3.5 7.6 5.6 11.4 1.8-4.2 3.6-8 6-11.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>VocabX</b>
+    </a>
+    <nav class="nav" aria-label="Study">
+      <h2>Study</h2>
+      <a href="#overview" data-go="overview"><svg class="ico"><use href="#i-home"/></svg>Overview</a>
+      <a href="#learn" data-go="learn"><svg class="ico"><use href="#i-learn"/></svg>Learn<span class="count">12</span></a>
+      <a href="#modules" data-go="modules"><svg class="ico"><use href="#i-modules"/></svg>Modules</a>
+      <a href="#test" data-go="test"><svg class="ico"><use href="#i-test"/></svg>Test</a>
+      <a href="#ask" data-go="ask"><svg class="ico"><use href="#i-ask"/></svg>Ask a tutor</a>
+    </nav>
+    <nav class="nav" aria-label="Records">
+      <h2>Records</h2>
+      <a href="#progress" data-go="progress"><svg class="ico"><use href="#i-progress"/></svg>Progress</a>
+      <a href="#words" data-go="words"><svg class="ico"><use href="#i-words"/></svg>My words<span class="count">1,000</span></a>
+    </nav>
+    <div class="goal">
+      <b>Daily goal</b>
+      <p>18 of 30 reviews done. Twelve more keeps your 14-day streak.</p>
+      <div class="meter"><i style="width: 60%"></i></div>
+    </div>
+    <div>
+      <a class="me" href="#profile" data-go="profile"><span class="avatar">RA</span><span><b>Rafi Ahmed</b><small>Level 9, B2</small></span></a>
+      <nav class="nav" aria-label="Account" style="margin-top: 2px">
+        <a href="#settings" data-go="settings"><svg class="ico"><use href="#i-settings"/></svg>Settings</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <header class="top">
+      <a class="brand" href="#overview" data-go="overview" aria-label="VocabX overview">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#2340b5"/><path d="M8.2 8.6c1.9 3.9 3.5 7.6 5.6 11.4 1.8-4.2 3.6-8 6-11.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>VocabX</b>
+      </a>
+      <div class="crumbs">VocabX / <b id="crumb">Overview</b></div>
+      <label class="find">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <input id="lookup" type="search" placeholder="Look up a word" aria-label="Look up a word">
+        <kbd>/</kbd>
+      </label>
+      <div class="tools">
+        <span class="streak" title="Days in a row"><svg class="ico"><use href="#i-flame"/></svg>14<span>&nbsp;days</span></span>
+        <button class="icon-btn" type="button" id="assistOpen" aria-label="Open the assistant"><svg class="ico"><use href="#i-spark"/></svg></button>
+        <button class="icon-btn" type="button" id="skinFlip" aria-label="Switch to dark"><svg class="ico"><use id="skinIcon" href="#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- ═══ OVERVIEW ═══ -->
+      <section class="view" data-view="overview" data-crumb="Overview">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="hero-date" id="heroDate">Wednesday 9 December</p>
+            <h1 id="greeting">Good evening, Rafi</h1>
+            <p id="todayLine">Your deck is ready: 12 cards due and 8 new words. About nine minutes at your usual pace.</p>
+            <div class="actions">
+              <button class="btn btn-primary btn-lg" type="button" data-go="learn">Start review<svg class="ico"><use href="#i-arrow"/></svg></button>
+              <button class="btn btn-secondary btn-lg" type="button" data-go="modules">Learn new words</button>
+            </div>
+          </div>
+          <div class="stage3d" data-tilt="9" data-tilt-target=".deck" data-go="learn" role="button" tabindex="0" aria-label="Start review: 12 cards due, ephemeral first">
+            <div class="float">
+              <div class="deck">
+                <div class="ix" style="--i: 3; --c: var(--card-4)"></div>
+                <div class="ix" style="--i: 2; --c: var(--card-3)"></div>
+                <div class="ix" style="--i: 1; --c: var(--card-2)"></div>
+                <div class="ix ix-top blue-card" style="--i: 0">
+                  <span class="ix-tab">12 due</span>
+                  <div class="ix-head"><span>Up first</span><i data-lv="C1"></i></div>
+                  <b class="ix-word">ephemeral</b>
+                  <span class="ix-ipa">/ɪˈfem(ə)rəl/ <em>adjective</em></span>
+                  <span class="ix-lines"></span>
+                </div>
+              </div>
+            </div>
+            <span class="ground"></span>
+            <span class="hand-note" aria-hidden="true">start here<svg viewBox="0 0 62 48"><path d="M4 44C20 42 36 32 46 18c3-4 5-9 6-13"/><path d="M44 9l8-6 4 9"/></svg></span>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><span>Due today</span><b>12</b><small><span class="down">+3</span> since yesterday</small></div>
+          <div class="kpi"><span>Retention, 30 days</span><b>86%</b><small><span class="up">+2 pts</span> on last month</small></div>
+          <div class="kpi"><span>Words known</span><b>1,000</b><small><span class="up">+38</span> this week</small></div>
+          <div class="kpi"><span>Streak</span><b>14 days</b><small>Best run is 21</small></div>
+        </div>
+
+        <div class="grid-main">
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3 id="actTitle">Reviews in the last 30 days</h3><p id="actSub">Done each day, and what is scheduled for the week ahead</p></div>
+              <div class="legend"><span><i></i>Reviewed</span><span><i class="hatch"></i>Due</span></div>
+            </div>
+            <div class="panel-body" style="padding-top: 28px">
+              <div class="act">
+                <div class="act-y" id="actY"></div>
+                <div class="act-plot" id="actPlot"><div class="act-bars" id="actBars"></div></div>
+                <div class="act-x" id="actX"></div>
+              </div>
+              <div class="act-figs" id="actFigs"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><div><h3>Today's session</h3><p>Reviews first, then new words</p></div></div>
+            <div class="panel-body">
+              <ul class="queue">
+                <li style="--dot: var(--blue)"><i></i>Due for review<b>12</b></li>
+                <li style="--dot: var(--ink-3)"><i></i>New words<b>8</b></li>
+                <li style="--dot: var(--amber)"><i></i>Still learning<b>3</b></li>
+              </ul>
+              <div class="queue-total"><span>23 cards</span><span>About 9 minutes</span></div>
+              <p class="sub-h">First up</p>
+              <ul class="firstup">
+                <li><span>ephemeral</span><i data-lv="C1"></i></li>
+                <li><span>meticulous</span><i data-lv="B2"></i></li>
+                <li><span>pragmatic</span><i data-lv="C1"></i></li>
+                <li><span>alleviate</span><i data-lv="C1"></i></li>
+              </ul>
+            </div>
+            <div class="panel-foot"><button class="btn btn-primary btn-block" type="button" data-go="learn">Start review</button></div>
+          </section>
+        </div>
+
+        <div class="grid-three">
+          <section class="panel index blue-card tilt-card" data-tilt="5">
+            <div class="panel-head"><div><h3>Word of the day</h3><p>From the Elite module</p></div><i data-lv="C2"></i></div>
+            <div class="panel-body entry">
+              <h4>equanimity</h4>
+              <div class="say"><span class="ipa">/ˌekwəˈnɪməti/</span><span class="pos">noun</span><button class="speak" type="button" aria-label="Hear equanimity"><svg class="ico"><use href="#i-speak"/></svg></button></div>
+              <div class="sense"><b>1</b><span>Steadiness of mind under stress.</span><span class="ex">She met the bad news with remarkable equanimity.</span></div>
+              <div class="gloss">Bangla <span class="bn">মনের সমতা</span></div>
+            </div>
+            <div class="panel-foot"><button class="btn btn-secondary btn-sm" type="button"><svg class="ico"><use href="#i-plus"/></svg>Add to my words</button></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><div><h3>Most of your words sit at A1 to B1</h3><p>1,000 known words by CEFR level</p></div></div>
+            <div class="panel-body">
+              <div class="lvl-rows" id="lvlRows"></div>
+              <p class="signed" style="border-top-style: solid">Your level check placed you at B2. The words between you and C1 are mostly in IELTS and SAT.</p>
+            </div>
+          </section>
+
+          <section class="panel insight">
+            <div class="panel-body">
+              <div class="insight-head"><span class="bot"><svg class="ico"><use href="#i-robot"/></svg></span><div><b>Suggestion from Gemini</b><small>Today at 18:40</small></div></div>
+              <p>You have answered 86% correctly this week on a 14-day streak. That is comfortable enough to take a few more new words a day without reviews piling up.</p>
+              <div class="actions"><button class="btn btn-primary btn-sm" type="button">Raise to 12 a day</button><button class="btn btn-quiet btn-sm" type="button">Dismiss</button></div>
+              <p class="signed">Signed by Gemini flash-lite. It read 140 reviews, the 86% correct rate and the streak, and nothing else.</p>
+              <div class="resume">
+                <span class="mod-ico"><svg class="ico"><use href="#i-exam"/></svg></span>
+                <div><b>IELTS, set 7 of 40</b><small>6 of 10 words seen. The set exam is next.</small><div class="meter"><i style="width: 60%"></i></div></div>
+              </div>
+            </div>
+            <div class="panel-foot"><button class="btn btn-secondary btn-sm btn-block" type="button" data-go="learn">Continue IELTS</button></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ═══ LEARN ═══ -->
+      <section class="view" data-view="learn" data-crumb="Learn" hidden>
+        <div class="learn">
+          <div>
+            <div class="study-bar">
+              <span>Card <b id="cardNo">4</b> of <b>20</b></span>
+              <div class="meter"><i id="cardFill" style="width: 20%"></i></div>
+              <span id="timeLeft">About 6 minutes left</span>
+              <button class="btn btn-quiet btn-sm" type="button" data-go="overview">End session</button>
+            </div>
+
+            <div class="flip-wrap" id="card" data-tilt="3" data-tilt-target="#flipTilt">
+              <div class="flip-tilt" id="flipTilt">
+                <div class="flip" id="flip" data-side="front">
+                  <article class="face face-front blue-card" id="faceFront" tabindex="0" aria-label="Flashcard. Select it, or press Space, to turn it over.">
+                    <div class="card-meta"><span class="tag" data-k="state">Learning</span><span class="tag" data-k="src">IELTS, set 7</span><span data-k="lv"></span></div>
+                    <div class="front-main">
+                      <h2 class="headword" data-k="term">ephemeral</h2>
+                      <div class="say"><span class="ipa" data-k="ipa">/ɪˈfem(ə)rəl/</span><span class="pos" data-k="pos">adjective</span><button class="speak" type="button" aria-label="Hear the word"><svg class="ico"><use href="#i-speak"/></svg></button></div>
+                    </div>
+                    <p class="turn-hint"><svg class="ico"><use href="#i-turn"/></svg>Tap the card to turn it over</p>
+                  </article>
+                  <article class="face face-back" id="faceBack" inert>
+                    <div class="card-meta"><span class="tag" data-k="state">Learning</span><span class="tag" data-k="src">IELTS, set 7</span><span data-k="lv"></span></div>
+                    <div>
+                      <h2 class="headword" data-k="term">ephemeral</h2>
+                      <div class="say"><span class="ipa" data-k="ipa">/ɪˈfem(ə)rəl/</span><span class="pos" data-k="pos">adjective</span><button class="speak" type="button" aria-label="Hear the word"><svg class="ico"><use href="#i-speak"/></svg></button></div>
+                    </div>
+                    <div class="back">
+                      <p class="def"><b>1</b><span id="cardDef"></span></p>
+                      <div class="gloss">Bangla <span class="bn" id="cardBn"></span></div>
+                      <ul class="examples" id="cardEx"></ul>
+                      <div class="syn" id="cardSyn"></div>
+                      <div class="aid"><svg class="ico"><use href="#i-pen"/></svg><span><b>Memory aid:</b> <span id="cardAid"></span></span></div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-foot" id="cardFoot">
+                <button class="btn btn-primary btn-lg btn-block" type="button" id="reveal">Show meaning</button>
+                <div class="grades" id="grades" hidden>
+                  <button class="grade g-again" type="button" data-g="0"><kbd>1</kbd><b>Again</b><span>1 min</span></button>
+                  <button class="grade g-hard" type="button" data-g="1"><kbd>2</kbd><b>Hard</b><span>6 min</span></button>
+                  <button class="grade g-good" type="button" data-g="2"><kbd>3</kbd><b>Good</b><span>10 min</span></button>
+                  <button class="grade g-easy" type="button" data-g="3"><kbd>4</kbd><b>Easy</b><span>4 days</span></button>
+                </div>
+                <div id="graded" hidden style="display: flex; flex-direction: column; gap: 12px">
+                  <div class="verdict" id="verdict"><svg class="ico"><use href="#i-check"/></svg><span></span></div>
+                  <button class="btn btn-primary btn-lg btn-block" type="button" id="nextWord">Next word<svg class="ico"><use href="#i-arrow"/></svg></button>
+                  <div class="undo"><span>Graded <b id="undoWord">ephemeral</b></span><button class="btn btn-quiet btn-sm" type="button" id="undo"><svg class="ico"><use href="#i-undo"/></svg>Undo</button></div>
+                </div>
+                <p class="keyhint"><kbd>Space</kbd> turn the card, grade Good, then next. <kbd>1</kbd> to <kbd>4</kbd> grade. <kbd>U</kbd> undo.</p>
+            </div>
+
+            <article class="panel done-card" id="doneCard" hidden>
+              <div class="confetti" id="confetti" aria-hidden="true"></div>
+              <svg class="pen-tick" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M8 35c7 4 12 10 16 18C31 34 42 19 58 8"/></svg>
+              <h3>Round complete</h3>
+              <p id="doneLine"></p>
+              <div class="actions" style="margin-top: 6px"><button class="btn btn-primary" type="button" id="again">Keep going</button><button class="btn btn-secondary" type="button" data-go="overview">Back to overview</button></div>
+            </article>
+          </div>
+
+          <aside class="side-stack">
+            <section class="panel">
+              <div class="panel-head"><div><h3>This session</h3></div></div>
+              <div class="panel-body" style="padding-top: 6px">
+                <dl class="dl">
+                  <dt>Reviewed</dt><dd id="sReviewed">3</dd>
+                  <dt>Correct</dt><dd id="sRight">3 of 3</dd>
+                  <dt>Time</dt><dd>2:41</dd>
+                  <dt>XP earned</dt><dd id="sXp">+36</dd>
+                </dl>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><div><h3>Up next</h3></div></div>
+              <div class="panel-body" style="padding-top: 6px"><ul class="nextlist" id="upnext"></ul></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ═══ MODULES ═══ -->
+      <section class="view" data-view="modules" data-crumb="Modules" hidden>
+        <div class="page-head">
+          <div><h1>Modules</h1><p>14 modules and 5,823 words, studied ten at a time. Every set ends with a short exam that earns XP.</p></div>
+          <label class="find" style="display: flex; margin-left: 0; width: min(280px, 100%)"><svg class="ico"><use href="#i-search"/></svg><input id="modSearch" type="search" placeholder="Filter modules" aria-label="Filter modules"></label>
+        </div>
+        <div class="tabs" role="tablist" id="modTabs">
+          <button role="tab" aria-selected="true" data-g="all">All <span class="count">14</span></button>
+          <button role="tab" aria-selected="false" data-g="School">School <span class="count">5</span></button>
+          <button role="tab" aria-selected="false" data-g="Exams">Exams <span class="count">4</span></button>
+          <button role="tab" aria-selected="false" data-g="Work &amp; life">Work and life <span class="count">5</span></button>
+        </div>
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th>Module</th><th>Level</th><th class="r">Words</th><th>Progress</th><th>Status</th><th></th></tr></thead>
+            <tbody id="modRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ TEST ═══ -->
+      <section class="view" data-view="test" data-crumb="Test" hidden>
+        <div class="page-head"><div><h1>Test yourself</h1><p>Choose what to test and how. Results count toward your XP and retention.</p></div></div>
+        <div class="test">
+          <section class="panel">
+            <div class="panel-body form">
+              <div class="form-field"><span>Subject</span><div class="seg" id="subject"><button type="button" aria-pressed="true">Vocabulary</button><button type="button" aria-pressed="false">Grammar</button></div></div>
+              <div class="form-field"><label for="pack">Word pack</label>
+                <select class="select" id="pack"><option>IELTS (400 words, B2 to C1)</option><option>SAT (400 words, C1)</option><option>Admission (BD) (400 words, B2 to C1)</option><option>My words (1,000)</option></select>
+              </div>
+              <div class="form-field"><span>Format</span><div class="radio-list" id="modes" role="radiogroup"></div></div>
+              <div class="form-field"><span>Questions</span><div class="seg" id="qcount"><button type="button" aria-pressed="true">10</button><button type="button" aria-pressed="false">15</button><button type="button" aria-pressed="false">20</button></div></div>
+              <button class="btn btn-primary btn-block" type="button" id="startTest">Start test</button>
+            </div>
+          </section>
+
+          <article class="panel quiz">
+            <div class="quiz-top"><span>Quiz, IELTS. Question <b>3</b> of 10</span><span>Score <b id="score">2 / 2</b></span></div>
+            <div class="steps" aria-hidden="true"><i class="ok"></i><i class="ok"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <h2 class="prompt-q">Which word means<q>the power or right to give orders or make decisions</q></h2>
+            <div class="options" id="options">
+              <button class="option" type="button" data-right="false"><kbd>A</kbd>assumption</button>
+              <button class="option" type="button" data-right="true"><kbd>B</kbd>authority</button>
+              <button class="option" type="button" data-right="false"><kbd>C</kbd>approach</button>
+              <button class="option" type="button" data-right="false"><kbd>D</kbd>area</button>
+            </div>
+            <div class="quiz-foot"><span id="quizNote">Choose one answer. A right answer earns 10 XP.</span><button class="btn btn-primary" type="button" id="quizNext" hidden>Next question<svg class="ico"><use href="#i-arrow"/></svg></button></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══ ASK ═══ -->
+      <section class="view" data-view="ask" data-crumb="Ask a tutor" hidden>
+        <div class="page-head"><div><h1>Ask a tutor</h1><p>Ask about any word, in English or Bangla. Answers come from Gemini or Claude through your own server.</p></div></div>
+        <div class="ask">
+          <div>
+            <div class="thread" id="thread">
+              <div class="msg-me">What's the difference between alleviate and mitigate?</div>
+              <div class="msg-ai"><span class="bot"><svg class="ico"><use href="#i-spark"/></svg></span><div>
+                <div class="who"><b>Tutor</b>Gemini flash-lite</div>
+                <p>Both make something bad less bad, but they lean different ways.</p>
+                <p><strong>Alleviate</strong> means relief from something someone is suffering now: pain, hunger, a burden. <em>The medicine alleviated her headache.</em></p>
+                <p><strong>Mitigate</strong> means reducing the size or impact of something, often before it happens: a risk, damage, a penalty. <em>Sea walls mitigate flood damage.</em></p>
+                <p>A quick check: if "ease" fits, use alleviate. If "limit" fits, use mitigate.</p>
+              </div></div>
+              <div class="msg-me">Give me a sentence with candid for an IELTS essay</div>
+              <div class="msg-ai"><span class="bot"><svg class="ico"><use href="#i-spark"/></svg></span><div>
+                <div class="who"><b>Tutor</b>Gemini flash-lite</div>
+                <p><em>A candid assessment of the policy's failures is the first step towards reforming it.</em></p>
+                <p>It suits Writing Task 2 because it signals honesty without sounding casual. Use it for opinions and assessments. Said about someone's appearance, it reads as rude.</p>
+              </div></div>
+            </div>
+            <form class="composer" id="composer">
+              <div class="chips">
+                <button class="chip-btn" type="button" data-q="Quiz me on today's words">Quiz me on today's words</button>
+                <button class="chip-btn" type="button" data-q="Explain ephemeral in simpler words">Explain a word simply</button>
+                <button class="chip-btn" type="button" data-q="Check my sentence: The results were ambiguous to interpretate.">Check my sentence</button>
+              </div>
+              <div class="row">
+                <input class="text-input" id="askInput" type="text" placeholder="Ask about any word, in English or বাংলা" aria-label="Ask the tutor" autocomplete="off">
+                <button class="btn btn-primary" type="submit" aria-label="Send"><svg class="ico"><use href="#i-send"/></svg>Send</button>
+              </div>
+            </form>
+          </div>
+          <aside class="panel">
+            <div class="panel-head"><div><h3>Words in this chat</h3><p>Add any of them to your deck</p></div></div>
+            <div class="panel-body" style="padding-top: 6px">
+              <ul class="wordlist">
+                <li><span>alleviate</span><span class="tag tag-review">In deck</span></li>
+                <li><span>mitigate</span><button class="btn btn-secondary btn-sm" type="button"><svg class="ico"><use href="#i-plus"/></svg>Add</button></li>
+                <li><span>candid</span><span class="tag tag-review">In deck</span></li>
+                <li><span>assessment</span><button class="btn btn-secondary btn-sm" type="button"><svg class="ico"><use href="#i-plus"/></svg>Add</button></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ═══ PROGRESS ═══ -->
+      <section class="view" data-view="progress" data-crumb="Progress" hidden>
+        <div class="page-head">
+          <div><h1>Progress</h1><p>How much you remember, how often you study, and which words need more work.</p></div>
+          <div class="seg" id="range"><button type="button" aria-pressed="false">30 days</button><button type="button" aria-pressed="true">12 weeks</button><button type="button" aria-pressed="false">1 year</button></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span>Retention</span><b>86%</b><small><span class="up">+8 pts</span> in 12 weeks</small></div>
+          <div class="kpi"><span>Reviews</span><b>3,940</b><small>About 47 a day</small></div>
+          <div class="kpi"><span>Study time</span><b>21 h 40 m</b><small>About 15 minutes a day</small></div>
+          <div class="kpi"><span>Words mastered</span><b>412</b><small><span class="up">+64</span> in 12 weeks</small></div>
+        </div>
+        <div class="grid-main">
+          <section class="panel">
+            <div class="panel-head"><div><h3 id="retTitle">Retention has risen 8 points in 12 weeks</h3><p>Share of reviews answered correctly, by week</p></div></div>
+            <div class="panel-body"><div class="fig" id="retFig"><svg role="img" aria-label="Weekly retention, rising from 78% to 86%"></svg></div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><h3>Harder levels slip more</h3><p>Retention by CEFR level, last 30 days</p></div></div>
+            <div class="panel-body">
+              <table class="ret-table"><tbody id="retRows"></tbody></table>
+            </div>
+          </section>
+        </div>
+        <div class="grid-main" style="margin-top: 20px">
+          <section class="panel">
+            <div class="panel-head"><div><h3 id="heatTitle">Studied on most days for six months</h3><p>Reviews per day. Darker means more.</p></div></div>
+            <div class="panel-body">
+              <div class="heat" id="heat"></div>
+              <div class="heat-key"><span>Fewer</span><i style="background: var(--sunk)"></i><i style="background: color-mix(in srgb, var(--blue) 22%, var(--sunk))"></i><i style="background: color-mix(in srgb, var(--blue) 45%, var(--sunk))"></i><i style="background: color-mix(in srgb, var(--blue) 70%, var(--sunk))"></i><i style="background: var(--blue)"></i><span>More</span></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><h3>Words that keep slipping</h3><p>Most "Again" answers this month</p></div></div>
+            <div class="panel-body" style="padding-top: 6px">
+              <ul class="nextlist">
+                <li><span>scrutinise</span><small>4 times again, 42% correct</small><i data-lv="C1"></i></li>
+                <li><span>discrepancy</span><small>3 times again, 50% correct</small><i data-lv="C1"></i></li>
+                <li><span>ambiguous</span><small>3 times again, 62% correct</small><i data-lv="B2"></i></li>
+                <li><span>inherent</span><small>2 times again, 67% correct</small><i data-lv="C1"></i></li>
+              </ul>
+            </div>
+            <div class="panel-foot"><button class="btn btn-secondary btn-sm btn-block" type="button" data-go="test">Practise these four</button></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ═══ WORDS ═══ -->
+      <section class="view" data-view="words" data-crumb="My words" hidden>
+        <div class="page-head">
+          <div><h1>My words</h1><p>Every word in your deck, with where it stands and when you will see it next.</p></div>
+          <div class="actions"><button class="btn btn-secondary" type="button"><svg class="ico"><use href="#i-download"/></svg>Export</button><button class="btn btn-primary" type="button"><svg class="ico"><use href="#i-plus"/></svg>Add word</button></div>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px">
+          <label class="find" style="display: flex; margin-left: 0; width: min(300px, 100%)"><svg class="ico"><use href="#i-search"/></svg><input id="wordFilter" type="search" placeholder="Filter words" aria-label="Filter words"></label>
+          <div class="seg" id="stateFilter">
+            <button type="button" aria-pressed="true" data-s="all">All</button><button type="button" aria-pressed="false" data-s="new">New</button><button type="button" aria-pressed="false" data-s="learning">Learning</button><button type="button" aria-pressed="false" data-s="review">Review</button><button type="button" aria-pressed="false" data-s="mastered">Mastered</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr>
+              <th><button type="button" data-sort="w" aria-sort="ascending">Word<svg class="ico"><use href="#i-sort"/></svg></button></th>
+              <th><button type="button" data-sort="l">Level<svg class="ico"><use href="#i-sort"/></svg></button></th>
+              <th>State</th>
+              <th><button type="button" data-sort="n">Next review<svg class="ico"><use href="#i-sort"/></svg></button></th>
+              <th class="r"><button type="button" data-sort="a">Correct<svg class="ico"><use href="#i-sort"/></svg></button></th>
+            </tr></thead>
+            <tbody id="wordRows"></tbody>
+          </table>
+          <div class="foot-row"><span id="wordCount">Showing 12 of 1,000</span><span class="actions"><button class="btn btn-secondary btn-sm" type="button" disabled>Previous</button><button class="btn btn-secondary btn-sm" type="button">Next</button></span></div>
+        </div>
+      </section>
+
+      <!-- ═══ PROFILE ═══ -->
+      <section class="view" data-view="profile" data-crumb="Profile" hidden>
+        <div class="page-head"><div><h1>Profile</h1><p>Your account, your level and what you have earned.</p></div></div>
+        <div class="two">
+          <section class="panel">
+            <div class="panel-body" style="display: flex; flex-direction: column; gap: 18px; height: 100%">
+              <div class="acct"><span class="avatar">RA</span><div><b>Rafi Ahmed</b><small>Studying since 2 September</small></div></div>
+              <dl class="dl">
+                <dt>Words in deck</dt><dd>1,000</dd>
+                <dt>XP</dt><dd>12,480, level 9</dd>
+                <dt>Next level</dt><dd>1,520 XP to go</dd>
+              </dl>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: auto">
+                <span class="sync"><i></i>Signed in, synced 2 minutes ago</span>
+                <button class="btn btn-secondary btn-sm" type="button">Edit profile</button>
+              </div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><h3>Level check</h3><p>Placed on 3 December from 24 questions</p></div><button class="btn btn-secondary btn-sm" type="button">Retake</button></div>
+            <div class="panel-body">
+              <div class="big-level"><span class="lv-g" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b></span><strong>B2</strong><span><b style="display: block; font-size: 15px">Upper-intermediate</b><span class="muted" style="font-size: 14px">Fourth of six CEFR levels</span></span></div>
+              <p style="margin: 16px 0 0; font-size: 14px; color: var(--ink-2)">To reach C1, the gap is about 70 more C1 words and C1 retention above 80%. It is 71% today.</p>
+            </div>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="panel-head"><div><h3>Achievements</h3><p>4 of 5 earned, each stamped on the day.</p></div></div>
+          <div class="panel-body"><div class="stamps" id="medals"></div></div>
+        </section>
+      </section>
+
+      <!-- ═══ SETTINGS ═══ -->
+      <section class="view" data-view="settings" data-crumb="Settings" hidden>
+        <div class="page-head"><div><h1>Settings</h1><p>Saved on this device. A phone and a laptop usually want different reminders.</p></div></div>
+        <div class="set-sec">
+          <div><h3>Appearance</h3><p>Choose a theme, or follow your device.</p></div>
+          <div class="themes" id="themes" role="radiogroup" aria-label="Theme">
+            <button class="theme" type="button" role="radio" data-skin="day"><span class="pv pv-light"><i></i><i></i></span><b>Light</b></button>
+            <button class="theme" type="button" role="radio" data-skin="night"><span class="pv pv-dark"><i></i><i></i></span><b>Dark</b></button>
+            <button class="theme" type="button" role="radio" data-skin="auto"><span class="pv pv-auto"><i></i><i></i></span><b>System</b></button>
+          </div>
+        </div>
+        <div class="set-sec">
+          <div><h3>Study</h3><p>How much each day, and what a card shows.</p></div>
+          <div class="panel set-rows">
+            <div class="set-row"><div><b>Daily review goal</b><small>Meeting it keeps your streak.</small></div><div class="stepper" data-step="5" data-min="5" data-max="200"><button type="button" aria-label="Fewer">−</button><output>30</output><button type="button" aria-label="More">+</button></div></div>
+            <div class="set-row"><div><b>New words per day</b><small>More now means more reviews next week.</small></div><div class="stepper" data-step="1" data-min="1" data-max="50"><button type="button" aria-label="Fewer">−</button><output>10</output><button type="button" aria-label="More">+</button></div></div>
+            <div class="set-row"><div><b>Show the Bangla meaning</b><small>Under the definition, once a card is turned.</small></div><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Show the Bangla meaning"></button></div>
+            <div class="set-row"><div><b>Card order</b><small>Within the reviews that are due.</small></div><select class="select" aria-label="Card order"><option>Most overdue first</option><option>Random</option><option>Hardest first</option></select></div>
+          </div>
+        </div>
+        <div class="set-sec">
+          <div><h3>Reminders</h3><p>Only sent on days you have not met your goal.</p></div>
+          <div class="panel set-rows">
+            <div class="set-row"><div><b>Study reminders</b><small>A notification at the times below.</small></div><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Study reminders"></button></div>
+            <div class="set-row"><div><b>Times</b><small>Up to three a day.</small></div><div class="actions"><span class="tag num">07:30</span><span class="tag num">13:00</span><span class="tag num">21:30</span></div></div>
+          </div>
+        </div>
+        <div class="set-sec">
+          <div><h3>Assistant</h3><p>API keys stay on your server and never reach this device.</p></div>
+          <div class="panel set-rows">
+            <div class="set-row"><div><b>Who answers</b><small>The built-in dictionary works offline.</small></div><div class="seg" id="engine"><button type="button" aria-pressed="false">Built-in</button><button type="button" aria-pressed="true">Gemini</button><button type="button" aria-pressed="false">Claude</button></div></div>
+            <div class="set-row"><div><b>Suggestions on the overview</b><small>Short, signed notes based on your counts and rates.</small></div><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Suggestions on the overview"></button></div>
+          </div>
+        </div>
+        <div class="set-sec">
+          <div><h3>Account and data</h3><p>Signed in as Rafi Ahmed.</p></div>
+          <div class="panel set-rows">
+            <div class="set-row"><div><b>Sync across devices</b><small>Your words and progress, not your settings.</small></div><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Sync across devices"></button></div>
+            <div class="set-row"><div><b>Export my data</b><small>A JSON file of every word and review.</small></div><button class="btn btn-secondary btn-sm" type="button"><svg class="ico"><use href="#i-download"/></svg>Export</button></div>
+            <div class="set-row"><div><b>Sign out</b><small>Your deck stays on this device.</small></div><button class="btn btn-secondary btn-sm" type="button">Sign out</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Main">
+  <a href="#overview" data-go="overview"><svg class="ico"><use href="#i-home"/></svg>Overview</a>
+  <a href="#learn" data-go="learn"><svg class="ico"><use href="#i-learn"/></svg>Learn</a>
+  <a href="#modules" data-go="modules"><svg class="ico"><use href="#i-modules"/></svg>Modules</a>
+  <a href="#test" data-go="test"><svg class="ico"><use href="#i-test"/></svg>Test</a>
+  <button type="button" id="moreBtn" aria-expanded="false"><svg class="ico"><use href="#i-more"/></svg>More</button>
+</nav>
+<div class="more" id="more" hidden>
+  <a href="#ask" data-go="ask"><svg class="ico"><use href="#i-ask"/></svg>Ask a tutor</a>
+  <a href="#progress" data-go="progress"><svg class="ico"><use href="#i-progress"/></svg>Progress</a>
+  <a href="#words" data-go="words"><svg class="ico"><use href="#i-words"/></svg>My words</a>
+  <a href="#profile" data-go="profile"><svg class="ico"><use href="#i-profile"/></svg>Profile</a>
+  <a href="#settings" data-go="settings"><svg class="ico"><use href="#i-settings"/></svg>Settings</a>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerHead" hidden>
+  <div class="drawer-head">
+    <span class="bot"><svg class="ico"><use href="#i-spark"/></svg></span>
+    <h2 id="drawerHead">Assistant</h2>
+    <span class="tag tag-review">Gemini</span>
+    <button class="icon-btn" type="button" id="assistClose" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="context"><b>What it can see:</b> 12 due, 18 of 30 done today, 86% correct this week, a 14-day streak, B2 placement, IELTS set 7 in progress. Counts and rates only, never your word list.</div>
+    <div class="actions" id="assistPrompts">
+      <button class="chip-btn" type="button" aria-pressed="true" data-a="next">What should I learn next?</button>
+      <button class="chip-btn" type="button" aria-pressed="false" data-a="how">How am I doing?</button>
+      <button class="chip-btn" type="button" aria-pressed="false" data-a="week">Plan my week</button>
+    </div>
+    <div class="reply" id="assistReply"></div>
+  </div>
+  <div class="drawer-foot">
+    <form class="row" id="assistForm"><input class="text-input" type="text" placeholder="Ask about your learning" aria-label="Ask about your learning"><button class="btn btn-primary" type="submit">Ask</button></form>
+    <small>Sample answers. In the app these come from your server.</small>
+  </div>
+</aside>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
+  };
+  const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
+  /* Level signal: one step per CEFR level, lit up to the level, or across a range. */
+  function lv(spec) {
+    const [from, to = from] = spec.split('-');
+    const a = LEVELS.indexOf(from), b = LEVELS.indexOf(to);
+    const bars = LEVELS.map((_, i) => `<b class="${i >= a && i <= b ? 'on' : i < a ? 'lo' : ''}"></b>`).join('');
+    const label = a === b ? from : `${from}–${to}`;
+    return `<span class="lv" title="CEFR ${label}"><span class="lv-g" aria-hidden="true">${bars}</span>${label}</span>`;
+  }
+  const hydrateLevels = (root = document) => { for (const el of $$('[data-lv]', root)) el.outerHTML = lv(el.dataset.lv); };
+
+  // ── theme ──────────────────────────────────────────────────────────
+  const root = document.documentElement;
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  function isDark() {
+    const skin = root.getAttribute('data-skin');
+    if (skin) return skin === 'night';
+    const host = root.getAttribute('data-theme');
+    if (host) return host === 'dark';
+    return mq.matches;
+  }
+  function applySkin(choice) {
+    if (choice === 'day' || choice === 'night') root.setAttribute('data-skin', choice);
+    else root.removeAttribute('data-skin');
+    store.set('margin-skin', choice);
+    const dark = isDark();
+    $('#skinIcon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+    $('#skinFlip').setAttribute('aria-label', dark ? 'Switch to light' : 'Switch to dark');
+    for (const t of $$('#themes .theme')) t.setAttribute('aria-checked', String(t.dataset.skin === choice));
+    drawRetention();
+  }
+  $('#skinFlip').addEventListener('click', () => applySkin(isDark() ? 'day' : 'night'));
+  for (const t of $$('#themes .theme')) t.addEventListener('click', () => applySkin(t.dataset.skin));
+  mq.addEventListener?.('change', () => applySkin(store.get('margin-skin') || 'auto'));
+  /* The host can change its theme at any time; keep the toggle's icon honest. */
+  const themeWatch = new MutationObserver(() => applySkin(store.get('margin-skin') || 'auto'));
+  themeWatch.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // ── routing ────────────────────────────────────────────────────────
+  const views = $$('.view');
+  function go(name) {
+    const view = views.find((v) => v.dataset.view === name) || views[0];
+    for (const v of views) v.hidden = v !== view;
+    for (const a of $$('.nav a, .tabbar a, .more a')) {
+      if (a.dataset.go === view.dataset.view) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+    const inMore = ['ask', 'progress', 'words', 'profile', 'settings'].includes(view.dataset.view);
+    $('#moreBtn').toggleAttribute('aria-current', inMore);
+    $('#crumb').textContent = view.dataset.crumb;
+    if (location.hash !== `#${view.dataset.view}`) history.replaceState(null, '', `#${view.dataset.view}`);
+    $('#more').hidden = true;
+    scrollTo({ top: 0 });
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-go]');
+    if (!t) return;
+    e.preventDefault();
+    go(t.dataset.go);
+  });
+  $('#moreBtn').addEventListener('click', () => {
+    const m = $('#more');
+    m.hidden = !m.hidden;
+    $('#moreBtn').setAttribute('aria-expanded', String(!m.hidden));
+  });
+
+  // ── overview ───────────────────────────────────────────────────────
+  const now = new Date();
+  const hour = now.getHours();
+  $('#greeting').textContent = `Good ${hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}, Rafi`;
+  const dayFmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  $('#heroDate').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+  const weekday = (d) => d.toLocaleDateString('en-GB', { weekday: 'long' });
+  const addDays = (n) => { const d = new Date(now); d.setDate(d.getDate() + n); return d; };
+
+  let seed = 11;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const past = Array.from({ length: 29 }, () => (rand() < 0.08 ? 0 : 8 + Math.floor(rand() * 24)));
+  const today = { done: 18, due: 12 };
+  const ahead = [18, 9, 22, 14, 6, 11];
+  const totals = [...past, today.done + today.due, ...ahead];
+  const scale = Math.ceil(Math.max(...totals) / 10) * 10;
+  const pct = (v) => `${(v / scale) * 100}%`;
+  const peak = ahead.indexOf(Math.max(...ahead));
+  const reviewed = past.reduce((s, v) => s + v, 0) + today.done;
+
+  $('#actTitle').textContent = `${reviewed.toLocaleString('en')} reviews in 30 days. ${weekday(addDays(peak + 1))} is the busiest day ahead.`;
+  const ticks = Array.from({ length: scale / 10 + 1 }, (_, i) => i * 10);
+  $('#actY').innerHTML = ticks.map((t) => `<span style="bottom: ${pct(t)}">${t}</span>`).join('');
+  $('#actPlot').insertAdjacentHTML('afterbegin', ticks.slice(1).map((t) => `<div class="gl" style="bottom: ${pct(t)}"></div>`).join(''));
+  const plot = $('#actPlot');
+  /* On a narrow panel the chart keeps two weeks of history, so bars stay
+     wide enough to read and the labels above them never collide. */
+  function drawActivity() {
+    const W = plot.clientWidth;
+    if (W < 40) return;
+    const n = W < 560 ? 13 : 29;
+    const shown = past.slice(29 - n);
+    const cols = n + 1 + ahead.length;
+    const tpl = `repeat(${cols}, minmax(0, 1fr))`;
+    $('#actBars').style.gridTemplateColumns = tpl;
+    $('#actX').style.gridTemplateColumns = tpl;
+    $('#actBars').innerHTML = [
+      ...shown.map((v) => `<span class="col" style="height: ${pct(v)}"><i class="done" style="flex: 1"></i></span>`),
+      `<span class="col" style="height: ${pct(today.done + today.due)}"><i class="done" style="flex: ${today.done}"></i><i class="due" style="flex: ${today.due}"></i><span class="val">${today.due} left</span></span>`,
+      ...ahead.map((v, i) => `<span class="col" style="height: ${pct(v)}"><i class="due" style="flex: 1"></i>${i === peak ? `<span class="val">${v} due</span>` : ''}</span>`),
+    ].join('');
+    $('#actSub').textContent = n === 29 ? 'Done each day for 30 days, and what is scheduled for the week ahead' : 'The last two weeks, and what is scheduled for the week ahead';
+    const marks = n === 29 ? [0, 10, 20] : [0, 7];
+    const span = n === 29 ? 7 : 5;
+    $('#actX').innerHTML = marks.map((i) => `<span style="grid-column: ${i + 1} / span ${span}">${dayFmt(addDays(i - n))}</span>`).join('')
+      + `<b style="grid-column: ${n + 1} / span 5">Today</b>`;
+  }
+  const actObserver = new ResizeObserver(drawActivity);
+  actObserver.observe(plot);
+  const studiedDays = past.filter((v) => v > 0).length + 1;
+  const best = Math.max(...past);
+  $('#actFigs').innerHTML = [
+    ['Average a day', Math.round(reviewed / studiedDays)],
+    ['Best day', `${best}, ${dayFmt(addDays(past.indexOf(best) - 29))}`],
+    ['Days missed', past.filter((v) => v === 0).length],
+    ['Due next 7 days', today.due + ahead.reduce((a, b) => a + b, 0)],
+  ].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
+
+  const known = [312, 248, 201, 146, 71, 22];
+  const most = Math.max(...known);
+  $('#lvlRows').innerHTML = known.map((n, i) => `<div class="lvl-row">${lv(LEVELS[i])}<div class="meter"><i style="width: ${(n / most) * 100}%"></i></div><span class="num">${n}</span></div>`).join('');
+
+  // ── learn ──────────────────────────────────────────────────────────
+  const deck = [
+    { term: 'ephemeral', ipa: '/ɪˈfem(ə)rəl/', pos: 'adjective', level: 'C1', state: 'learning', src: 'IELTS, set 7',
+      def: 'Lasting for a very short time.', bn: 'ক্ষণস্থায়ী',
+      ex: ['The mist on the river was ephemeral, gone before the first ferry crossed.', 'Most online trends are ephemeral: everywhere for a week, then forgotten.'],
+      syn: ['fleeting', 'short-lived', 'transient'], aid: 'Greek epi (on) + hemera (day): something that lasts only a day.', gaps: ['1 min', '6 min', '10 min', '4 days'] },
+    { term: 'meticulous', ipa: '/məˈtɪkjələs/', pos: 'adjective', level: 'B2', state: 'review', src: 'IELTS, set 6',
+      def: 'Showing great attention to detail; very careful and precise.', bn: 'অতি যত্নশীল',
+      ex: ['She kept meticulous notes of every experiment.', 'His meticulous planning left nothing to chance.'],
+      syn: ['thorough', 'painstaking', 'scrupulous'], aid: 'Someone meticulous ticks every item on the list.', gaps: ['10 min', '2 days', '6 days', '13 days'] },
+    { term: 'pragmatic', ipa: '/præɡˈmætɪk/', pos: 'adjective', level: 'C1', state: 'new', src: 'IELTS, set 7',
+      def: 'Dealing with things sensibly and realistically rather than by theory.', bn: 'বাস্তববাদী',
+      ex: ['We took a pragmatic approach and fixed the worst problems first.', 'She is pragmatic about money.'],
+      syn: ['practical', 'realistic', 'sensible'], aid: 'Same root as "practice": what works in practice.', gaps: ['1 min', '6 min', '10 min', '4 days'] },
+    { term: 'alleviate', ipa: '/əˈliːvieɪt/', pos: 'verb', level: 'C1', state: 'review', src: 'IELTS, set 5',
+      def: 'To make suffering, a problem or a burden less severe.', bn: 'উপশম করা',
+      ex: ['The new bypass alleviated traffic in the town centre.', 'Nothing alleviated the pain until the medication arrived.'],
+      syn: ['ease', 'relieve', 'mitigate'], aid: 'Levis is Latin for light: it lightens the load.', gaps: ['10 min', '3 days', '8 days', '19 days'] },
+    { term: 'candid', ipa: '/ˈkændɪd/', pos: 'adjective', level: 'C1', state: 'learning', src: 'SAT, set 2',
+      def: 'Honest and straightforward, even when the truth is uncomfortable.', bn: 'অকপট',
+      ex: ['To be candid, the first draft was poor.', 'She gave a candid account of her mistakes.'],
+      syn: ['frank', 'forthright', 'blunt'], aid: 'A candid photo catches you as you really are.', gaps: ['1 min', '6 min', '10 min', '4 days'] },
+    { term: 'undermine', ipa: '/ˌʌndəˈmaɪn/', pos: 'verb', level: 'C1', state: 'new', src: 'IELTS, set 7',
+      def: 'To weaken something gradually, especially confidence or authority.', bn: 'ক্ষুণ্ণ করা',
+      ex: ['Constant criticism undermined her confidence.', 'The leaks undermined the whole negotiation.'],
+      syn: ['weaken', 'erode', 'sabotage'], aid: 'Dig a mine under a wall until it falls.', gaps: ['1 min', '6 min', '10 min', '4 days'] },
+  ];
+  const GRADE = ['Again', 'Hard', 'Good', 'Easy'];
+  const VC = [['var(--red)', 'var(--red-tint)'], ['var(--amber)', 'var(--amber-tint)'], ['var(--green)', 'var(--green-tint)'], ['var(--blue)', 'var(--blue-tint)']];
+  const spoken = { '1 min': 'one minute', '6 min': 'six minutes', '10 min': 'ten minutes' };
+  const run = { at: 0, phase: 'front', right: 3, xp: 36, base: 4, last: null };
+  const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const bolden = (s, term) => esc(s).replace(new RegExp(`\\b(${term.replace(/(ate|e|ous|ic|id)$/i, '')}\\w*)`, 'i'), '<b>$1</b>');
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+  const flip = $('#flip'), flipTilt = $('#flipTilt');
+  const each = (k, fn) => { for (const el of $$(`[data-k="${k}"]`, $('#card'))) fn(el); };
+  function drawCard() {
+    const w = deck[run.at];
+    $('#card').hidden = false;
+    $('#cardFoot').hidden = false;
+    $('#doneCard').hidden = true;
+    each('term', (el) => { el.textContent = w.term; });
+    each('ipa', (el) => { el.textContent = w.ipa; });
+    each('pos', (el) => { el.textContent = w.pos; });
+    each('state', (el) => { el.textContent = cap(w.state); el.className = `tag tag-dot tag-${w.state}`; });
+    each('src', (el) => { el.textContent = w.src; });
+    each('lv', (el) => { el.innerHTML = lv(w.level); });
+    $('#cardDef').textContent = w.def;
+    $('#cardBn').textContent = w.bn;
+    $('#cardEx').innerHTML = w.ex.map((e) => `<li>${bolden(e, w.term)}</li>`).join('');
+    $('#cardSyn').innerHTML = `Synonyms ${w.syn.map((x) => `<span class="tag">${x}</span>`).join('')}`;
+    $('#cardAid').textContent = w.aid;
+    $$('#grades .grade span').forEach((x, i) => { x.textContent = w.gaps[i]; });
+    const side = run.phase === 'front' ? 'front' : 'back';
+    flip.dataset.side = side;
+    $('#faceFront').inert = side === 'back';
+    $('#faceBack').inert = side === 'front';
+    $('#reveal').hidden = run.phase !== 'front';
+    $('#grades').hidden = run.phase !== 'back';
+    $('#graded').hidden = run.phase !== 'graded';
+    const graded = run.base - 1 + run.at + (run.phase === 'graded' ? 1 : 0);
+    $('#cardNo').textContent = run.base + run.at;
+    $('#cardFill').style.width = `${((run.base + run.at) / 20) * 100}%`;
+    $('#timeLeft').textContent = `About ${Math.max(1, Math.round((20 - graded) * 0.4))} minutes left`;
+    $('#sReviewed').textContent = graded;
+    $('#sRight').textContent = `${run.right} of ${graded}`;
+    $('#sXp').textContent = `+${run.xp}`;
+    const upcoming = deck.slice(run.at + 1, run.at + 5);
+    $('#upnext').innerHTML = upcoming.length
+      ? upcoming.map((n) => `<li><span>${n.term}</span><small>${cap(n.state)}</small>${lv(n.level)}</li>`).join('')
+      : '<li><small>Last card of this round</small></li>';
+  }
+  /* A new card is dealt face up: no flip back through the old answer. */
+  function deal() {
+    flip.classList.add('instant');
+    drawCard();
+    void flip.offsetWidth;
+    flip.classList.remove('instant');
+    flipTilt.classList.remove('deal');
+    void flipTilt.offsetWidth;
+    flipTilt.classList.add('deal');
+  }
+  function reveal() { if (run.phase === 'front') { run.phase = 'back'; drawCard(); } }
+  function grade(g) {
+    if (run.phase !== 'back') return;
+    const w = deck[run.at];
+    run.last = { right: run.right, xp: run.xp };
+    if (g > 0) run.right += 1;
+    run.xp += g > 0 ? 12 : 4;
+    run.phase = 'graded';
+    const v = $('#verdict');
+    v.style.setProperty('--vc', VC[g][0]);
+    v.style.setProperty('--vt', VC[g][1]);
+    $('use', v).setAttribute('href', g === 0 ? '#i-undo' : '#i-check');
+    $('span', v).textContent = `${GRADE[g]}. You will see it again in ${spoken[w.gaps[g]] || w.gaps[g]}.`;
+    $('#undoWord').textContent = w.term;
+    $('#nextWord').firstChild.textContent = run.at === deck.length - 1 ? 'Finish round' : 'Next word';
+    drawCard();
+  }
+  const say = (n) => ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][n] || String(n);
+  function burst() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const hues = ['var(--blue)', 'var(--blue-tint-2)', 'var(--red)', 'var(--green)', 'var(--blue)'];
+    $('#confetti').innerHTML = Array.from({ length: 40 }, (_, i) => `<i style="--x: ${Math.round(rand() * 100)}%; --dx: ${Math.round((rand() - 0.5) * 180)}px; --r: ${Math.round(360 + rand() * 720)}deg; --d: ${(1.5 + rand() * 1.3).toFixed(2)}s; --w: ${(rand() * 0.5).toFixed(2)}s; --c: ${hues[i % hues.length]}"></i>`).join('');
+    clearTimeout(burst.t);
+    burst.t = setTimeout(() => { $('#confetti').innerHTML = ''; }, 3600);
+  }
+  function next() {
+    if (run.phase !== 'graded') return;
+    if (run.at === deck.length - 1) {
+      const graded = run.base + run.at;
+      const left = 20 - graded;
+      const p = Math.round((run.right / graded) * 100);
+      $('#doneLine').textContent = `${say(graded)} cards, ${p === 100 ? 'all answered correctly' : `${p}% correct`}. ${say(left)} more ${left === 1 ? 'is' : 'are'} due today, and your streak is already safe.`;
+      $('#card').hidden = true;
+      $('#cardFoot').hidden = true;
+      $('#doneCard').hidden = false;
+      $('#upnext').innerHTML = '<li><small>Round finished</small></li>';
+      run.phase = 'done';
+      burst();
+      return;
+    }
+    run.at += 1;
+    run.phase = 'front';
+    deal();
+  }
+  function undo() {
+    if (run.phase !== 'graded' || !run.last) return;
+    run.right = run.last.right;
+    run.xp = run.last.xp;
+    run.phase = 'back';
+    drawCard();
+  }
+  $('#reveal').addEventListener('click', reveal);
+  for (const b of $$('#grades .grade')) b.addEventListener('click', () => grade(Number(b.dataset.g)));
+  $('#nextWord').addEventListener('click', next);
+  $('#undo').addEventListener('click', undo);
+  $('#again').addEventListener('click', () => { run.at = 0; run.phase = 'front'; deal(); });
+  $('#faceFront').addEventListener('click', (e) => { if (!e.target.closest('.speak')) reveal(); });
+
+  // ── modules ────────────────────────────────────────────────────────
+  const modules = [
+    ['Grade 1–5', 'School', 'A1-A2', 505, 'The first few thousand words everything else is built on.', 'i-cap', 100],
+    ['Grade 6–8', 'School', 'A2-B1', 518, 'Middle-school English: longer words and the first abstract ones.', 'i-cap', 100],
+    ['Grade 9–10', 'School', 'B1-B2', 400, 'What secondary-school reading and writing starts to assume.', 'i-cap', 72],
+    ['Grade 11–12', 'School', 'B2-C1', 400, 'Higher-secondary English: argument, analysis and essay words.', 'i-cap', 18],
+    ['University', 'School', 'C1-C2', 400, 'Academic register for lectures, papers and seminars.', 'i-cap', 0],
+    ['IELTS General Training', 'Exams', 'B1-B2', 400, 'Everyday and workplace English, as GT tests it.', 'i-exam', 0],
+    ['IELTS', 'Exams', 'B2-C1', 400, 'Academic words that carry marks in Writing Task 2 and Reading.', 'i-exam', 34],
+    ['SAT', 'Exams', 'C1', 400, 'The judgement and degree words US college tests return to.', 'i-exam', 12],
+    ['Admission (BD)', 'Exams', 'B2-C1', 400, 'Synonym and antonym drills for Bangladeshi admission tests.', 'i-exam', 8],
+    ['Job & Workplace', 'Work & life', 'B1-C1', 400, 'Interviews, email, contracts and getting things done.', 'i-brief', 0],
+    ['Native & Everyday', 'Work & life', 'A2-B1', 400, 'Plain, high-frequency words that make speech sound natural.', 'i-ask', 0],
+    ['Elite', 'Work & life', 'C2', 400, 'Rare and literary words that make a reader stop.', 'i-words', 3],
+    ['Science & Medicine', 'Work & life', 'B2-C1', 400, 'Labs, bodies and papers, useful well beyond exams.', 'i-brief', 0],
+    ['Compounds & Phrases', 'Work & life', 'B1-C1', 400, 'Hyphenated and multi-word entries dictionaries hide at the back.', 'i-words', 0],
+  ];
+  const GROUP_NAME = { School: 'School', Exams: 'Exams', 'Work & life': 'Work and life' };
+  let modGroup = 'all';
+  function drawModules() {
+    const q = $('#modSearch').value.trim().toLowerCase();
+    const groups = ['School', 'Exams', 'Work & life'].filter((g) => modGroup === 'all' || g === modGroup);
+    const rows = [];
+    for (const g of groups) {
+      const list = modules.filter((m) => m[1] === g && (!q || m[0].toLowerCase().includes(q) || m[4].toLowerCase().includes(q)));
+      if (!list.length) continue;
+      const words = list.reduce((s, m) => s + m[3], 0);
+      rows.push(`<tr class="group"><td colspan="6">${GROUP_NAME[g]}<span>${list.length} ${list.length === 1 ? 'module' : 'modules'}, ${words.toLocaleString('en')} words</span></td></tr>`);
+      for (const [title, , level, count, blurb, icon, p] of list) {
+        const sets = Math.ceil(count / 10);
+        const status = p === 100 ? '<span class="tag tag-mastered">Finished</span>' : p > 0 ? '<span class="tag tag-review">In progress</span>' : '<span class="tag">Not started</span>';
+        const act = p === 100 ? 'Review' : p > 0 ? 'Continue' : 'Start';
+        rows.push(`<tr>
+          <td class="wide"><div style="display: flex; gap: 12px; align-items: center"><span class="mod-ico"><svg class="ico"><use href="#${icon}"/></svg></span><div><b style="display: block; font-size: 14px; font-weight: 600">${esc(title)}</b><small class="muted" style="font-size: 13px">${blurb}</small></div></div></td>
+          <td data-l="">${lv(level)}</td>
+          <td class="r num" data-l="Words">${count}</td>
+          <td class="wide" data-l=""><div class="cell-prog"><div class="meter${p === 100 ? ' done' : ''}"><i style="width: ${p}%"></i></div><span class="num muted" style="font-size: 13px">${p === 100 ? `${sets} sets` : `${Math.round((sets * p) / 100)} of ${sets} sets`}</span></div></td>
+          <td data-l="">${status}</td>
+          <td class="r"><button class="btn btn-secondary btn-sm" type="button" data-go="learn">${act}</button></td>
+        </tr>`);
+      }
+    }
+    $('#modRows').innerHTML = rows.join('') || '<tr><td colspan="6" class="muted">No modules match that.</td></tr>';
+  }
+  for (const t of $$('#modTabs button')) {
+    t.addEventListener('click', () => {
+      for (const o of $$('#modTabs button')) o.setAttribute('aria-selected', String(o === t));
+      modGroup = t.dataset.g;
+      drawModules();
+    });
+  }
+  $('#modSearch').addEventListener('input', drawModules);
+
+  // ── test ───────────────────────────────────────────────────────────
+  const modes = [
+    ['Flashcards', 'See it, recall it, turn it over. Not marked.'],
+    ['Quiz', 'Four options, one right answer. Quick and marked.'],
+    ['In a sentence', 'Fill the gap, or use the word in a sentence of your own.'],
+    ['Written exam', 'Fifteen mixed questions with one mark at the end.'],
+    ['Spelling', 'Read the meaning, then type the word.'],
+  ];
+  $('#modes').innerHTML = modes.map(([m, h], i) => `<button class="radio" type="button" role="radio" aria-checked="${i === 1}"><span class="dot"></span><span><b>${m}</b><small>${h}</small></span></button>`).join('');
+  for (const r of $$('#modes .radio')) r.addEventListener('click', () => { for (const o of $$('#modes .radio')) o.setAttribute('aria-checked', String(o === r)); });
+  for (const seg of ['#subject', '#qcount', '#engine', '#range']) {
+    for (const b of $$(`${seg} button`)) b.addEventListener('click', () => { for (const o of $$(`${seg} button`)) o.setAttribute('aria-pressed', String(o === b)); });
+  }
+  $('#startTest').addEventListener('click', () => { $('#options .option')?.focus(); });
+  function answer(opt) {
+    if (opt.disabled) return;
+    const right = opt.dataset.right === 'true';
+    for (const o of $$('#options .option')) {
+      o.disabled = true;
+      if (o.dataset.right === 'true') { o.classList.add('right'); o.insertAdjacentHTML('beforeend', '<svg class="ico"><use href="#i-check"/></svg>'); }
+    }
+    if (!right) { opt.classList.add('wrong'); opt.insertAdjacentHTML('beforeend', '<svg class="ico"><use href="#i-x"/></svg>'); }
+    $('#quizNote').textContent = right ? 'Correct. 10 XP added.' : 'Not quite. The answer is authority.';
+    $('#score').textContent = right ? '3 / 3' : '2 / 3';
+    $('#quizNext').hidden = false;
+  }
+  for (const o of $$('#options .option')) o.addEventListener('click', () => answer(o));
+  $('#quizNext').addEventListener('click', () => {
+    for (const o of $$('#options .option')) { o.disabled = false; o.classList.remove('right', 'wrong'); $('.ico', o)?.remove(); }
+    $('#quizNote').textContent = 'Choose one answer. A right answer earns 10 XP.';
+    $('#score').textContent = '2 / 2';
+    $('#quizNext').hidden = true;
+  });
+
+  // ── ask ────────────────────────────────────────────────────────────
+  function post(text, who) {
+    let el;
+    if (who === 'me') {
+      el = document.createElement('div');
+      el.className = 'msg-me';
+      el.textContent = text;
+    } else {
+      el = document.createElement('div');
+      el.className = 'msg-ai';
+      el.innerHTML = '<span class="bot"><svg class="ico"><use href="#i-spark"/></svg></span><div><div class="who"><b>Tutor</b>Sample reply</div><p></p></div>';
+      $('p', el).textContent = text;
+    }
+    $('#thread').append(el);
+    el.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }
+  $('#composer').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = $('#askInput').value.trim();
+    if (!q) return;
+    $('#askInput').value = '';
+    post(q, 'me');
+    setTimeout(() => post('In the app, the tutor answers here using Gemini or Claude through your server, or the built-in dictionary when no server is connected.', 'ai'), 350);
+  });
+  for (const c of $$('#composer .chip-btn')) c.addEventListener('click', () => { $('#askInput').value = c.dataset.q; $('#askInput').focus(); });
+
+  // ── progress ───────────────────────────────────────────────────────
+  const weekly = [78, 80, 79, 82, 81, 83, 84, 83, 85, 84, 86, 86];
+  const rise = weekly[weekly.length - 1] - weekly[0];
+  $('#retTitle').textContent = `Retention has risen ${rise} points in ${weekly.length} weeks`;
+  const fig = $('#retFig');
+  const svg = $('svg', fig);
+  function drawRetention() {
+    const W = fig.clientWidth, H = fig.clientHeight;
+    if (W < 40) return;
+    const m = { l: 36, r: 44, t: 12, b: 28 };
+    const lo = 70, hi = 90;
+    const x = (i) => m.l + (i / (weekly.length - 1)) * (W - m.l - m.r);
+    const y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+    const grid = [70, 75, 80, 85, 90].map((v) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v === lo ? '' : 'stroke-dasharray="3 3"'}/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join('');
+    const pts = weekly.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    const area = `M${x(0)},${y(lo)} L${pts.split(' ').join(' L')} L${x(weekly.length - 1)},${y(lo)} Z`;
+    const every = W < 520 ? 3 : 2;
+    const labels = weekly.map((_, i) => (i % every === 0 ? `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${dayFmt(addDays(-7 * (weekly.length - 1 - i)))}</text>` : '')).join('');
+    const last = weekly.length - 1;
+    svg.innerHTML = `${grid}
+      <path d="${area}" fill="var(--blue)" fill-opacity=".08"/>
+      <polyline points="${pts}" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      ${weekly.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === last ? 4.5 : 3}" fill="${i === last ? 'var(--blue)' : 'var(--panel)'}" stroke="var(--blue)" stroke-width="2"/>`).join('')}
+      <text class="lead" x="${x(last) + 10}" y="${y(weekly[last]) + 4}">${weekly[last]}%</text>
+      ${labels}`;
+  }
+  const retObserver = new ResizeObserver(drawRetention);
+  retObserver.observe(fig);
+
+  const retention = [96, 93, 89, 84, 71, 58];
+  $('#retRows').innerHTML = retention.map((r, i) => `<tr><td>${lv(LEVELS[i])}</td><td><div class="meter${r >= 80 ? '' : ''}"><i style="width: ${r}%; ${r < 75 ? 'background: var(--red)' : ''}"></i></div></td><td class="r num" style="font-weight: 600">${r}%</td></tr>`).join('');
+
+  const todayIdx = (now.getDay() + 6) % 7;
+  let hseed = 7;
+  const hrand = () => { hseed = (hseed * 16807) % 2147483647; return hseed / 2147483647; };
+  const cells = ['<span></span>'];
+  let lastMonth = '';
+  const WEEKS = 26;
+  for (let c = 0; c < WEEKS; c += 1) {
+    const d = addDays(-7 * (WEEKS - 1 - c) - todayIdx);
+    const mo = d.toLocaleDateString('en-GB', { month: 'short' });
+    cells.push(`<span class="lab">${mo !== lastMonth ? mo : ''}</span>`);
+    lastMonth = mo;
+  }
+  let studied = 0, counted = 0;
+  ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'].forEach((d, r) => {
+    cells.push(`<span class="lab">${d}</span>`);
+    for (let c = 0; c < WEEKS; c += 1) {
+      if (c === WEEKS - 1 && r > todayIdx) { cells.push('<i style="visibility: hidden"></i>'); continue; }
+      const v = hrand() < 0.07 ? 0 : 1 + Math.min(3, Math.floor(hrand() * 4 * (0.5 + c / 44)));
+      counted += 1;
+      if (v) studied += 1;
+      cells.push(`<i data-v="${v}"></i>`);
+    }
+  });
+  $('#heat').innerHTML = cells.join('');
+  $('#heatTitle').textContent = `Studied on ${studied} of the last ${counted} days`;
+
+  // ── words ──────────────────────────────────────────────────────────
+  const words = [
+    ['ephemeral', '/ɪˈfem(ə)rəl/', 'C1', 'learning', 'In 10 minutes', 0.007, 75],
+    ['meticulous', '/məˈtɪkjələs/', 'B2', 'review', 'In 3 days', 3, 88],
+    ['pragmatic', '/præɡˈmætɪk/', 'C1', 'new', 'Not scheduled', 999, null],
+    ['alleviate', '/əˈliːvieɪt/', 'C1', 'review', 'Tomorrow', 1, 80],
+    ['candid', '/ˈkændɪd/', 'C1', 'learning', 'In 6 minutes', 0.004, 60],
+    ['undermine', '/ˌʌndəˈmaɪn/', 'C1', 'new', 'Not scheduled', 999, null],
+    ['ambiguous', '/æmˈbɪɡjuəs/', 'B2', 'review', 'In 5 days', 5, 62],
+    ['plausible', '/ˈplɔːzəbl/', 'C1', 'review', 'In 2 days', 2, 83],
+    ['equanimity', '/ˌekwəˈnɪməti/', 'C2', 'new', 'Not scheduled', 999, null],
+    ['thorough', '/ˈθʌrə/', 'B1', 'mastered', 'In 2 months', 60, 97],
+    ['reliable', '/rɪˈlaɪəbl/', 'B1', 'mastered', 'In 5 weeks', 35, 95],
+    ['scrutinise', '/ˈskruːtənaɪz/', 'C1', 'learning', 'In 1 minute', 0.001, 42],
+  ];
+  const sort = { key: 'w', dir: 1 };
+  const keyOf = { w: (r) => r[0], l: (r) => LEVELS.indexOf(r[2]), n: (r) => r[5], a: (r) => (r[6] ?? -1) };
+  function drawWords() {
+    const q = $('#wordFilter').value.trim().toLowerCase();
+    const s = $('#stateFilter [aria-pressed="true"]').dataset.s;
+    const k = keyOf[sort.key];
+    const rows = words.filter((r) => (s === 'all' || r[3] === s) && r[0].includes(q))
+      .sort((a, b) => (k(a) > k(b) ? 1 : k(a) < k(b) ? -1 : 0) * sort.dir);
+    $('#wordRows').innerHTML = rows.length ? rows.map(([w, ipa, l, st, nx, , acc]) => `<tr>
+      <td class="wide cell-word"><b>${w}</b><small>${ipa}</small></td>
+      <td data-l="">${lv(l)}</td>
+      <td data-l=""><span class="tag tag-dot tag-${st}">${cap(st)}</span></td>
+      <td data-l="Next" class="num" style="color: var(--ink-2)">${nx}</td>
+      <td class="r num" data-l="Correct" style="font-weight: 600; ${acc !== null && acc < 65 ? 'color: var(--red)' : ''}">${acc === null ? '<span class="muted" style="font-weight: 400">None yet</span>' : `${acc}%`}</td>
+    </tr>`).join('') : '<tr><td colspan="5" class="muted">No words match that.</td></tr>';
+    $('#wordCount').textContent = `Showing ${rows.length} of 1,000`;
+  }
+  $('#wordFilter').addEventListener('input', drawWords);
+  for (const b of $$('#stateFilter button')) b.addEventListener('click', () => { for (const o of $$('#stateFilter button')) o.setAttribute('aria-pressed', String(o === b)); drawWords(); });
+  for (const b of $$('th button[data-sort]')) {
+    b.addEventListener('click', () => {
+      sort.dir = sort.key === b.dataset.sort ? -sort.dir : 1;
+      sort.key = b.dataset.sort;
+      for (const o of $$('th button[data-sort]')) o.removeAttribute('aria-sort');
+      b.setAttribute('aria-sort', sort.dir === 1 ? 'ascending' : 'descending');
+      drawWords();
+    });
+  }
+
+  // ── settings ───────────────────────────────────────────────────────
+  for (const sw of $$('.switch')) sw.addEventListener('click', () => sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')));
+  for (const st of $$('.stepper')) {
+    const out = $('output', st);
+    const [less, more] = $$('button', st);
+    const step = Number(st.dataset.step), min = Number(st.dataset.min), max = Number(st.dataset.max);
+    less.addEventListener('click', () => { out.textContent = Math.max(min, Number(out.textContent) - step); });
+    more.addEventListener('click', () => { out.textContent = Math.min(max, Number(out.textContent) + step); });
+  }
+
+  // ── stamps ─────────────────────────────────────────────────────────
+  const stamps = [
+    ['First hundred', 'Learn 100 words', '14 Sep', 's-red', 'i-words', -7],
+    ['Two weeks running', 'A 14-day streak', 'Today', 's-blue', 'i-flame', 5],
+    ['IELTS set 5', 'Pass a set exam', '2 Dec', 's-blue', 'i-exam', -3],
+    ['Clean sheet', '10 of 10 in an exam', '28 Nov', 's-red', 'i-check', 8],
+    ['C1 reached', 'Pass a C1 level check', null, 's-none', 'i-cap', -4],
+  ];
+  /* Where the ink missed: a few seeded specks cut out of each impression. */
+  const specks = () => Array.from({ length: 34 }, () => `<circle cx="${(rand() * 120).toFixed(1)}" cy="${(rand() * 120).toFixed(1)}" r="${(0.5 + rand() * 1.6).toFixed(1)}"/>`).join('');
+  $('#medals').innerHTML = stamps.map(([name, takes, when, ink, icon, tilt], k) => `
+    <div class="stamp ${ink}" style="--tilt: ${tilt}deg">
+      <svg viewBox="0 0 120 120" role="img" aria-label="${name}: ${when ? `earned ${when === 'Today' ? 'today' : when}` : 'not earned yet'}">
+        <defs>
+          <path id="st${k}" d="M 25 60 A 35 35 0 0 1 95 60"/>
+          <path id="sb${k}" d="M 14 60 A 46 46 0 0 0 106 60"/>
+          <mask id="sm${k}" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><g fill="#000">${when ? specks() : ''}</g></mask>
+        </defs>
+        <g mask="url(#sm${k})">
+          <circle class="ring" cx="60" cy="60" r="56" stroke-width="3.2"/>
+          <circle class="ring" cx="60" cy="60" r="51" stroke-width="1.2"/>
+          <text class="arc"><textPath href="#st${k}" startOffset="50%" text-anchor="middle">${when ? 'EARNED' : 'NOT YET'}</textPath></text>
+          <text class="arc"><textPath href="#sb${k}" startOffset="50%" text-anchor="middle">${when ? when.toUpperCase() : ''}</textPath></text>
+          <circle cx="13" cy="60" r="1.8" fill="currentColor"/><circle cx="107" cy="60" r="1.8" fill="currentColor"/>
+          <use class="stamp-ico" href="#${icon}" x="44" y="44" width="32" height="32"/>
+        </g>
+      </svg>
+      <b>${name}</b><small>${takes}</small>
+    </div>`).join('');
+
+  // ── tilt ───────────────────────────────────────────────────────────
+  /* Only for a mouse or trackpad, and never when motion is reduced. */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const stage of $$('[data-tilt]')) {
+      const target = stage.dataset.tiltTarget ? $(stage.dataset.tiltTarget, stage) : stage;
+      const max = Number(stage.dataset.tilt);
+      let frame = 0;
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          target.style.setProperty('--ry', `${((px - 0.5) * 2 * max).toFixed(2)}deg`);
+          target.style.setProperty('--rx', `${((0.5 - py) * 2 * max).toFixed(2)}deg`);
+          target.style.setProperty('--gx', `${Math.round(px * 100)}%`);
+          target.style.setProperty('--gy', `${Math.round(py * 100)}%`);
+        });
+      });
+      stage.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(frame);
+        for (const k of ['--rx', '--ry', '--gx', '--gy']) target.style.removeProperty(k);
+      });
+    }
+  }
+
+  // ── assistant ──────────────────────────────────────────────────────
+  const answers = {
+    next: `<p><strong>Finish IELTS set 7 tonight.</strong> You are four words from its exam, and passing it moves twelve C1 words into review. C1 is your weakest level at 71%.</p>
+           <p>Then hold off on new words until tomorrow. Twelve cards are already due and 22 arrive on Saturday. Adding new words now makes that day heavier.</p>
+           <p>If you have ten more minutes, give the four words that keep slipping (scrutinise, discrepancy, ambiguous, inherent) one round of Spelling. Typing a word fixes it better than recognising it.</p>`,
+    how: `<p><strong>Well, and steadily.</strong> 86% correct over the week is where spaced repetition works best: high enough that you are not overwhelmed, low enough that reviews are doing real work.</p>
+          <p>The weak spot is clear. C1 is at 71% and C2 at 58%, against 84% or better at every lower level. That is normal at B2, because those words are rarer outside the app.</p>
+          <p>Fourteen days is your second-longest streak. The longest was 21.</p>`,
+    week: `<p><strong>Thursday:</strong> 18 due. Do them, plus 10 new from IELTS.</p>
+           <p><strong>Friday:</strong> 9 due. A light day, so take the IELTS set 7 exam.</p>
+           <p><strong>Saturday:</strong> 22 due, your heaviest day. Reviews only.</p>
+           <p><strong>Sunday to Tuesday:</strong> 14, 6 and 11 due. Ten new words a day, and a Written exam on Monday to check C1 is improving.</p>`,
+  };
+  const reply = $('#assistReply');
+  reply.innerHTML = answers.next;
+  for (const p of $$('#assistPrompts .chip-btn')) {
+    p.addEventListener('click', () => {
+      for (const o of $$('#assistPrompts .chip-btn')) o.setAttribute('aria-pressed', String(o === p));
+      reply.innerHTML = answers[p.dataset.a];
+    });
+  }
+  $('#assistForm').addEventListener('submit', (e) => { e.preventDefault(); e.target.reset(); });
+  const drawer = $('#drawer'), scrim = $('#scrim');
+  const openAssist = () => { drawer.hidden = false; scrim.hidden = false; $('#assistClose').focus(); };
+  const closeAssist = () => { drawer.hidden = true; scrim.hidden = true; $('#assistOpen').focus(); };
+  $('#assistOpen').addEventListener('click', openAssist);
+  $('#assistClose').addEventListener('click', closeAssist);
+  scrim.addEventListener('click', closeAssist);
+
+  // ── keys ───────────────────────────────────────────────────────────
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (!drawer.hidden) closeAssist(); $('#more').hidden = true; return; }
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey || !drawer.hidden) return;
+    if (e.key === '/') { e.preventDefault(); $('#lookup').focus(); return; }
+    if (e.target.classList?.contains('stage3d') && (e.key === 'Enter' || e.code === 'Space')) { e.preventDefault(); go('learn'); return; }
+    if (!$('[data-view="test"]').hidden) {
+      const i = ['a', 'b', 'c', 'd'].indexOf(e.key.toLowerCase());
+      if (i >= 0) answer($$('#options .option')[i]);
+      return;
+    }
+    if ($('[data-view="learn"]').hidden) return;
+    const n = ['1', '2', '3', '4'].indexOf(e.key);
+    if (e.code === 'Space' || e.key === 'Enter') {
+      if (e.target.tagName === 'BUTTON' && e.key === 'Enter') return;
+      e.preventDefault();
+      if (run.phase === 'front') reveal();
+      else if (run.phase === 'back') grade(2);
+      else if (run.phase === 'graded') next();
+    } else if (n >= 0) {
+      if (run.phase === 'back') grade(n);
+      else if (run.phase === 'graded') next();
+    } else if (e.key === 'u' || e.key === 'z') undo();
+  });
+
+  // ── start ──────────────────────────────────────────────────────────
+  hydrateLevels();
+  drawCard();
+  drawModules();
+  drawWords();
+  applySkin(store.get('margin-skin') || 'auto');
+  go((location.hash || '#overview').slice(1));
+  addEventListener('hashchange', () => go(location.hash.slice(1)));
+}
+</script>
+</body>
+</html>
