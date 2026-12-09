@@ -1,0 +1,3116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VocabX Prism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Figtree:ital,wght@0,300..900;1,300..900&family=Source+Code+Pro:wght@400;500;600&display=swap">
+
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   PRISM — white light, split into six.
+
+   The page is white. Colour appears only where it carries meaning: the six
+   CEFR bands, A1 to C2, each a hue, in spectrum order. A word's chip, a
+   module's range, the bars on Progress and the ring round your own avatar all
+   draw from the same six. Actions are ink — a black pill on white, a white
+   one at night — so colour never has to compete with "press here".
+
+   Day is the bare :root. Night is declared twice, once per way it can be
+   asked for: this page's own skin switch (data-skin), and the host's theme
+   when the switch is left on Auto. The switch uses its own attribute rather
+   than data-theme, because the host stamps that one and the two would fight.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --paper:   #f5f6fa;
+  --rail:    #fbfbfd;
+  --card:    #ffffff;
+  --sunk:    #eef0f6;
+  --sunk-2:  #e3e6ef;
+  --ink:     #0d1020;
+  --ink-2:   #464b66;
+  --ink-3:   #80859f;
+  --rule:    #e5e8f0;
+  --rule-2:  #d3d7e4;
+  --btn:     #0d1020;
+  --btn-ink: #ffffff;
+  --glass:   rgba(245, 246, 250, .8);
+
+  /* the spectrum — one hue per CEFR band, in wheel order */
+  --a1: #10ac78;
+  --a2: #0a9dbd;
+  --b1: #3772ef;
+  --b2: #7052ec;
+  --c1: #d6409a;
+  --c2: #ef6a1a;
+
+  /* outcomes, kept apart from the spectrum */
+  --ok:   #10a067;
+  --warn: #d08504;
+  --bad:  #df4236;
+
+  --shadow-1: 0 1px 2px rgba(13, 16, 32, .05), 0 0 0 1px rgba(13, 16, 32, .045);
+  --shadow-2: 0 1px 2px rgba(13, 16, 32, .04), 0 14px 34px -14px rgba(13, 16, 32, .2), 0 0 0 1px rgba(13, 16, 32, .045);
+  --shadow-3: 0 34px 90px -28px rgba(13, 16, 32, .4), 0 0 0 1px rgba(13, 16, 32, .06);
+  --btn-glow: 0 8px 20px -10px rgba(13, 16, 32, .6);
+
+  --display: "Bricolage Grotesque", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --ui:      "Figtree", "Anek Bangla", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:    "Source Code Pro", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bangla:  "Anek Bangla", "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+
+  --r-xl: 26px;
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 10px;
+
+  color-scheme: light;
+}
+
+:root[data-skin="night"],
+:root[data-theme="dark"]:not([data-skin="day"]) {
+  --paper:   #090b14;
+  --rail:    #0c0e1a;
+  --card:    #121526;
+  --sunk:    #181c31;
+  --sunk-2:  #21263e;
+  --ink:     #eef0fb;
+  --ink-2:   #a8aec8;
+  --ink-3:   #6c728f;
+  --rule:    #1e2238;
+  --rule-2:  #2b304b;
+  --btn:     #eef0fb;
+  --btn-ink: #0d1020;
+  --glass:   rgba(9, 11, 20, .74);
+  --a1: #2fd497;
+  --a2: #22c1e4;
+  --b1: #6b9bff;
+  --b2: #9b85ff;
+  --c1: #f26eba;
+  --c2: #ff9152;
+  --ok:   #3fd08e;
+  --warn: #f3b440;
+  --bad:  #ff6c5f;
+  --shadow-1: 0 0 0 1px rgba(255, 255, 255, .055);
+  --shadow-2: 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 40px -18px rgba(0, 0, 0, .8);
+  --shadow-3: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 100px -30px rgba(0, 0, 0, .9);
+  --btn-glow: 0 8px 24px -10px rgba(238, 240, 251, .35);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-skin="day"]) {
+    --paper:   #090b14;
+    --rail:    #0c0e1a;
+    --card:    #121526;
+    --sunk:    #181c31;
+    --sunk-2:  #21263e;
+    --ink:     #eef0fb;
+    --ink-2:   #a8aec8;
+    --ink-3:   #6c728f;
+    --rule:    #1e2238;
+    --rule-2:  #2b304b;
+    --btn:     #eef0fb;
+    --btn-ink: #0d1020;
+    --glass:   rgba(9, 11, 20, .74);
+    --a1: #2fd497;
+    --a2: #22c1e4;
+    --b1: #6b9bff;
+    --b2: #9b85ff;
+    --c1: #f26eba;
+    --c2: #ff9152;
+    --ok:   #3fd08e;
+    --warn: #f3b440;
+    --bad:  #ff6c5f;
+    --shadow-1: 0 0 0 1px rgba(255, 255, 255, .055);
+    --shadow-2: 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 40px -18px rgba(0, 0, 0, .8);
+    --shadow-3: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 100px -30px rgba(0, 0, 0, .9);
+    --btn-glow: 0 8px 24px -10px rgba(238, 240, 251, .35);
+    color-scheme: dark;
+  }
+}
+
+/* A level is a hue. Anything carrying one of these classes can colour itself
+   from --lv, and mix its own tint and its own readable type from it. Mixing
+   the type toward --ink works in both skins, because --ink flips. */
+.l-A1 { --lv: var(--a1); }
+.l-A2 { --lv: var(--a2); }
+.l-B1 { --lv: var(--b1); }
+.l-B2 { --lv: var(--b2); }
+.l-C1 { --lv: var(--c1); }
+.l-C2 { --lv: var(--c2); }
+
+/* ── base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 15px/1.55 var(--ui);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection { background: color-mix(in oklab, var(--b1) 26%, transparent); }
+
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--b1);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.ico {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ── the shell ──────────────────────────────────────────────────────────── */
+.app {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  min-height: 100vh;
+  background: linear-gradient(90deg, var(--rail) 255px, var(--rule) 255px 256px, transparent 256px);
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 22px 16px 18px;
+  background: var(--rail);
+  border-right: 1px solid var(--rule);
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 8px;
+  text-decoration: none;
+}
+
+.brand__mark { width: 34px; height: 34px; flex: none; }
+
+.brand__name {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 760;
+  font-stretch: 88%;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+
+.brand__tag {
+  margin-left: auto;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: .08em;
+  color: var(--ink-3);
+  padding: 4px 6px;
+  border: 1px solid var(--rule-2);
+  border-radius: 6px;
+}
+
+.nav { display: flex; flex-direction: column; gap: 2px; }
+
+.nav__label {
+  padding: 0 10px 8px;
+  font: 600 10.5px/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px 6px 7px;
+  border-radius: 13px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  font-weight: 560;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .14s ease, color .14s ease, box-shadow .14s ease;
+}
+
+.nav__item:hover { background: var(--sunk); color: var(--ink); }
+
+.nav__item[aria-current="page"] {
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 680;
+  box-shadow: var(--shadow-1);
+}
+
+.nav__count {
+  margin-left: auto;
+  font: 600 11.5px/1 var(--mono);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav__item[aria-current="page"] .nav__count { color: var(--ink); }
+
+/* The rail's colour tiles. Six of them, in spectrum order, so the rail reads
+   top to bottom as the prism it is named for. */
+.tile {
+  --hue: var(--b1);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  background:
+    linear-gradient(165deg,
+      color-mix(in oklab, var(--hue) 62%, #ffffff) 0%,
+      var(--hue) 55%,
+      color-mix(in oklab, var(--hue) 82%, #000000) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .35),
+    inset 0 0 0 1px color-mix(in oklab, var(--hue) 70%, #000000 30%),
+    0 2px 6px -2px color-mix(in oklab, var(--hue) 60%, transparent);
+}
+
+.tile .ico { width: 17px; height: 17px; stroke: #ffffff; stroke-width: 2.1; }
+
+.tile--lg { width: 44px; height: 44px; border-radius: 13px; }
+.tile--lg .ico { width: 23px; height: 23px; }
+
+.tile--plain {
+  background: var(--sunk);
+  box-shadow: inset 0 0 0 1px var(--rule-2);
+}
+
+.tile--plain .ico { stroke: var(--ink-2); }
+
+.rail__today {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 13px;
+  align-items: center;
+  padding: 14px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+}
+
+.goal-ring {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: conic-gradient(var(--a1) 0 60%, var(--sunk-2) 0);
+  display: grid;
+  place-items: center;
+}
+
+.goal-ring::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.goal-ring span {
+  position: relative;
+  font: 600 12px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.rail__today b { display: block; font-size: 13.5px; font-weight: 700; }
+.rail__today small { display: block; font-size: 12px; line-height: 1.4; color: var(--ink-3); }
+
+/* ── top bar ────────────────────────────────────────────────────────────── */
+.stage { min-width: 0; display: flex; flex-direction: column; }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px clamp(18px, 3vw, 40px);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--rule);
+}
+
+.top__brand { display: none; }
+
+.top__title { min-width: 0; }
+
+.top__title h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 720;
+  font-stretch: 92%;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+
+.top__title p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top__tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: clamp(180px, 22vw, 300px);
+  height: 40px;
+  padding: 0 8px 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-2);
+  background: var(--card);
+  color: var(--ink-3);
+  cursor: text;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 14px var(--ui);
+}
+
+.search input::placeholder { color: var(--ink-3); }
+
+kbd {
+  font: 600 11px/1 var(--mono);
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-2);
+  border-bottom-width: 2px;
+  background: var(--card);
+  color: var(--ink-2);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-2);
+  background: var(--card);
+  font: 600 14px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pill .ico { width: 18px; height: 18px; }
+.pill--streak .ico { color: var(--c2); fill: color-mix(in oklab, var(--c2) 22%, transparent); }
+.pill--xp .ico { color: var(--b2); fill: color-mix(in oklab, var(--b2) 22%, transparent); }
+
+.round {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--rule-2);
+  background: var(--card);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color .14s ease, border-color .14s ease, transform .14s ease;
+}
+
+.round:hover { color: var(--ink); border-color: var(--ink-3); }
+.round:active { transform: scale(.95); }
+
+/* Avatar ringed by the learner's own spectrum: each arc is the share of the
+   1,000 known words that sit in that band. It is a chart, not a flourish. */
+.avatar {
+  --ring: conic-gradient(
+    var(--a1) 0 31.2%, var(--a2) 0 56%, var(--b1) 0 76.1%,
+    var(--b2) 0 90.7%, var(--c1) 0 97.8%, var(--c2) 0 100%);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ring);
+  cursor: pointer;
+  padding: 0;
+}
+
+.avatar span {
+  display: grid;
+  place-items: center;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 2px var(--card);
+  font: 760 14px/1 var(--display);
+  letter-spacing: -.02em;
+}
+
+.avatar--xl { width: 112px; height: 112px; }
+.avatar--xl span { width: calc(100% - 12px); height: calc(100% - 12px); font-size: 38px; box-shadow: 0 0 0 3px var(--card); }
+
+/* ── views ──────────────────────────────────────────────────────────────── */
+.views {
+  padding: clamp(20px, 3vw, 40px) clamp(18px, 3vw, 40px) 120px;
+  max-width: 1320px;
+  width: 100%;
+}
+
+.view { animation: view-in .26s cubic-bezier(.2, .7, .2, 1); }
+
+@keyframes view-in {
+  from { opacity: .35; transform: translateY(8px); }
+  to   { opacity: 1;   transform: none; }
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.h-section {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 700;
+  font-stretch: 92%;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.sub { margin: 4px 0 0; color: var(--ink-3); font-size: 14px; }
+
+.sect-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.sect-head > div:first-child { flex: 1 1 260px; min-width: 0; }
+
+.panel {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  padding: 22px;
+}
+
+.lifted {
+  background: var(--card);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-2);
+}
+
+/* ── buttons ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: 650 14.5px/1 var(--ui);
+  letter-spacing: -.005em;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform .12s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+}
+
+.btn:active { transform: scale(.975); }
+.btn .ico { width: 18px; height: 18px; }
+
+.btn--ink { background: var(--btn); color: var(--btn-ink); box-shadow: var(--btn-glow); }
+.btn--ink:hover { box-shadow: 0 12px 26px -10px rgba(13, 16, 32, .65); }
+
+.btn--ghost { background: var(--card); color: var(--ink); border-color: var(--rule-2); }
+.btn--ghost:hover { border-color: var(--ink-3); }
+
+.btn--soft { background: var(--sunk); color: var(--ink); }
+.btn--soft:hover { background: var(--sunk-2); }
+
+.btn--sm { height: 34px; padding: 0 13px; font-size: 13.5px; }
+.btn--lg { height: 54px; padding: 0 26px; font-size: 16px; }
+.btn--wide { width: 100%; }
+
+/* ── level marks ────────────────────────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: .02em;
+  color: color-mix(in oklab, var(--lv, var(--ink-3)) 74%, var(--ink));
+  background: color-mix(in oklab, var(--lv, var(--ink-3)) 14%, var(--card));
+  white-space: nowrap;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--sunk);
+  white-space: nowrap;
+}
+
+/* Where a word sits in the whole spectrum: six bands, the ones it occupies lit
+   in their own hue. A module lights a range; a single word lights one. */
+.meter {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  width: 100%;
+  max-width: 228px;
+}
+
+.meter > span {
+  display: grid;
+  place-items: center;
+  height: 22px;
+  border-radius: 6px;
+  font: 600 10.5px/1 var(--mono);
+  color: var(--ink-3);
+  background: var(--sunk);
+  transition: background .2s ease, color .2s ease;
+}
+
+.meter > span.on { background: var(--lv); color: #ffffff; }
+
+.meter--thin > span { height: 6px; font-size: 0; border-radius: 3px; }
+
+/* ── home ───────────────────────────────────────────────────────────────── */
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  gap: 34px 30px;
+  align-items: start;
+}
+
+.home__main, .home__side { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+
+.hello h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 4.4vw, 52px);
+  font-weight: 760;
+  font-stretch: 84%;
+  letter-spacing: -.034em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.hello p:not(.eyebrow) { margin: 12px 0 0; max-width: 52ch; font-size: 16.5px; color: var(--ink-2); }
+
+.session { padding: 26px; display: flex; flex-direction: column; gap: 22px; }
+
+.session__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+.session__counts { display: flex; gap: 34px; flex-wrap: wrap; }
+
+.count b {
+  display: block;
+  font-family: var(--display);
+  font-size: 54px;
+  font-weight: 700;
+  font-stretch: 80%;
+  letter-spacing: -.035em;
+  line-height: .95;
+  font-variant-numeric: tabular-nums;
+}
+
+.count span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.count span i { width: 7px; height: 7px; border-radius: 50%; background: var(--dot); }
+
+.session__go { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.session__go small { font-size: 12.5px; color: var(--ink-3); }
+
+.session__next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.session__next > span:first-child { font-size: 12.5px; font-weight: 600; color: var(--ink-3); margin-right: 4px; }
+
+.word-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 10px 0 6px;
+  border-radius: 999px;
+  background: var(--sunk);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.word-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--lv); margin-left: 2px; }
+
+.spectrum {
+  display: flex;
+  gap: 3px;
+  height: 20px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.spectrum > i { display: block; background: var(--lv); min-width: 6px; }
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.legend > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 11px;
+  border-top: 2px solid var(--lv);
+}
+
+.legend b {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+  font-stretch: 84%;
+  letter-spacing: -.035em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend .chip { align-self: flex-start; }
+.legend small { font-size: 12px; color: var(--ink-3); line-height: 1.3; }
+
+.note-line {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.note-line strong { color: var(--ink); font-weight: 650; }
+
+.resume {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 18px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--rule);
+}
+
+.resume b { display: block; font-size: 15px; font-weight: 700; }
+.resume small { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-3); }
+
+.bar {
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: var(--sunk-2);
+  overflow: hidden;
+}
+
+.bar > i { display: block; height: 100%; border-radius: inherit; background: var(--fill, var(--ink)); }
+
+/* Word of the day: the one tinted surface on Home, tinted by its own band. */
+.wotd {
+  position: relative;
+  padding: 24px;
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--lv) 22%, transparent), transparent 60%),
+    color-mix(in oklab, var(--lv) 9%, var(--card));
+  border: 1px solid color-mix(in oklab, var(--lv) 22%, var(--rule));
+  overflow: hidden;
+}
+
+.wotd__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+.wotd__word {
+  margin: 18px 0 0;
+  font-family: var(--display);
+  font-size: clamp(42px, 4vw, 56px);
+  font-weight: 760;
+  font-stretch: 78%;
+  letter-spacing: -.032em;
+  line-height: .95;
+  overflow-wrap: anywhere;
+}
+
+.ipa {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+
+.wotd__ipa { margin: 10px 0 0; }
+
+.wotd__def { margin: 16px 0 0; font-size: 16px; color: var(--ink); line-height: 1.45; }
+
+.bn {
+  font-family: var(--bangla);
+  font-weight: 500;
+}
+
+.gloss {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+
+.gloss em {
+  font: 600 10px/1 var(--mono);
+  font-style: normal;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+}
+
+.wotd__actions { display: flex; gap: 8px; margin-top: 20px; }
+
+.week { display: flex; flex-direction: column; gap: 14px; }
+
+.week__head { display: flex; align-items: center; gap: 10px; }
+.week__head .ico { width: 26px; height: 26px; color: var(--c2); fill: color-mix(in oklab, var(--c2) 22%, transparent); }
+.week__head b { font-family: var(--display); font-size: 24px; font-weight: 720; font-stretch: 86%; letter-spacing: -.03em; }
+.week__head small { margin-left: auto; font-size: 12.5px; color: var(--ink-3); }
+
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  font: 600 11px/1 var(--mono);
+  color: var(--ink-3);
+}
+
+.day i {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 38px;
+  border-radius: 11px;
+  background: var(--sunk);
+}
+
+.day.done i { background: var(--a1); }
+.day.done i::after {
+  content: "";
+  width: 10px;
+  height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.day.today i { background: transparent; box-shadow: inset 0 0 0 2px var(--a1); }
+.day.today { color: var(--ink); }
+
+/* The watcher's note. It is signed, and says what it read to say it. */
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+}
+
+.note__head { display: flex; align-items: center; gap: 11px; }
+.note__head b { display: block; font-size: 14px; font-weight: 700; }
+.note__head small { display: block; font-size: 12px; color: var(--ink-3); }
+
+.note p:not(.note__sig) { margin: 0; font-size: 15px; line-height: 1.55; }
+
+.note__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.note__sig {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule-2);
+  font: 500 11.5px/1.5 var(--mono);
+  color: var(--ink-3);
+}
+
+/* ── learn ──────────────────────────────────────────────────────────────── */
+.learn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 30px;
+  align-items: start;
+}
+
+.learn__col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.queue {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.queue__stat { display: flex; align-items: baseline; gap: 6px; font-size: 13.5px; color: var(--ink-3); font-weight: 600; }
+.queue__stat b { font: 600 15px/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.queue__meter { flex: 1; min-width: 140px; display: flex; align-items: center; gap: 10px; }
+.queue__meter .bar { flex: 1; margin: 0; }
+.queue__meter .num { font-size: 12.5px; color: var(--ink-3); }
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 520px;
+  padding: clamp(22px, 3vw, 38px);
+}
+
+.card__head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card__head .meter { margin-left: auto; }
+
+.headword {
+  margin: 14px 0 0;
+  font-family: var(--display);
+  font-size: clamp(60px, 8.6vw, 128px);
+  font-weight: 760;
+  font-stretch: 78%;
+  letter-spacing: -.028em;
+  line-height: .88;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.say { display: flex; align-items: center; gap: 12px; }
+.say .ipa { font-size: 19px; }
+
+.back { display: flex; flex-direction: column; gap: 18px; animation: view-in .28s cubic-bezier(.2, .7, .2, 1); }
+
+.def { margin: 0; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
+
+.examples { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+.examples li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15.5px;
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+.examples li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .8em;
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lv);
+}
+
+.examples b { font-style: normal; color: var(--ink); font-weight: 700; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips > small { font-size: 12px; color: var(--ink-3); font-weight: 600; margin-right: 4px; }
+
+.hook {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--sunk);
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.hook .ico { color: var(--warn); fill: color-mix(in oklab, var(--warn) 18%, transparent); margin-top: 1px; }
+
+.card__foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+
+.grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+
+.grade {
+  --g: var(--ink-3);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 13px 6px 12px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--rule-2);
+  background: var(--card);
+  cursor: pointer;
+  transition: border-color .14s ease, background .14s ease, transform .12s ease;
+}
+
+.grade:hover { border-color: var(--g); background: color-mix(in oklab, var(--g) 8%, var(--card)); }
+.grade:active { transform: scale(.97); }
+.grade b { font-size: 15px; font-weight: 700; color: color-mix(in oklab, var(--g) 80%, var(--ink)); }
+.grade span { font: 500 12px/1 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.grade kbd { position: absolute; top: 7px; right: 7px; font-size: 10px; padding: 2px 4px; border-bottom-width: 1px; }
+.grade--again { --g: var(--bad); }
+.grade--hard  { --g: var(--warn); }
+.grade--good  { --g: var(--ok); }
+.grade--easy  { --g: var(--b1); }
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: color-mix(in oklab, var(--g, var(--ok)) 80%, var(--ink));
+  background: color-mix(in oklab, var(--g, var(--ok)) 12%, var(--card));
+  animation: view-in .24s ease;
+}
+
+.verdict .ico { width: 18px; height: 18px; }
+
+.undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+.undo b { color: var(--ink); }
+
+.linkish {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 4px 2px;
+  font-weight: 650;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-2);
+  text-underline-offset: 3px;
+}
+
+.linkish .ico { width: 16px; height: 16px; }
+
+.keyhint {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.keyhint kbd { margin: 0 2px; }
+
+.done-card {
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(26px, 4vw, 48px);
+}
+
+.done-card h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 760;
+  font-stretch: 80%;
+  letter-spacing: -.034em;
+  line-height: .95;
+}
+
+.done-card p:not(.eyebrow) { margin: 0; max-width: 44ch; font-size: 16.5px; color: var(--ink-2); }
+
+.aside-list { display: flex; flex-direction: column; gap: 22px; }
+
+.upnext { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+
+.upnext li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.upnext li .chip { margin-left: auto; }
+.upnext li small { font-size: 12px; font-weight: 500; color: var(--ink-3); }
+
+.minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.mini { padding: 12px; border-radius: var(--r-sm); background: var(--card); box-shadow: var(--shadow-1); }
+.mini b { display: block; font: 600 18px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+.mini small { display: block; margin-top: 4px; font-size: 11.5px; color: var(--ink-3); }
+
+/* ── modules ────────────────────────────────────────────────────────────── */
+.seg {
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--sunk);
+}
+
+.seg button {
+  height: 34px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 620;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow-1); }
+
+.sect-head--page { margin-bottom: 30px; }
+
+.group + .group { margin-top: 36px; }
+
+.group__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.group__head h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 700;
+  font-stretch: 92%;
+  letter-spacing: -.02em;
+}
+
+.group__head small { font-size: 13px; color: var(--ink-3); }
+
+.mods {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 14px;
+}
+
+.mod {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+  text-align: left;
+  border: 0;
+  cursor: pointer;
+  transition: transform .18s cubic-bezier(.2, .7, .2, 1), box-shadow .18s ease;
+}
+
+.mod:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+
+.mod__top { display: flex; align-items: center; gap: 12px; }
+.mod__top b { display: block; font-size: 16px; font-weight: 720; letter-spacing: -.01em; }
+.mod__top small { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 1px; }
+
+.mod p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); flex: 1; }
+
+.mod__foot { display: flex; flex-direction: column; gap: 8px; }
+.mod__foot .meter { max-width: none; }
+
+.mod__state { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
+.mod__state .num { color: var(--ink); }
+
+/* ── test ───────────────────────────────────────────────────────────────── */
+.test { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 30px; align-items: start; }
+
+.steps-col { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+
+.step-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.step-label i {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 11px/1 var(--mono);
+  font-style: normal;
+}
+
+.picked {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+}
+
+.picked b { display: block; font-size: 15px; font-weight: 700; }
+.picked small { display: block; font-size: 12.5px; color: var(--ink-3); }
+.picked .btn { margin-left: auto; }
+
+.modes { display: flex; flex-direction: column; gap: 8px; }
+
+.mode {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 16px 13px 13px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--rule);
+  background: var(--card);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .14s ease, box-shadow .14s ease;
+}
+
+.mode:hover { border-color: var(--rule-2); }
+
+.mode[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+
+.mode b { display: block; font-size: 15px; font-weight: 700; }
+.mode small { display: block; font-size: 13px; color: var(--ink-3); margin-top: 1px; }
+.mode .radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--rule-2); }
+.mode[aria-pressed="true"] .radio { border: 6px solid var(--ink); }
+
+.quiz { padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; gap: 20px; }
+
+.quiz__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.quiz__prompt {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 650;
+  font-stretch: 92%;
+  letter-spacing: -.03em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.quiz__prompt em { font-style: normal; color: color-mix(in oklab, var(--b1) 80%, var(--ink)); }
+
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--rule-2);
+  background: var(--card);
+  font-size: 16px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .14s ease, background .14s ease;
+}
+
+.option:hover:not(:disabled) { border-color: var(--ink-3); }
+.option kbd { flex: none; }
+.option .ico { margin-left: auto; width: 18px; height: 18px; }
+
+.option.is-right { border-color: var(--ok); background: color-mix(in oklab, var(--ok) 11%, var(--card)); }
+.option.is-wrong { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 10%, var(--card)); }
+.option:disabled { cursor: default; }
+.option:disabled:not(.is-right):not(.is-wrong) { opacity: .55; }
+
+.quiz__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* ── ask ────────────────────────────────────────────────────────────────── */
+.ask { max-width: 860px; display: flex; flex-direction: column; gap: 18px; }
+
+.thread { display: flex; flex-direction: column; gap: 18px; }
+
+.msg { display: flex; flex-direction: column; gap: 6px; max-width: 78%; }
+
+.msg--me { align-self: flex-end; align-items: flex-end; }
+
+.msg__bubble {
+  padding: 13px 17px;
+  border-radius: 20px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.msg--me .msg__bubble {
+  background: var(--btn);
+  color: var(--btn-ink);
+  border-bottom-right-radius: 7px;
+}
+
+.msg--tutor .msg__bubble {
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+  border-bottom-left-radius: 7px;
+}
+
+.msg--tutor .msg__bubble p { margin: 0 0 10px; }
+.msg--tutor .msg__bubble p:last-child { margin: 0; }
+.msg__bubble em { color: var(--ink-2); }
+.msg--me .msg__bubble em { color: inherit; }
+
+.msg__sig { display: flex; align-items: center; gap: 6px; font: 500 11.5px/1 var(--mono); color: var(--ink-3); padding: 0 4px; }
+.msg__sig .ico { width: 14px; height: 14px; color: var(--c1); }
+
+.composer {
+  position: sticky;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-2);
+}
+
+.composer__row { display: flex; gap: 8px; align-items: center; }
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 0;
+  outline: 0;
+  border-radius: 14px;
+  background: var(--sunk);
+  color: var(--ink);
+  font: 500 15px var(--ui);
+}
+
+/* ── progress ───────────────────────────────────────────────────────────── */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 30px;
+}
+
+.figure { padding: 20px 20px 20px 0; }
+.figure + .figure { padding-left: 22px; border-left: 1px solid var(--rule); }
+
+.figure b {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(34px, 3.6vw, 46px);
+  font-weight: 720;
+  font-stretch: 80%;
+  letter-spacing: -.035em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.figure span { display: block; margin-top: 8px; font-size: 13.5px; font-weight: 650; }
+.figure small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-3); }
+.figure small.up { color: color-mix(in oklab, var(--ok) 80%, var(--ink)); }
+
+.prog-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+/* Sixteen weeks always fit: the squares shrink with the panel rather than
+   scrolling, so the newest week is never the one cut off. */
+.heat {
+  display: grid;
+  grid-template-columns: 20px repeat(16, minmax(0, 1fr));
+  grid-template-rows: 16px repeat(7, auto);
+  gap: clamp(2px, .5vw, 4px);
+}
+
+.heat i { display: block; aspect-ratio: 1; border-radius: 4px; background: var(--sunk); }
+.heat i[data-v="1"] { background: color-mix(in oklab, var(--a2) 28%, var(--sunk)); }
+.heat i[data-v="2"] { background: color-mix(in oklab, var(--a2) 52%, var(--sunk)); }
+.heat i[data-v="3"] { background: color-mix(in oklab, var(--a2) 76%, var(--sunk)); }
+.heat i[data-v="4"] { background: var(--a2); }
+.heat .lab { font: 500 10px/16px var(--mono); color: var(--ink-3); white-space: nowrap; overflow: visible; }
+
+.heat-key { display: flex; align-items: center; gap: 4px; margin-top: 14px; font-size: 12px; color: var(--ink-3); }
+.heat-key i { width: 12px; height: 12px; border-radius: 3px; background: var(--sunk); }
+.heat-key i:nth-child(3) { background: color-mix(in oklab, var(--a2) 28%, var(--sunk)); }
+.heat-key i:nth-child(4) { background: color-mix(in oklab, var(--a2) 52%, var(--sunk)); }
+.heat-key i:nth-child(5) { background: color-mix(in oklab, var(--a2) 76%, var(--sunk)); }
+.heat-key i:nth-child(6) { background: var(--a2); }
+
+/* Forecast: one scale places the bars, the grid lines and their labels. */
+.chart {
+  position: relative;
+  height: 190px;
+  margin: 8px 0 0 28px;
+}
+
+.chart__grid { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--rule-2); }
+.chart__grid span {
+  position: absolute;
+  left: -28px;
+  top: -8px;
+  width: 22px;
+  text-align: right;
+  font: 500 10.5px/1 var(--mono);
+  color: var(--ink-3);
+}
+
+.chart__bars {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  align-items: end;
+}
+
+.chart__bar {
+  position: relative;
+  border-radius: 8px 8px 3px 3px;
+  background: var(--sunk-2);
+}
+
+.chart__bar.today { background: var(--ink); }
+
+.chart__bar span {
+  position: absolute;
+  top: -19px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 600 11px/1 var(--mono);
+  color: var(--ink-2);
+}
+
+.chart__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin: 8px 0 0 28px;
+  font: 600 11px/1 var(--mono);
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.chart__days span:first-child { color: var(--ink); }
+
+.retention { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+
+.ret { display: grid; grid-template-columns: 34px minmax(0, 1fr) 42px; gap: 12px; align-items: center; }
+.ret .bar { margin: 0; height: 10px; }
+.ret .bar > i { background: var(--lv); }
+.ret .num { font-size: 13px; text-align: right; }
+
+.hard-list { list-style: none; margin: 0; padding: 0; }
+
+.hard-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.hard-list li:last-child { border-bottom: 0; }
+.hard-list .num { font-size: 12.5px; color: var(--bad); font-weight: 600; }
+
+/* ── words ──────────────────────────────────────────────────────────────── */
+.toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.toolbar .search { width: min(340px, 100%); }
+
+.table-wrap { overflow-x: auto; background: var(--card); border-radius: var(--r-lg); box-shadow: var(--shadow-1); }
+
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+
+th {
+  padding: 13px 18px;
+  text-align: left;
+  font: 600 10.5px/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+td { padding: 13px 18px; border-bottom: 1px solid var(--rule); font-size: 14.5px; vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+tbody tr { transition: background .12s ease; }
+tbody tr:hover { background: color-mix(in oklab, var(--sunk) 60%, transparent); }
+
+td.w b { display: block; font-size: 15.5px; font-weight: 720; letter-spacing: -.01em; }
+td.w small { display: block; font-size: 12.5px; color: var(--ink-3); }
+td.w .ipa { font-size: 12.5px; }
+td.num { white-space: nowrap; }
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.state i { width: 8px; height: 8px; border-radius: 50%; background: var(--s); }
+.state--new      { --s: var(--ink-3); }
+.state--learning { --s: var(--warn); }
+.state--review   { --s: var(--b1); }
+.state--mastered { --s: var(--ok); }
+
+.acc { display: flex; align-items: center; gap: 8px; }
+.acc .bar { width: 64px; margin: 0; }
+
+/* ── profile ────────────────────────────────────────────────────────────── */
+.profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+
+.who {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 26px;
+  align-items: center;
+  padding: 28px;
+}
+
+.who h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(30px, 3.4vw, 42px);
+  font-weight: 760;
+  font-stretch: 84%;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.who p { margin: 8px 0 0; font-size: 14.5px; color: var(--ink-2); }
+.who__meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ok) 22%, transparent); }
+
+.badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--rule);
+}
+
+.badge b { font-size: 14px; font-weight: 700; line-height: 1.25; }
+.badge small { font-size: 12px; color: var(--ink-3); line-height: 1.35; }
+.badge.locked { opacity: .5; }
+.badge.locked .tile { filter: grayscale(1); }
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.place__band {
+  font-family: var(--display);
+  font-size: 68px;
+  font-weight: 760;
+  font-stretch: 78%;
+  letter-spacing: -.035em;
+  line-height: .9;
+  color: color-mix(in oklab, var(--lv) 82%, var(--ink));
+}
+
+.place b { display: block; font-size: 16px; font-weight: 720; }
+.place small { display: block; font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+
+/* ── settings ───────────────────────────────────────────────────────────── */
+.settings { max-width: 820px; display: flex; flex-direction: column; gap: 30px; }
+
+.set-group h3 {
+  margin: 0 0 10px 4px;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.set-list { background: var(--card); border-radius: var(--r-lg); box-shadow: var(--shadow-1); }
+
+.set-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 18px;
+}
+
+.set-row + .set-row { border-top: 1px solid var(--rule); }
+.set-row b { display: block; font-size: 15px; font-weight: 650; }
+.set-row small { display: block; font-size: 13px; color: var(--ink-3); line-height: 1.4; }
+
+.skins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+.skin {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 10px 12px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--rule);
+  background: var(--card);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .14s ease, box-shadow .14s ease;
+}
+
+.skin[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+
+.skin__pv {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 5px;
+  height: 84px;
+  padding: 6px;
+  border-radius: 10px;
+}
+
+.skin__pv i { display: block; border-radius: 6px; }
+
+.skin__pv--day { background: #f5f6fa; box-shadow: inset 0 0 0 1px #e5e8f0; }
+.skin__pv--day i:first-child { background: #ffffff; box-shadow: 0 0 0 1px #e5e8f0; }
+.skin__pv--day i:last-child { background: linear-gradient(90deg, #10ac78 0 16%, #0a9dbd 0 33%, #3772ef 0 50%, #7052ec 0 66%, #d6409a 0 83%, #ef6a1a 0) bottom / 100% 8px no-repeat, #ffffff; box-shadow: 0 0 0 1px #e5e8f0; }
+
+.skin__pv--night { background: #090b14; box-shadow: inset 0 0 0 1px #1e2238; }
+.skin__pv--night i:first-child { background: #121526; }
+.skin__pv--night i:last-child { background: linear-gradient(90deg, #2fd497 0 16%, #22c1e4 0 33%, #6b9bff 0 50%, #9b85ff 0 66%, #f26eba 0 83%, #ff9152 0) bottom / 100% 8px no-repeat, #121526; }
+
+/* Auto is the other two side by side: whichever your device asks for. */
+.skin__pv--auto { grid-template-columns: 1fr 1fr; background: linear-gradient(90deg, #f5f6fa 50%, #090b14 50%); box-shadow: inset 0 0 0 1px var(--rule); }
+.skin__pv--auto i:first-child { background: linear-gradient(90deg, #10ac78 0 16%, #0a9dbd 0 33%, #3772ef 0 50%, #7052ec 0 66%, #d6409a 0 83%, #ef6a1a 0) bottom / 100% 8px no-repeat, #ffffff; box-shadow: 0 0 0 1px #e5e8f0; }
+.skin__pv--auto i:last-child { background: linear-gradient(90deg, #2fd497 0 16%, #22c1e4 0 33%, #6b9bff 0 50%, #9b85ff 0 66%, #f26eba 0 83%, #ff9152 0) bottom / 100% 8px no-repeat, #121526; }
+
+.skin b { font-size: 14.5px; font-weight: 700; padding: 0 4px; }
+.skin small { font-size: 12.5px; color: var(--ink-3); padding: 0 4px; margin-top: -6px; }
+
+.switch {
+  position: relative;
+  width: 46px;
+  height: 28px;
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sunk-2);
+  cursor: pointer;
+  transition: background .18s ease;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+  transition: transform .2s cubic-bezier(.2, .7, .2, 1);
+}
+
+.switch[aria-checked="true"] { background: var(--a1); }
+.switch[aria-checked="true"]::after { transform: translateX(18px); }
+
+.stepper { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: var(--sunk); }
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+  font: 600 16px/1 var(--mono);
+}
+
+.stepper output { min-width: 40px; text-align: center; font: 600 14px/1 var(--mono); font-variant-numeric: tabular-nums; }
+
+.times { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+.engines { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* ── the assistant ──────────────────────────────────────────────────────── */
+.fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 22px 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  font: 680 15px/1 var(--ui);
+  box-shadow: 0 16px 40px -14px rgba(13, 16, 32, .6);
+  cursor: pointer;
+  transition: transform .16s cubic-bezier(.2, .7, .2, 1);
+}
+
+.fab:hover { transform: translateY(-2px); }
+
+.fab .orb {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--a1), var(--a2), var(--b1), var(--b2), var(--c1), var(--c2), var(--a1));
+}
+
+.fab .orb .ico { width: 18px; height: 18px; stroke: #ffffff; stroke-width: 2.1; }
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(9, 11, 20, .42);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: fade .18s ease;
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.sheet__panel {
+  width: min(700px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--r-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-3);
+  animation: sheet-up .26s cubic-bezier(.2, .7, .2, 1);
+}
+
+@keyframes sheet-up { from { transform: translateY(16px) scale(.985); opacity: .5; } to { transform: none; opacity: 1; } }
+
+.sheet__head { display: flex; align-items: center; gap: 12px; }
+.sheet__head h2 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 720; font-stretch: 90%; letter-spacing: -.03em; }
+.sheet__head .round { margin-left: auto; }
+
+.sheet__facts { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+.sheet__facts b { color: var(--ink); }
+
+.prompts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.prompt {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-2);
+  background: var(--card);
+  font-size: 13.5px;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.prompt:hover { border-color: var(--ink-3); }
+.prompt[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.reply {
+  min-height: 150px;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding: 18px 20px;
+  border-radius: var(--r-lg);
+  background: var(--sunk);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.reply p { margin: 0 0 12px; }
+.reply p:last-child { margin: 0; }
+
+.sheet__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 500 11.5px/1.4 var(--mono); color: var(--ink-3); }
+
+/* ── the phone dock ─────────────────────────────────────────────────────── */
+.dock { display: none; }
+
+/* ── responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 1180px) {
+  .learn { grid-template-columns: minmax(0, 1fr); }
+  .learn .aside-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .test { grid-template-columns: minmax(0, 1fr); }
+  .prog-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1020px) {
+  .home { grid-template-columns: minmax(0, 1fr); }
+  .search { display: none; }
+}
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); background: none; }
+  .rail { display: none; }
+  .top__brand { display: flex; }
+  .top__title { display: none; }
+  .pill--xp { display: none; }
+
+  .dock {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    padding: 7px;
+    border-radius: 24px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow: var(--shadow-2);
+  }
+
+  .dock .nav__item {
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px 2px 5px;
+    font-size: 10.5px;
+    font-weight: 650;
+    border-radius: 16px;
+  }
+
+  .dock .tile { width: 28px; height: 28px; border-radius: 9px; }
+  .dock .tile .ico { width: 16px; height: 16px; }
+
+  .fab { bottom: 102px; right: 16px; height: 48px; padding: 0 8px; }
+  .fab .label { display: none; }
+
+  .views { padding-bottom: 170px; }
+  .legend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figure:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .figure:nth-child(4) { border-top: 1px solid var(--rule); }
+  .profile { grid-template-columns: minmax(0, 1fr); }
+  .who { grid-template-columns: auto minmax(0, 1fr); }
+  .who > .btn { grid-column: 1 / -1; justify-self: start; }
+  .skins { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sheet { place-items: end center; padding: 0; }
+  .sheet__panel { border-radius: var(--r-xl) var(--r-xl) 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 560px) {
+  .session__go { align-items: stretch; width: 100%; }
+  .session__go .btn { width: 100%; }
+  .count b { font-size: 44px; }
+  .session__counts { gap: 24px; }
+  .options { grid-template-columns: minmax(0, 1fr); }
+  .learn .aside-list { grid-template-columns: minmax(0, 1fr); }
+  .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .msg { max-width: 92%; }
+  .set-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .set-row > .tile { display: none; }
+  .skins { gap: 8px; }
+  .skin { padding: 7px 7px 10px; }
+  .skin__pv { height: 58px; }
+  .skin small { display: none; }
+  .grade b { font-size: 14px; }
+  .pill--streak { padding: 0 11px 0 9px; }
+  .card__head .meter { margin-left: 0; max-width: none; }
+  .card, .done-card { min-height: 430px; }
+}
+
+/* Key hints only where there are keys. */
+@media (hover: none) and (pointer: coarse) {
+  .keyhint, .grade kbd, .option kbd, .search kbd { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── icons ─────────────────────────────────────────────────────────────
+     One stroked set on a 24px grid. Colour comes from wherever an icon sits:
+     white on a spectrum tile, ink elsewhere. No emoji anywhere — a rail read
+     by colour has to keep its colour in both skins. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.4 12 4l8 6.4V19a1 1 0 0 1-1 1h-4.6v-5.4H9.6V20H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-learn" viewBox="0 0 24 24"><rect x="3.5" y="7" width="12.5" height="13" rx="2.6"/><path d="M8 3.6h9.4a3 3 0 0 1 3 3V16"/></symbol>
+    <symbol id="i-modules" viewBox="0 0 24 24"><path d="m12 3.8 8.4 4.4L12 12.6 3.6 8.2z"/><path d="m3.6 12.2 8.4 4.4 8.4-4.4"/><path d="m3.6 16.2 8.4 4.4 8.4-4.4"/></symbol>
+    <symbol id="i-test" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="m8.3 12.3 2.6 2.6 5-5.4"/></symbol>
+    <symbol id="i-ask" viewBox="0 0 24 24"><path d="M20 12c0 4-3.6 7.2-8 7.2-1.2 0-2.3-.2-3.3-.6L4 20l1.2-3.6A7 7 0 0 1 4 12c0-4 3.6-7.2 8-7.2s8 3.2 8 7.2z"/><path d="M8.6 12h.01M12 12h.01M15.4 12h.01"/></symbol>
+    <symbol id="i-progress" viewBox="0 0 24 24"><path d="M4 17.5 9 12l4 3.2 7-8"/><path d="M15 7.2h5v5"/></symbol>
+    <symbol id="i-words" viewBox="0 0 24 24"><path d="M5 4.6h10.6a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.6"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.8"/><path d="M4.6 20a7.4 7.4 0 0 1 14.8 0"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17.4 7H20M4 17h2.6M11 17h9"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="8.8" cy="17" r="2.2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c3.9 0 6.5-2.6 6.5-6.3 0-3.4-2.4-5.6-4-7.7-.6 1.9-1.6 3-2.8 3.4.3-2.9-.9-5.6-3.2-7.4.2 3.3-3 5.6-3 10.2C5.5 18.4 8.1 21 12 21z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M5.4 18.6l1.4-1.4M17.2 6.8l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.4 14.6A8 8 0 0 1 9.4 4.6a8 8 0 1 0 10 10z"/></symbol>
+    <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.4h3.4L12 5.6v12.8l-4.6-3.8H4z"/><path d="M15.6 9a4 4 0 0 1 0 6M18.2 6.4a7.6 7.6 0 0 1 0 11.2"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2h5c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.4c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5z"/><path d="M18.6 15.6c.3 1.5 1 2.2 2.4 2.4-1.4.3-2.1 1-2.4 2.4-.3-1.4-1-2.1-2.4-2.4 1.4-.2 2.1-.9 2.4-2.4z"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3.2"/><path d="M12 4.6V8M9.4 13h.01M14.6 13h.01M9.6 16.2h4.8M3 12.4v3M21 12.4v3"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4.6 9.6 9 5.2"/><path d="M4.6 9.6H14a5.4 5.4 0 0 1 0 10.8h-3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 2"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4.6h8v5a4 4 0 0 1-8 0z"/><path d="M8 6.6H5.2a2.8 2.8 0 0 0 2.9 3.4M16 6.6h2.8a2.8 2.8 0 0 1-2.9 3.4M12 13.6v3.2M8.6 20h6.8M9.6 16.8h4.8V20H9.6z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.4V11a6 6 0 0 1 12 0v5.4l1.6 2.1H4.4z"/><path d="M10 20.6a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 6.2h9M8.5 4v2.2M6.2 6.2c.6 3 2.8 5.8 6 7.3M10.8 6.2c-.6 3-2.9 5.9-6.6 7.8"/><path d="m12.6 20 3.6-8.6 3.6 8.6M13.8 17.2h4.8"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m12 5 9.4 4.4L12 13.8 2.6 9.4z"/><path d="M6.4 11.4v4.2c0 1.4 2.5 3 5.6 3s5.6-1.6 5.6-3v-4.2M21.4 9.4v5"/></symbol>
+    <symbol id="i-exam" viewBox="0 0 24 24"><rect x="5" y="4.6" width="14" height="16" rx="2.6"/><path d="M9 4.6V3.4h6v1.2"/><path d="m9 12.6 2 2 4-4.4"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3.6" y="7.6" width="16.8" height="12" rx="2.6"/><path d="M9 7.6V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.6M3.6 12.6h16.8"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.4 3.6h5.2M10.4 3.6V9L5 18.4a1.4 1.4 0 0 0 1.2 2.1h11.6a1.4 1.4 0 0 0 1.2-2.1L13.6 9V3.6"/><path d="M7.6 14.6h8.8"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 4.6h10l3.4 4.9L12 20 3.6 9.5z"/><path d="M3.6 9.5h16.8M9.6 4.6 12 20l2.4-15.4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-uni" viewBox="0 0 24 24"><path d="M3.6 9 12 4.6 20.4 9M5.6 9.6v7.6M10 9.6v7.6M14 9.6v7.6M18.4 9.6v7.6M3.6 20h16.8"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5h0a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6c-1.6-1.3-4.3-2-7.4-2V18c3.1 0 5.8.7 7.4 2 1.6-1.3 4.3-2 7.4-2V4.6c-3.1 0-5.8.7-7.4 2z"/><path d="M12 6.6V20"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15.6 4.6 19.4 8.4 9 18.8l-4.6.8.8-4.6z"/><path d="m13.4 6.8 3.8 3.8"/></symbol>
+    <symbol id="i-ledger" viewBox="0 0 24 24"><rect x="5" y="3.6" width="14" height="16.8" rx="2.4"/><path d="M8.6 8h6.8M8.6 11.6h6.8M8.6 15.2h4"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><rect x="3" y="6.4" width="18" height="11.2" rx="2.6"/><path d="M7 10h.01M10.2 10h.01M13.4 10h.01M16.8 10h.01M8 14h8"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18.2 3v3.8h-3.8M5.8 21v-3.8h3.8"/></symbol>
+    <symbol id="i-moon-star" viewBox="0 0 24 24"><path d="M18.6 14.6A7.6 7.6 0 0 1 9.4 5.4a7.6 7.6 0 1 0 9.2 9.2z"/><path d="M17 3.6v3M15.5 5.1h3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9.4 6 6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.4 10.6 12 15.2l4.6-4.6M5 19.6h14"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- ══ rail ══════════════════════════════════════════════════════════════ -->
+  <aside class="rail" aria-label="VocabX">
+    <a class="brand" href="#home" data-go="home">
+      <!-- White light in, six levels out. -->
+      <svg class="brand__mark" viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M1.6 18.2 12.4 16.4" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M22.4 15.6 32.6 9.4"  stroke="var(--a1)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M22.6 16.6 32.8 13.2" stroke="var(--a2)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M22.7 17.6 33 17"     stroke="var(--b1)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M22.7 18.6 33 20.8"   stroke="var(--b2)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M22.6 19.6 32.8 24.6" stroke="var(--c1)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M22.4 20.6 32.6 28.4" stroke="var(--c2)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M17 4.6 27.6 28H6.4z" fill="var(--card)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M12.4 16.4 21.6 17.6" stroke="var(--ink-3)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1.6 1.8"/>
+      </svg>
+      <span class="brand__name">VocabX</span>
+      <span class="brand__tag">v44</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <p class="nav__label">Study</p>
+      <a class="nav__item" href="#home" data-go="home"><span class="tile" style="--hue: var(--a1)"><svg class="ico"><use href="#i-home"/></svg></span>Home</a>
+      <a class="nav__item" href="#learn" data-go="learn"><span class="tile" style="--hue: var(--a2)"><svg class="ico"><use href="#i-learn"/></svg></span>Learn<span class="nav__count">12</span></a>
+      <a class="nav__item" href="#modules" data-go="modules"><span class="tile" style="--hue: var(--b1)"><svg class="ico"><use href="#i-modules"/></svg></span>Modules</a>
+      <a class="nav__item" href="#test" data-go="test"><span class="tile" style="--hue: var(--b2)"><svg class="ico"><use href="#i-test"/></svg></span>Test</a>
+      <a class="nav__item" href="#ask" data-go="ask"><span class="tile" style="--hue: var(--c1)"><svg class="ico"><use href="#i-ask"/></svg></span>Ask</a>
+      <a class="nav__item" href="#progress" data-go="progress"><span class="tile" style="--hue: var(--c2)"><svg class="ico"><use href="#i-progress"/></svg></span>Progress</a>
+    </nav>
+
+    <nav class="nav" aria-label="You">
+      <p class="nav__label">You</p>
+      <a class="nav__item" href="#words" data-go="words"><span class="tile tile--plain"><svg class="ico"><use href="#i-words"/></svg></span>Words<span class="nav__count">1,000</span></a>
+      <a class="nav__item" href="#profile" data-go="profile"><span class="tile tile--plain"><svg class="ico"><use href="#i-profile"/></svg></span>Profile</a>
+      <a class="nav__item" href="#settings" data-go="settings"><span class="tile tile--plain"><svg class="ico"><use href="#i-settings"/></svg></span>Settings</a>
+    </nav>
+
+    <div class="rail__today">
+      <div class="goal-ring" aria-hidden="true"><span>60%</span></div>
+      <div>
+        <b>18 of 30 reviews</b>
+        <small>Twelve more meets today's goal and keeps a 14-day streak.</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══ stage ═════════════════════════════════════════════════════════════ -->
+  <div class="stage">
+    <header class="top">
+      <a class="top__brand brand" href="#home" data-go="home" aria-label="VocabX home">
+        <svg class="brand__mark" viewBox="0 0 34 34" aria-hidden="true">
+          <path d="M1.6 18.2 12.4 16.4" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M22.4 15.6 32.6 9.4"  stroke="var(--a1)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M22.6 16.6 32.8 13.2" stroke="var(--a2)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M22.7 17.6 33 17"     stroke="var(--b1)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M22.7 18.6 33 20.8"   stroke="var(--b2)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M22.6 19.6 32.8 24.6" stroke="var(--c1)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M22.4 20.6 32.6 28.4" stroke="var(--c2)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M17 4.6 27.6 28H6.4z" fill="var(--card)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand__name">VocabX</span>
+      </a>
+
+      <div class="top__title">
+        <h1 id="viewTitle">Home</h1>
+        <p id="viewSub">Twelve due, eight new — about nine minutes</p>
+      </div>
+
+      <div class="top__tools">
+        <label class="search">
+          <svg class="ico"><use href="#i-search"/></svg>
+          <input type="search" placeholder="Look up any word" aria-label="Look up any word" id="lookup">
+          <kbd>/</kbd>
+        </label>
+        <span class="pill pill--streak" title="Days in a row"><svg class="ico"><use href="#i-flame"/></svg>14</span>
+        <span class="pill pill--xp" title="Experience"><svg class="ico"><use href="#i-bolt"/></svg>12,480</span>
+        <button class="round" type="button" id="skinFlip" aria-label="Switch to night">
+          <svg class="ico"><use href="#i-moon" id="skinFlipIcon"/></svg>
+        </button>
+        <button class="avatar" type="button" data-go="profile" aria-label="Your profile"><span>R</span></button>
+      </div>
+    </header>
+
+    <main class="views" id="views">
+
+      <!-- ═══ HOME ═══════════════════════════════════════════════════════ -->
+      <section class="view" data-view="home" data-title="Home" data-sub="Twelve due, eight new — about nine minutes">
+        <div class="home">
+          <div class="home__main">
+            <div class="hello">
+              <p class="eyebrow" id="today">Wednesday · 9 December</p>
+              <h2 id="greeting">Good evening, Rafi.</h2>
+              <p>Twelve cards are due and eight new words are waiting. At your usual pace that is about nine minutes.</p>
+            </div>
+
+            <!-- The one lifted card on Home: the thing to act on. -->
+            <div class="session lifted">
+              <div class="session__row">
+                <div class="session__counts">
+                  <div class="count" style="--dot: var(--b1)"><b>12</b><span><i></i>due now</span></div>
+                  <div class="count" style="--dot: var(--ink-3)"><b>8</b><span><i></i>new</span></div>
+                  <div class="count" style="--dot: var(--warn)"><b>3</b><span><i></i>still settling</span></div>
+                </div>
+                <div class="session__go">
+                  <button class="btn btn--ink btn--lg" type="button" data-go="learn">Start review<svg class="ico"><use href="#i-arrow"/></svg></button>
+                  <small>About 9 minutes · goal 18 / 30</small>
+                </div>
+              </div>
+              <div class="session__next">
+                <span>First up</span>
+                <span class="word-chip l-B2"><i></i>resilient</span>
+                <span class="word-chip l-B2"><i></i>meticulous</span>
+                <span class="word-chip l-C1"><i></i>pragmatic</span>
+                <span class="word-chip l-C1"><i></i>alleviate</span>
+                <span class="tag">+16 more</span>
+              </div>
+            </div>
+
+            <!-- No card here: the bar is the content, so it sits on the page. -->
+            <section aria-labelledby="specHead">
+              <div class="sect-head">
+                <div>
+                  <h2 class="h-section" id="specHead">Your spectrum</h2>
+                  <p class="sub">1,000 words you know, by how hard they are</p>
+                </div>
+                <button class="btn btn--ghost btn--sm" type="button" data-go="progress">See progress</button>
+              </div>
+              <div class="spectrum" role="img" aria-label="312 A1, 248 A2, 201 B1, 146 B2, 71 C1, 22 C2">
+                <i class="l-A1" style="flex: 312"></i>
+                <i class="l-A2" style="flex: 248"></i>
+                <i class="l-B1" style="flex: 201"></i>
+                <i class="l-B2" style="flex: 146"></i>
+                <i class="l-C1" style="flex: 71"></i>
+                <i class="l-C2" style="flex: 22"></i>
+              </div>
+              <div class="legend">
+                <div class="l-A1"><span class="chip">A1</span><b>312</b><small>Beginner</small></div>
+                <div class="l-A2"><span class="chip">A2</span><b>248</b><small>Elementary</small></div>
+                <div class="l-B1"><span class="chip">B1</span><b>201</b><small>Intermediate</small></div>
+                <div class="l-B2"><span class="chip">B2</span><b>146</b><small>Upper-intermediate</small></div>
+                <div class="l-C1"><span class="chip">C1</span><b>71</b><small>Advanced</small></div>
+                <div class="l-C2"><span class="chip">C2</span><b>22</b><small>Proficient</small></div>
+              </div>
+              <p class="note-line">Your level check put you at <strong>B2</strong>. Most of what stands between you and C1 is in <strong>IELTS</strong> and <strong>SAT</strong>.</p>
+            </section>
+
+            <div class="resume">
+              <span class="tile tile--lg" style="--hue: var(--c1)"><svg class="ico"><use href="#i-exam"/></svg></span>
+              <div>
+                <b>IELTS · set 7 of 40</b>
+                <small>6 of 10 words seen — the exam at the end is four questions away</small>
+                <div class="bar" style="--fill: linear-gradient(90deg, var(--b2), var(--c1))"><i style="width: 60%"></i></div>
+              </div>
+              <button class="btn btn--ghost" type="button" data-go="learn">Continue</button>
+            </div>
+          </div>
+
+          <div class="home__side">
+            <article class="wotd l-C2">
+              <div class="wotd__top">
+                <p class="eyebrow" style="margin: 0">Word of the day · Elite</p>
+                <span class="chip">C2</span>
+              </div>
+              <p class="wotd__word">equanimity</p>
+              <p class="wotd__ipa ipa">/ˌekwəˈnɪməti/ · noun</p>
+              <p class="wotd__def">Steadiness of mind under stress.</p>
+              <span class="gloss"><em>Bangla</em><span class="bn">মনের সমতা</span></span>
+              <div class="wotd__actions">
+                <button class="btn btn--ink btn--sm" type="button"><svg class="ico"><use href="#i-plus"/></svg>Add to my words</button>
+                <button class="round" type="button" aria-label="Hear it" style="width: 34px; height: 34px"><svg class="ico" style="width: 17px; height: 17px"><use href="#i-speak"/></svg></button>
+              </div>
+            </article>
+
+            <section class="week" aria-label="This week">
+              <div class="week__head">
+                <svg class="ico"><use href="#i-flame"/></svg>
+                <b class="num" style="font-family: var(--display)">14 days</b>
+                <small>best run: 21</small>
+              </div>
+              <div class="days" id="days"></div>
+            </section>
+
+            <article class="note">
+              <div class="note__head">
+                <span class="tile" style="--hue: var(--c1)"><svg class="ico"><use href="#i-robot"/></svg></span>
+                <div>
+                  <b>A note from Gemini</b>
+                  <small>noticed at 18:40 · you can ignore this</small>
+                </div>
+              </div>
+              <p>You've got 86% right this week on a 14-day streak — comfortable enough to take a few more new words a day without the reviews piling up.</p>
+              <div class="note__actions">
+                <button class="btn btn--ink btn--sm" type="button">Raise new words to 12</button>
+                <button class="btn btn--ghost btn--sm" type="button">Not now</button>
+              </div>
+              <p class="note__sig">— Gemini · flash-lite. Read: 140 reviews, 86% correct, 14-day streak. Nothing else.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ LEARN ══════════════════════════════════════════════════════ -->
+      <section class="view" data-view="learn" data-title="Learn" data-sub="Review · 4 of 20, about six minutes left" hidden>
+        <div class="learn">
+          <div class="learn__col">
+            <div class="queue">
+              <span class="queue__stat"><b>12</b>due</span>
+              <span class="queue__stat"><b>8</b>new</span>
+              <span class="queue__stat"><b>3</b>learning</span>
+              <div class="queue__meter">
+                <div class="bar"><i id="sessionFill" style="width: 20%"></i></div>
+                <span class="num" id="sessionCount">4 / 20</span>
+              </div>
+            </div>
+
+            <article class="card lifted" id="card">
+              <div class="card__head">
+                <span class="tag" id="cardState">learning</span>
+                <span class="tag" id="cardPos">adjective</span>
+                <div class="meter" id="cardMeter" aria-label="Level">
+                  <span class="l-A1">A1</span><span class="l-A2">A2</span><span class="l-B1">B1</span><span class="l-B2">B2</span><span class="l-C1">C1</span><span class="l-C2">C2</span>
+                </div>
+              </div>
+
+              <div>
+                <h2 class="headword" id="cardTerm">resilient</h2>
+                <div class="say" style="margin-top: 14px">
+                  <span class="ipa" id="cardIpa">/rɪˈzɪliənt/</span>
+                  <button class="round" type="button" aria-label="Hear it" style="width: 34px; height: 34px"><svg class="ico" style="width: 17px; height: 17px"><use href="#i-speak"/></svg></button>
+                </div>
+              </div>
+
+              <div class="back" id="cardBack" hidden>
+                <p class="def" id="cardDef"></p>
+                <span class="gloss" style="margin-top: -6px"><em>Bangla</em><span class="bn" id="cardBn"></span></span>
+                <ul class="examples" id="cardEx"></ul>
+                <div class="chips" id="cardSyn"></div>
+                <div class="hook"><svg class="ico"><use href="#i-bulb"/></svg><span id="cardHook"></span></div>
+              </div>
+
+              <div class="card__foot">
+                <button class="btn btn--ink btn--lg btn--wide" type="button" id="reveal">Show the meaning</button>
+
+                <div class="grades" id="grades" hidden>
+                  <button class="grade grade--again" type="button" data-grade="0"><kbd>1</kbd><b>Again</b><span>1 min</span></button>
+                  <button class="grade grade--hard"  type="button" data-grade="1"><kbd>2</kbd><b>Hard</b><span>6 min</span></button>
+                  <button class="grade grade--good"  type="button" data-grade="2"><kbd>3</kbd><b>Good</b><span>10 min</span></button>
+                  <button class="grade grade--easy"  type="button" data-grade="3"><kbd>4</kbd><b>Easy</b><span>4 days</span></button>
+                </div>
+
+                <!-- After a grade the card waits: it says where the word is going,
+                     and moves on only when Next word is pressed. -->
+                <div id="graded" hidden style="display: flex; flex-direction: column; gap: 12px">
+                  <div class="verdict" id="verdict"><svg class="ico"><use href="#i-check"/></svg><span></span></div>
+                  <button class="btn btn--ink btn--lg btn--wide" type="button" id="nextWord">Next word<svg class="ico"><use href="#i-arrow"/></svg></button>
+                  <div class="undo">
+                    <span>Graded <b id="undoWhat">resilient</b></span>
+                    <button class="linkish" type="button" id="undo"><svg class="ico"><use href="#i-undo"/></svg>Undo</button>
+                  </div>
+                </div>
+
+                <p class="keyhint"><kbd>Space</kbd> show, then Good, then on · <kbd>1</kbd>–<kbd>4</kbd> grade · <kbd>U</kbd> undo</p>
+              </div>
+            </article>
+
+            <article class="done-card lifted" id="doneCard" hidden>
+              <p class="eyebrow">Round complete</p>
+              <h3>That's this round.</h3>
+              <p id="doneLine">Nine cards, all of them right.</p>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px">
+                <button class="btn btn--ink" type="button" id="again">Keep going</button>
+                <button class="btn btn--ghost" type="button" data-go="home">Back home</button>
+              </div>
+            </article>
+          </div>
+
+          <aside class="aside-list">
+            <section>
+              <p class="eyebrow">Up next</p>
+              <ul class="upnext" id="upnext"></ul>
+            </section>
+            <section>
+              <p class="eyebrow">This session</p>
+              <div class="minis">
+                <div class="mini"><b class="num" id="statRight">3/3</b><small>right</small></div>
+                <div class="mini"><b class="num">2:41</b><small>time</small></div>
+                <div class="mini"><b class="num" id="statXp">+36</b><small>XP</small></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ═══ MODULES ════════════════════════════════════════════════════ -->
+      <section class="view" data-view="modules" data-title="Modules" data-sub="14 modules · 5,823 words, ten at a time" hidden>
+        <div class="sect-head sect-head--page">
+          <div>
+            <h2 class="h-section">Learn ten words at a time</h2>
+            <p class="sub">Every set ends in a short exam that earns XP. The bands show how hard each module gets.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Show" id="modFilter">
+            <button type="button" aria-pressed="true" data-g="all">All</button>
+            <button type="button" aria-pressed="false" data-g="School">School</button>
+            <button type="button" aria-pressed="false" data-g="Exams">Exams</button>
+            <button type="button" aria-pressed="false" data-g="Work &amp; life">Work &amp; life</button>
+          </div>
+        </div>
+        <div id="modGroups"></div>
+      </section>
+
+      <!-- ═══ TEST ═══════════════════════════════════════════════════════ -->
+      <section class="view" data-view="test" data-title="Test" data-sub="Vocabulary or grammar, five ways to be tested" hidden>
+        <div class="test">
+          <div class="steps-col">
+            <div>
+              <p class="step-label"><i>1</i>What to test</p>
+              <div class="seg" role="group" aria-label="Subject" id="subject">
+                <button type="button" aria-pressed="true">Vocabulary</button>
+                <button type="button" aria-pressed="false">Grammar</button>
+              </div>
+            </div>
+            <div>
+              <p class="step-label"><i>2</i>From which pack</p>
+              <div class="picked">
+                <span class="tile" style="--hue: var(--c1)"><svg class="ico"><use href="#i-exam"/></svg></span>
+                <div><b>IELTS</b><small>400 words · B2–C1</small></div>
+                <button class="btn btn--ghost btn--sm" type="button" data-go="modules">Change</button>
+              </div>
+            </div>
+            <div>
+              <p class="step-label"><i>3</i>How</p>
+              <div class="modes" id="modes"></div>
+            </div>
+          </div>
+
+          <article class="quiz lifted">
+            <div class="quiz__top">
+              <span class="tag">Quiz · IELTS · question 3 of 10</span>
+              <div class="meter meter--thin" style="max-width: 160px" aria-hidden="true">
+                <span class="on l-B2"></span><span class="on l-B2"></span><span class="l-B2"></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <h2 class="quiz__prompt">Which word means <em>the power or right to give orders or make decisions</em>?</h2>
+            <div class="options" id="options">
+              <button class="option" type="button" data-right="false"><kbd>1</kbd>assumption</button>
+              <button class="option" type="button" data-right="true"><kbd>2</kbd>authority</button>
+              <button class="option" type="button" data-right="false"><kbd>3</kbd>approach</button>
+              <button class="option" type="button" data-right="false"><kbd>4</kbd>area</button>
+            </div>
+            <div class="quiz__foot">
+              <span class="sub" id="quizNote" style="margin: 0">Pick one. Each right answer is 10 XP.</span>
+              <button class="btn btn--ink" type="button" id="quizNext" hidden>Next question<svg class="ico"><use href="#i-arrow"/></svg></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══ ASK ════════════════════════════════════════════════════════ -->
+      <section class="view" data-view="ask" data-title="Ask" data-sub="A tutor that knows the words you're learning" hidden>
+        <div class="ask">
+          <div class="thread" id="thread">
+            <div class="msg msg--me"><div class="msg__bubble">What's the difference between alleviate and mitigate?</div></div>
+            <div class="msg msg--tutor">
+              <div class="msg__bubble">
+                <p>Both make something bad less bad, but they lean different ways.</p>
+                <p><b>Alleviate</b> is relief from something someone is suffering now — pain, hunger, a burden. <em>The medicine alleviated her headache.</em></p>
+                <p><b>Mitigate</b> shrinks the size or impact of something, often before it lands — a risk, damage, a sentence. <em>Sea walls mitigate flood damage.</em></p>
+                <p>Quick test: if "ease" fits, use <b>alleviate</b>. If "limit" fits, use <b>mitigate</b>.</p>
+              </div>
+              <span class="msg__sig"><svg class="ico"><use href="#i-spark"/></svg>Gemini · flash-lite</span>
+            </div>
+            <div class="msg msg--me"><div class="msg__bubble">Give me a sentence with candid for an IELTS essay</div></div>
+            <div class="msg msg--tutor">
+              <div class="msg__bubble">
+                <p><em>A candid assessment of the policy's failures is the first step towards reforming it.</em></p>
+                <p>It works in Task 2 because it signals honesty without sounding casual. Keep it for opinions and assessments — said about someone's looks, it reads as rude.</p>
+              </div>
+              <span class="msg__sig"><svg class="ico"><use href="#i-spark"/></svg>Gemini · flash-lite</span>
+            </div>
+          </div>
+
+          <form class="composer" id="composer">
+            <div class="prompts">
+              <button class="prompt" type="button" data-q="Quiz me on today's words">Quiz me on today's words</button>
+              <button class="prompt" type="button" data-q="Explain resilient another way">Explain a word another way</button>
+              <button class="prompt" type="button" data-q="Check my sentence: The results were ambiguous to interpretate.">Check my sentence</button>
+            </div>
+            <div class="composer__row">
+              <input id="askInput" type="text" placeholder="Ask about any word, in English or বাংলা" aria-label="Ask the tutor" autocomplete="off">
+              <button class="btn btn--ink" type="submit" style="height: 46px">Ask</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ═══ PROGRESS ═══════════════════════════════════════════════════ -->
+      <section class="view" data-view="progress" data-title="Progress" data-sub="The last sixteen weeks, and the next seven days" hidden>
+        <div class="figures">
+          <div class="figure"><b>1,000</b><span>words known</span><small class="up">+38 this week</small></div>
+          <div class="figure"><b>86%</b><span>remembered</span><small>over the last 30 days</small></div>
+          <div class="figure"><b>14</b><span>day streak</span><small>best run: 21</small></div>
+          <div class="figure"><b>12,480</b><span>XP · level 9</span><small>1,520 to level 10</small></div>
+        </div>
+
+        <div class="prog-grid">
+          <section class="panel">
+            <div class="sect-head">
+              <div><h2 class="h-section">Every day you studied</h2><p class="sub">Darker means more reviews. 104 of the last 112 days.</p></div>
+            </div>
+            <div class="heat" id="heat"></div>
+            <div class="heat-key"><span>Less</span><i></i><i></i><i></i><i></i><i></i><span>More</span></div>
+          </section>
+
+          <section class="panel">
+            <div class="sect-head">
+              <div><h2 class="h-section">Due this week</h2><p class="sub">Reviews scheduled per day</p></div>
+            </div>
+            <div class="chart" id="chart">
+              <div class="chart__grid" style="bottom: 0"><span>0</span></div>
+              <div class="chart__grid" style="bottom: 40%"><span>10</span></div>
+              <div class="chart__grid" style="bottom: 80%"><span>20</span></div>
+              <div class="chart__bars" id="bars"></div>
+            </div>
+            <div class="chart__days" id="barDays"></div>
+          </section>
+
+          <section class="panel">
+            <div class="sect-head">
+              <div><h2 class="h-section">Remembered, by band</h2><p class="sub">Share of reviews answered right, last 30 days</p></div>
+            </div>
+            <div class="retention">
+              <div class="ret l-A1"><span class="chip">A1</span><div class="bar"><i style="width: 96%"></i></div><span class="num">96%</span></div>
+              <div class="ret l-A2"><span class="chip">A2</span><div class="bar"><i style="width: 93%"></i></div><span class="num">93%</span></div>
+              <div class="ret l-B1"><span class="chip">B1</span><div class="bar"><i style="width: 89%"></i></div><span class="num">89%</span></div>
+              <div class="ret l-B2"><span class="chip">B2</span><div class="bar"><i style="width: 84%"></i></div><span class="num">84%</span></div>
+              <div class="ret l-C1"><span class="chip">C1</span><div class="bar"><i style="width: 71%"></i></div><span class="num">71%</span></div>
+              <div class="ret l-C2"><span class="chip">C2</span><div class="bar"><i style="width: 58%"></i></div><span class="num">58%</span></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="sect-head">
+              <div><h2 class="h-section">The ones that keep slipping</h2><p class="sub">Most "Again" answers this month</p></div>
+            </div>
+            <ul class="hard-list">
+              <li class="l-C1"><span>scrutinise</span><span class="chip">C1</span><span class="num">4× again</span></li>
+              <li class="l-C1"><span>discrepancy</span><span class="chip">C1</span><span class="num">3× again</span></li>
+              <li class="l-B2"><span>ambiguous</span><span class="chip">B2</span><span class="num">3× again</span></li>
+              <li class="l-C1"><span>inherent</span><span class="chip">C1</span><span class="num">2× again</span></li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- ═══ WORDS ══════════════════════════════════════════════════════ -->
+      <section class="view" data-view="words" data-title="Words" data-sub="1,000 words in your deck" hidden>
+        <div class="toolbar">
+          <label class="search" style="display: flex">
+            <svg class="ico"><use href="#i-search"/></svg>
+            <input type="search" placeholder="Filter your words" aria-label="Filter your words" id="wordFilter">
+          </label>
+          <div class="seg" role="group" aria-label="State" id="stateFilter">
+            <button type="button" aria-pressed="true" data-s="all">All</button>
+            <button type="button" aria-pressed="false" data-s="new">New</button>
+            <button type="button" aria-pressed="false" data-s="learning">Learning</button>
+            <button type="button" aria-pressed="false" data-s="review">Review</button>
+            <button type="button" aria-pressed="false" data-s="mastered">Mastered</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Word</th><th>Band</th><th>State</th><th>Next review</th><th>Right</th></tr></thead>
+            <tbody id="wordRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ PROFILE ════════════════════════════════════════════════════ -->
+      <section class="view" data-view="profile" data-title="Profile" data-sub="Rafi Ahmed · level 9" hidden>
+        <div class="profile">
+          <div class="who lifted">
+            <div class="avatar avatar--xl" role="img" aria-label="Avatar ringed by your spectrum"><span>R</span></div>
+            <div>
+              <h2>Rafi Ahmed</h2>
+              <p>Learning since 2 September · 1,000 words · 12,480 XP</p>
+              <div class="who__meta">
+                <span class="tag" style="gap: 8px"><i class="sync-dot"></i>Signed in · synced 2 minutes ago</span>
+                <span class="tag">Level 9</span>
+              </div>
+            </div>
+            <button class="btn btn--ghost" type="button">Edit name</button>
+          </div>
+
+          <section class="panel l-B2">
+            <p class="eyebrow">Level check</p>
+            <div class="place">
+              <span class="place__band">B2</span>
+              <div><b>Upper-intermediate</b><small>Placed on 3 December from 24 questions. Take it again any time.</small></div>
+            </div>
+            <div class="meter" style="max-width: none; margin-top: 18px">
+              <span class="l-A1 on">A1</span><span class="l-A2 on">A2</span><span class="l-B1 on">B1</span><span class="l-B2 on">B2</span><span class="l-C1">C1</span><span class="l-C2">C2</span>
+            </div>
+            <p class="sub" style="margin-top: 16px">C1 is 71 words and about 13 points of retention away. Most of both are in IELTS and SAT.</p>
+            <button class="btn btn--ghost btn--sm" type="button" style="margin-top: 14px">Take the level check again</button>
+          </section>
+
+          <section class="panel">
+            <p class="eyebrow">Earned</p>
+            <div class="badges">
+              <div class="badge"><span class="tile" style="--hue: var(--a1)"><svg class="ico"><use href="#i-words"/></svg></span><b>First hundred</b><small>100 words learned</small></div>
+              <div class="badge"><span class="tile" style="--hue: var(--a2)"><svg class="ico"><use href="#i-flame"/></svg></span><b>Two weeks running</b><small>A 14-day streak</small></div>
+              <div class="badge"><span class="tile" style="--hue: var(--b1)"><svg class="ico"><use href="#i-exam"/></svg></span><b>IELTS set 5</b><small>Passed the set exam</small></div>
+              <div class="badge"><span class="tile" style="--hue: var(--b2)"><svg class="ico"><use href="#i-trophy"/></svg></span><b>Clean sheet</b><small>10 of 10 in an exam</small></div>
+              <div class="badge"><span class="tile" style="--hue: var(--c1)"><svg class="ico"><use href="#i-moon-star"/></svg></span><b>Night owl</b><small>Studied after 11 pm</small></div>
+              <div class="badge locked"><span class="tile" style="--hue: var(--c2)"><svg class="ico"><use href="#i-gem"/></svg></span><b>C1 reached</b><small>Pass a C1 level check</small></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ═══ SETTINGS ═══════════════════════════════════════════════════ -->
+      <section class="view" data-view="settings" data-title="Settings" data-sub="Kept on this device — a phone and a laptop want different reminders" hidden>
+        <div class="settings">
+          <section class="set-group">
+            <h3>Appearance</h3>
+            <div class="skins" id="skins">
+              <button class="skin" type="button" data-skin="auto"><span class="skin__pv skin__pv--auto"><i></i><i></i></span><b>Auto</b><small>Follows your device</small></button>
+              <button class="skin" type="button" data-skin="day"><span class="skin__pv skin__pv--day"><i></i><i></i></span><b>Day</b><small>White, for daylight</small></button>
+              <button class="skin" type="button" data-skin="night"><span class="skin__pv skin__pv--night"><i></i><i></i></span><b>Night</b><small>Ink, for late study</small></button>
+            </div>
+          </section>
+
+          <section class="set-group">
+            <h3>Study</h3>
+            <div class="set-list">
+              <div class="set-row">
+                <span class="tile" style="--hue: var(--a1)"><svg class="ico"><use href="#i-test"/></svg></span>
+                <div><b>Daily goal</b><small>Reviews a day. Meeting it keeps the streak.</small></div>
+                <div class="stepper" data-step="5" data-min="5" data-max="200"><button type="button" aria-label="Fewer">−</button><output>30</output><button type="button" aria-label="More">+</button></div>
+              </div>
+              <div class="set-row">
+                <span class="tile" style="--hue: var(--a2)"><svg class="ico"><use href="#i-plus"/></svg></span>
+                <div><b>New words a day</b><small>More now means more reviews in a week.</small></div>
+                <div class="stepper" data-step="1" data-min="1" data-max="50"><button type="button" aria-label="Fewer">−</button><output>10</output><button type="button" aria-label="More">+</button></div>
+              </div>
+              <div class="set-row">
+                <span class="tile" style="--hue: var(--b1)"><svg class="ico"><use href="#i-translate"/></svg></span>
+                <div><b>Show the Bangla meaning</b><small>Under the English definition, after you reveal it.</small></div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Show the Bangla meaning"></button>
+              </div>
+            </div>
+          </section>
+
+          <section class="set-group">
+            <h3>Reminders</h3>
+            <div class="set-list">
+              <div class="set-row">
+                <span class="tile" style="--hue: var(--b2)"><svg class="ico"><use href="#i-bell"/></svg></span>
+                <div><b>Remind me to study</b><small>Only on days you haven't met your goal yet.</small></div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Remind me to study"></button>
+              </div>
+              <div class="set-row">
+                <span class="tile tile--plain"><svg class="ico"><use href="#i-clock"/></svg></span>
+                <div><b>At</b><small>Three times, as you set them.</small></div>
+                <div class="times"><span class="tag num">07:30</span><span class="tag num">13:00</span><span class="tag num">21:30</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="set-group">
+            <h3>AI help</h3>
+            <div class="set-list">
+              <div class="set-row">
+                <span class="tile" style="--hue: var(--c1)"><svg class="ico"><use href="#i-spark"/></svg></span>
+                <div><b>Who answers</b><small>Keys stay on your server. They never reach this device.</small></div>
+                <div class="seg engines" role="group" aria-label="Engine" id="engine">
+                  <button type="button" aria-pressed="false">Built in</button>
+                  <button type="button" aria-pressed="true">Gemini</button>
+                  <button type="button" aria-pressed="false">Claude</button>
+                </div>
+              </div>
+              <div class="set-row">
+                <span class="tile" style="--hue: var(--c2)"><svg class="ico"><use href="#i-sync"/></svg></span>
+                <div><b>Save my work online</b><small>On because you're signed in. Your settings stay on each device.</small></div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Save my work online"></button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ══ phone dock: the same six, the same order ══════════════════════════ -->
+  <nav class="dock" aria-label="Main">
+    <a class="nav__item" href="#home" data-go="home"><span class="tile" style="--hue: var(--a1)"><svg class="ico"><use href="#i-home"/></svg></span>Home</a>
+    <a class="nav__item" href="#learn" data-go="learn"><span class="tile" style="--hue: var(--a2)"><svg class="ico"><use href="#i-learn"/></svg></span>Learn</a>
+    <a class="nav__item" href="#modules" data-go="modules"><span class="tile" style="--hue: var(--b1)"><svg class="ico"><use href="#i-modules"/></svg></span>Modules</a>
+    <a class="nav__item" href="#test" data-go="test"><span class="tile" style="--hue: var(--b2)"><svg class="ico"><use href="#i-test"/></svg></span>Test</a>
+    <a class="nav__item" href="#ask" data-go="ask"><span class="tile" style="--hue: var(--c1)"><svg class="ico"><use href="#i-ask"/></svg></span>Ask</a>
+    <a class="nav__item" href="#progress" data-go="progress"><span class="tile" style="--hue: var(--c2)"><svg class="ico"><use href="#i-progress"/></svg></span>Progress</a>
+  </nav>
+</div>
+
+<!-- ══ the assistant ═══════════════════════════════════════════════════════ -->
+<button class="fab" type="button" id="assistOpen" aria-label="Get assistance">
+  <span class="orb"><svg class="ico"><use href="#i-spark"/></svg></span><span class="label">Assist</span>
+</button>
+
+<div class="sheet" id="assist" hidden>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="assistHead">
+    <div class="sheet__head">
+      <span class="tile" style="--hue: var(--c1)"><svg class="ico"><use href="#i-spark"/></svg></span>
+      <h2 id="assistHead">Assistance</h2>
+      <span class="chip l-C1">Gemini</span>
+      <button class="round" type="button" id="assistClose" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="sheet__facts"><b>12 due, 18 of 30 done today.</b> 86% right this week · 14-day streak · placed at B2 · IELTS set 7 in progress.</p>
+    <div class="prompts" id="assistPrompts">
+      <button class="prompt" type="button" aria-pressed="true" data-a="next">What should I learn next?</button>
+      <button class="prompt" type="button" aria-pressed="false" data-a="how">How am I doing?</button>
+      <button class="prompt" type="button" aria-pressed="false" data-a="week">Plan my week</button>
+    </div>
+    <div class="reply" id="assistReply"></div>
+    <div class="composer__row">
+      <input class="search" style="width: auto; flex: 1; height: 46px; cursor: text; color: var(--ink); font: 500 15px var(--ui); padding: 0 16px" type="text" placeholder="Ask about your learning…" aria-label="Ask about your learning">
+      <button class="btn btn--ink" type="button" style="height: 46px">Ask</button>
+    </div>
+    <div class="sheet__foot"><span>Answered from your numbers: counts and rates, never your word list.</span><span>flash-lite</span></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* no storage here */ } },
+  };
+
+  // ── skin ──────────────────────────────────────────────────────────────
+  /* Auto leaves data-skin off, so the host's theme (or the OS) decides. The
+     round button flips whichever skin is showing to the other one. */
+  const root = document.documentElement;
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+
+  function effective() {
+    const skin = root.getAttribute('data-skin');
+    if (skin) return skin;
+    const host = root.getAttribute('data-theme');
+    if (host === 'dark') return 'night';
+    if (host === 'light') return 'day';
+    return mq.matches ? 'night' : 'day';
+  }
+
+  function applySkin(choice) {
+    if (choice === 'day' || choice === 'night') root.setAttribute('data-skin', choice);
+    else root.removeAttribute('data-skin');
+    store.set('prism-skin', choice);
+    const now = effective();
+    $('#skinFlipIcon').setAttribute('href', now === 'night' ? '#i-sun' : '#i-moon');
+    $('#skinFlip').setAttribute('aria-label', now === 'night' ? 'Switch to day' : 'Switch to night');
+    for (const b of $$('#skins .skin')) b.setAttribute('aria-pressed', String(b.dataset.skin === choice));
+  }
+
+  $('#skinFlip').addEventListener('click', () => applySkin(effective() === 'night' ? 'day' : 'night'));
+  for (const b of $$('#skins .skin')) b.addEventListener('click', () => applySkin(b.dataset.skin));
+  mq.addEventListener?.('change', () => applySkin(store.get('prism-skin') || 'auto'));
+  applySkin(store.get('prism-skin') || 'auto');
+
+  // ── routing ───────────────────────────────────────────────────────────
+  const views = $$('.view');
+  function go(name, push = true) {
+    const view = views.find((v) => v.dataset.view === name) || views[0];
+    for (const v of views) v.hidden = v !== view;
+    for (const a of $$('[data-go]')) {
+      if (a.classList.contains('nav__item')) {
+        if (a.dataset.go === view.dataset.view) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      }
+    }
+    $('#viewTitle').textContent = view.dataset.title;
+    $('#viewSub').textContent = view.dataset.sub;
+    if (push && location.hash !== `#${view.dataset.view}`) history.replaceState(null, '', `#${view.dataset.view}`);
+    scrollTo({ top: 0 });
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-go]');
+    if (!t) return;
+    e.preventDefault();
+    go(t.dataset.go);
+  });
+
+  // ── today ─────────────────────────────────────────────────────────────
+  const now = new Date();
+  const hour = now.getHours();
+  $('#greeting').textContent = `Good ${hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}, Rafi.`;
+  $('#today').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ' ·');
+
+  const dayNames = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  const todayIdx = (now.getDay() + 6) % 7;
+  $('#days').replaceChildren(...dayNames.map((d, i) => {
+    const el = document.createElement('div');
+    el.className = `day${i < todayIdx ? ' done' : ''}${i === todayIdx ? ' today' : ''}`;
+    el.innerHTML = `<i></i>${d}`;
+    return el;
+  }));
+
+  // ── the deck ──────────────────────────────────────────────────────────
+  const deck = [
+    { term: 'resilient', ipa: '/rɪˈzɪliənt/', pos: 'adjective', level: 'B2', state: 'learning',
+      def: 'Able to recover quickly from difficulty; able to spring back into shape.',
+      bn: 'স্থিতিস্থাপক',
+      ex: ['The team proved remarkably resilient after losing three games in a row.', 'Bamboo is resilient — it bends in a storm instead of snapping.'],
+      syn: ['tough', 'hardy', 'adaptable'], hook: 'Re- (again) + salire (to jump): something that jumps back.',
+      gaps: ['1 min', '6 min', '10 min', '4 days'] },
+    { term: 'meticulous', ipa: '/məˈtɪkjələs/', pos: 'adjective', level: 'B2', state: 'review',
+      def: 'Showing great attention to detail; very careful and precise.',
+      bn: 'অতি যত্নশীল',
+      ex: ['She kept meticulous notes of every experiment.', 'His meticulous planning left nothing to chance.'],
+      syn: ['thorough', 'painstaking', 'scrupulous'], hook: 'Think "met-a-ticklist" — someone who ticks every item on the list.',
+      gaps: ['10 min', '2 days', '6 days', '13 days'] },
+    { term: 'pragmatic', ipa: '/præɡˈmætɪk/', pos: 'adjective', level: 'C1', state: 'new',
+      def: 'Dealing with things sensibly and realistically rather than by theory.',
+      bn: 'বাস্তববাদী',
+      ex: ['We took a pragmatic approach and fixed the worst problems first.', 'She is pragmatic about money.'],
+      syn: ['practical', 'realistic', 'down-to-earth'], hook: 'Same root as "practice" — what works in practice.',
+      gaps: ['1 min', '6 min', '10 min', '4 days'] },
+    { term: 'alleviate', ipa: '/əˈliːvieɪt/', pos: 'verb', level: 'C1', state: 'review',
+      def: 'To make suffering, a problem, or a burden less severe.',
+      bn: 'উপশম করা',
+      ex: ['The new bypass alleviated traffic in the town centre.', 'Nothing alleviated the pain until the medication arrived.'],
+      syn: ['ease', 'relieve', 'mitigate'], hook: 'A-LEVI-ate — it lightens the load (levis = light).',
+      gaps: ['10 min', '3 days', '8 days', '19 days'] },
+    { term: 'candid', ipa: '/ˈkændɪd/', pos: 'adjective', level: 'C1', state: 'learning',
+      def: 'Honest and straightforward, even when the truth is uncomfortable.',
+      bn: 'অকপট',
+      ex: ['To be candid, the first draft was poor.', 'She gave a candid account of her mistakes.'],
+      syn: ['frank', 'forthright', 'blunt'], hook: 'A candid camera catches you as you really are.',
+      gaps: ['1 min', '6 min', '10 min', '4 days'] },
+    { term: 'undermine', ipa: '/ˌʌndəˈmaɪn/', pos: 'verb', level: 'C1', state: 'new',
+      def: 'To weaken something gradually, especially confidence or authority.',
+      bn: 'ক্ষুণ্ণ করা',
+      ex: ['Constant criticism undermined her confidence.', 'Leaks undermined the whole negotiation.'],
+      syn: ['weaken', 'erode', 'sabotage'], hook: 'You dig a mine under the wall until it falls.',
+      gaps: ['1 min', '6 min', '10 min', '4 days'] },
+  ];
+  const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  const GRADES = ['Again', 'Hard', 'Good', 'Easy'];
+  const GRADE_HUE = ['var(--bad)', 'var(--warn)', 'var(--ok)', 'var(--b1)'];
+  const spoken = { '1 min': 'a minute', '6 min': 'six minutes', '10 min': 'ten minutes' };
+
+  const run = { at: 0, phase: 'front', right: 3, xp: 36, base: 4 };
+
+  function bolden(sentence, term) {
+    const stem = term.replace(/(ate|e|ous|ic|id)$/i, '');
+    const safe = sentence.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    return safe.replace(new RegExp(`\\b(${stem}\\w*)`, 'i'), '<b>$1</b>');
+  }
+
+  function drawCard() {
+    const w = deck[run.at];
+    const card = $('#card');
+    card.hidden = false;
+    $('#doneCard').hidden = true;
+    card.className = `card lifted l-${w.level}`;
+    $('#cardTerm').textContent = w.term;
+    $('#cardIpa').textContent = w.ipa;
+    $('#cardPos').textContent = w.pos;
+    $('#cardState').textContent = w.state;
+    for (const s of $$('#cardMeter span')) s.classList.toggle('on', s.textContent === w.level);
+    $('#cardDef').textContent = w.def;
+    $('#cardBn').textContent = w.bn;
+    $('#cardEx').innerHTML = w.ex.map((e) => `<li>${bolden(e, w.term)}</li>`).join('');
+    $('#cardSyn').innerHTML = `<small>Also</small>${w.syn.map((s) => `<span class="tag">${s}</span>`).join('')}`;
+    $('#cardHook').textContent = w.hook;
+    $$('#grades .grade span').forEach((s, i) => { s.textContent = w.gaps[i]; });
+
+    $('#cardBack').hidden = run.phase === 'front';
+    $('#reveal').hidden = run.phase !== 'front';
+    $('#grades').hidden = run.phase !== 'back';
+    $('#graded').hidden = run.phase !== 'graded';
+
+    const seen = run.base + run.at;
+    $('#sessionCount').textContent = `${seen} / 20`;
+    $('#sessionFill').style.width = `${(seen / 20) * 100}%`;
+    const graded = run.base - 1 + run.at + (run.phase === 'graded' ? 1 : 0);
+    $('#statRight').textContent = `${run.right}/${graded}`;
+    $('#statXp').textContent = `+${run.xp}`;
+
+    const next = deck.slice(run.at + 1).concat(deck.slice(0, 0)).slice(0, 4);
+    $('#upnext').innerHTML = next.length
+      ? next.map((n) => `<li class="l-${n.level}">${n.term}<small>${n.state}</small><span class="chip">${n.level}</span></li>`).join('')
+      : '<li style="color: var(--ink-3); font-weight: 500">Nothing after this one.</li>';
+  }
+
+  function reveal() { if (run.phase === 'front') { run.phase = 'back'; drawCard(); } }
+
+  function grade(g) {
+    if (run.phase !== 'back') return;
+    const w = deck[run.at];
+    run.last = { g, right: run.right, xp: run.xp };
+    if (g > 0) run.right += 1;
+    run.xp += g > 0 ? 12 : 4;
+    run.phase = 'graded';
+    const gap = w.gaps[g];
+    const verdict = $('#verdict');
+    verdict.style.setProperty('--g', GRADE_HUE[g]);
+    verdict.querySelector('use').setAttribute('href', g === 0 ? '#i-undo' : '#i-check');
+    verdict.querySelector('span').textContent = `${GRADES[g]} — back in ${spoken[gap] || gap.replace('days', 'days')}.`;
+    $('#undoWhat').textContent = w.term;
+    $('#nextWord').firstChild.textContent = run.at === deck.length - 1 ? 'Finish' : 'Next word';
+    drawCard();
+  }
+
+  function next() {
+    if (run.phase !== 'graded') return;
+    if (run.at === deck.length - 1) {
+      const graded = run.base + run.at;
+      const left = 20 - graded;
+      const say = (n) => ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][n] || String(n);
+      const pct = Math.round((run.right / graded) * 100);
+      $('#doneLine').textContent = `${say(graded)} cards, ${pct === 100 ? 'all of them right' : `${pct}% right`}. ${say(left)} more ${left === 1 ? 'is' : 'are'} due today — take a breather first if you like; the streak is already safe.`;
+      $('#card').hidden = true;
+      $('#doneCard').hidden = false;
+      $('#upnext').innerHTML = '<li style="color: var(--ink-3); font-weight: 500">Round finished.</li>';
+      run.phase = 'done';
+      return;
+    }
+    run.at += 1;
+    run.phase = 'front';
+    drawCard();
+  }
+
+  function undo() {
+    if (run.phase !== 'graded' || !run.last) return;
+    run.right = run.last.right;
+    run.xp = run.last.xp;
+    run.phase = 'back';
+    drawCard();
+  }
+
+  $('#reveal').addEventListener('click', reveal);
+  for (const b of $$('#grades .grade')) b.addEventListener('click', () => grade(Number(b.dataset.grade)));
+  $('#nextWord').addEventListener('click', next);
+  $('#undo').addEventListener('click', undo);
+  $('#again').addEventListener('click', () => { run.at = 0; run.phase = 'front'; drawCard(); });
+
+  addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA'].includes(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === '/') { e.preventDefault(); $('#lookup').focus(); return; }
+    if ($('[data-view="learn"]').hidden || !$('#assist').hidden) return;
+    const n = ['1', '2', '3', '4'].indexOf(e.key);
+    if (e.code === 'Space' || e.key === 'Enter') {
+      e.preventDefault();
+      if (run.phase === 'front') reveal();
+      else if (run.phase === 'back') grade(2);
+      else if (run.phase === 'graded') next();
+    } else if (n >= 0) {
+      if (run.phase === 'back') grade(n);
+      else if (run.phase === 'graded') next();
+    } else if (e.key === 'u' || e.key === 'z') undo();
+  });
+
+  drawCard();
+
+  // ── modules ───────────────────────────────────────────────────────────
+  const modules = [
+    ['Grade 1–5', 'School', 'A1', 'A2', 505, 'The first few thousand words: short, everyday, and the ones everything else is built on.', 'i-cap', 100],
+    ['Grade 6–8', 'School', 'A2', 'B1', 518, 'Middle-school English — longer words, and the first abstract ones.', 'i-cap', 100],
+    ['Grade 9–10', 'School', 'B1', 'B2', 400, 'The vocabulary secondary-school reading and writing starts to assume.', 'i-book', 72],
+    ['Grade 11–12', 'School', 'B2', 'C1', 400, 'Higher-secondary English: argument, analysis and the words essays need.', 'i-book', 18],
+    ['University', 'School', 'C1', 'C2', 400, 'Academic register — the words lectures, papers and seminars run on.', 'i-uni', 0],
+    ['IELTS General Training', 'Exams', 'B1', 'B2', 400, 'The everyday and workplace English GT tests, rather than the academic register.', 'i-exam', 0],
+    ['IELTS', 'Exams', 'B2', 'C1', 400, 'Academic vocabulary that carries marks in Writing Task 2 and Reading.', 'i-exam', 34],
+    ['SAT', 'Exams', 'C1', 'C1', 400, 'The judgement-and-degree words American college tests keep coming back to.', 'i-exam', 12],
+    ['Admission (BD)', 'Exams', 'B2', 'C1', 400, 'Synonym-and-antonym drilling for Bangladeshi university admission tests.', 'i-exam', 8],
+    ['Job & Workplace', 'Work & life', 'B1', 'C1', 400, 'Interviews, email, contracts and the language of getting things done.', 'i-brief', 0],
+    ['Native & Everyday', 'Work & life', 'A2', 'B1', 400, 'The plain, high-frequency words that make speech sound unforced.', 'i-chat', 0],
+    ['Elite', 'Work & life', 'C2', 'C2', 400, 'Rare and literary words — the ones that make a reader stop.', 'i-gem', 3],
+    ['Science & Medicine', 'Work & life', 'B2', 'C1', 400, 'The vocabulary of labs, bodies and papers — useful well beyond exams.', 'i-flask', 0],
+    ['Compounds & Phrases', 'Work & life', 'B1', 'C1', 400, 'Hyphenated and multi-word entries — the ones dictionaries hide at the back.', 'i-link', 0],
+  ];
+  const hueOf = (lv) => `var(--${lv.toLowerCase()})`;
+
+  function drawModules(filter = 'all') {
+    const groups = ['School', 'Exams', 'Work & life'].filter((g) => filter === 'all' || g === filter);
+    $('#modGroups').replaceChildren(...groups.map((g) => {
+      const list = modules.filter((m) => m[1] === g);
+      const words = list.reduce((n, m) => n + m[4], 0);
+      const wrap = document.createElement('section');
+      wrap.className = 'group';
+      wrap.innerHTML = `
+        <div class="group__head"><h3>${g.replace('&', '&amp;')}</h3><small>${list.length} modules · ${words.toLocaleString('en')} words</small></div>
+        <div class="mods">${list.map(([title, , from, to, count, blurb, icon, pct]) => {
+          const a = LEVELS.indexOf(from); const b = LEVELS.indexOf(to);
+          const sets = Math.ceil(count / 10);
+          const state = pct === 100 ? 'Finished' : pct > 0 ? `${Math.round(sets * pct / 100)} of ${sets} sets` : 'Not started';
+          return `<button class="mod" type="button">
+            <div class="mod__top"><span class="tile tile--lg" style="--hue: ${hueOf(to)}"><svg class="ico"><use href="#${icon}"/></svg></span>
+              <div><b>${title.replace('&', '&amp;')}</b><small>${count} words · ${sets} sets of 10</small></div></div>
+            <p>${blurb}</p>
+            <div class="mod__foot">
+              <div class="meter" aria-label="${from === to ? from : `${from} to ${to}`}">${LEVELS.map((l, i) => `<span class="l-${l}${i >= a && i <= b ? ' on' : ''}">${l}</span>`).join('')}</div>
+              <div class="bar" style="--fill: ${pct === 100 ? 'var(--ok)' : 'var(--ink)'}; margin-top: 2px"><i style="width: ${pct}%"></i></div>
+              <div class="mod__state"><span>${state}</span><span class="num">${pct}%</span></div>
+            </div>
+          </button>`;
+        }).join('')}</div>`;
+      return wrap;
+    }));
+  }
+
+  for (const b of $$('#modFilter button')) {
+    b.addEventListener('click', () => {
+      for (const o of $$('#modFilter button')) o.setAttribute('aria-pressed', String(o === b));
+      drawModules(b.dataset.g);
+    });
+  }
+  drawModules();
+
+  // ── test ──────────────────────────────────────────────────────────────
+  const modes = [
+    ['Flashcards', 'See it, recall it, turn it over. No marks.', 'i-book', 'var(--a1)'],
+    ['Quiz', 'Four options, one right. Quick and marked.', 'i-check', 'var(--a2)'],
+    ['In a sentence', 'Fill the gap, or write the word into one of your own.', 'i-pen', 'var(--b1)'],
+    ['Written exam', 'Fifteen mixed questions, one mark at the end.', 'i-ledger', 'var(--b2)'],
+    ['Spelling', 'Read the meaning, type the word.', 'i-type', 'var(--c1)'],
+  ];
+  $('#modes').innerHTML = modes.map(([label, hint, icon, hue], i) => `
+    <button class="mode" type="button" aria-pressed="${i === 1}">
+      <span class="tile" style="--hue: ${hue}"><svg class="ico"><use href="#${icon}"/></svg></span>
+      <div><b>${label}</b><small>${hint}</small></div><span class="radio"></span>
+    </button>`).join('');
+  for (const b of $$('#modes .mode')) {
+    b.addEventListener('click', () => { for (const o of $$('#modes .mode')) o.setAttribute('aria-pressed', String(o === b)); });
+  }
+  for (const seg of ['#subject', '#engine']) {
+    for (const b of $$(`${seg} button`)) {
+      b.addEventListener('click', () => { for (const o of $$(`${seg} button`)) o.setAttribute('aria-pressed', String(o === b)); });
+    }
+  }
+
+  for (const opt of $$('#options .option')) {
+    opt.addEventListener('click', () => {
+      const right = opt.dataset.right === 'true';
+      for (const o of $$('#options .option')) {
+        o.disabled = true;
+        if (o.dataset.right === 'true') { o.classList.add('is-right'); o.insertAdjacentHTML('beforeend', '<svg class="ico"><use href="#i-check"/></svg>'); }
+      }
+      if (!right) { opt.classList.add('is-wrong'); opt.insertAdjacentHTML('beforeend', '<svg class="ico"><use href="#i-x"/></svg>'); }
+      $('#quizNote').textContent = right ? 'Right — +10 XP.' : 'The answer is "authority".';
+      $('#quizNext').hidden = false;
+    });
+  }
+  $('#quizNext').addEventListener('click', () => {
+    for (const o of $$('#options .option')) { o.disabled = false; o.classList.remove('is-right', 'is-wrong'); o.querySelector('.ico')?.remove(); }
+    $('#quizNote').textContent = 'Pick one. Each right answer is 10 XP.';
+    $('#quizNext').hidden = true;
+  });
+
+  // ── ask ───────────────────────────────────────────────────────────────
+  function say(text, who) {
+    const m = document.createElement('div');
+    m.className = `msg msg--${who}`;
+    const b = document.createElement('div');
+    b.className = 'msg__bubble';
+    b.textContent = text;
+    m.append(b);
+    if (who === 'tutor') m.insertAdjacentHTML('beforeend', '<span class="msg__sig"><svg class="ico"><use href="#i-spark"/></svg>Sample reply · this mockup has no engine behind it</span>');
+    $('#thread').append(m);
+    m.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }
+  $('#composer').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = $('#askInput').value.trim();
+    if (!q) return;
+    $('#askInput').value = '';
+    say(q, 'me');
+    setTimeout(() => say('In the app, this is where the tutor answers — from Gemini or Claude when your server is connected, from the built-in dictionary when it is not.', 'tutor'), 380);
+  });
+  for (const p of $$('#composer .prompt')) p.addEventListener('click', () => { $('#askInput').value = p.dataset.q; $('#askInput').focus(); });
+
+  // ── progress ──────────────────────────────────────────────────────────
+  /* A fixed seed, so the same squares come back every time the page opens. */
+  let seed = 7;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const heat = $('#heat');
+  const months = { 0: 'Aug', 4: 'Sep', 9: 'Oct', 13: 'Nov' };
+  const cells = ['<span></span>'];
+  for (let c = 0; c < 16; c += 1) cells.push(`<span class="lab">${months[c] || ''}</span>`);
+  ['M', '', 'W', '', 'F', '', 'S'].forEach((d, r) => {
+    cells.push(`<span class="lab">${d}</span>`);
+    for (let c = 0; c < 16; c += 1) {
+      const last = c === 15 && r > todayIdx;
+      const v = last ? null : (rand() < 0.07 ? 0 : 1 + Math.floor(rand() * 4 * (0.55 + c / 30)));
+      cells.push(last ? '<i style="visibility: hidden"></i>' : `<i data-v="${Math.min(4, v)}"></i>`);
+    }
+  });
+  heat.innerHTML = cells.join('');
+
+  const due = [12, 18, 9, 22, 14, 6, 11];
+  const max = 25;
+  $('#bars').innerHTML = due.map((v, i) => `<div class="chart__bar${i === 0 ? ' today' : ''}" style="height: ${(v / max) * 100}%"><span>${v}</span></div>`).join('');
+  const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  $('#barDays').innerHTML = due.map((_, i) => `<span>${i === 0 ? 'Today' : wd[(now.getDay() + i) % 7]}</span>`).join('');
+
+  // ── words ─────────────────────────────────────────────────────────────
+  const words = [
+    ['resilient', '/rɪˈzɪliənt/', 'B2', 'learning', 'in 10 minutes', 75],
+    ['meticulous', '/məˈtɪkjələs/', 'B2', 'review', 'in 3 days', 88],
+    ['pragmatic', '/præɡˈmætɪk/', 'C1', 'new', '—', null],
+    ['alleviate', '/əˈliːvieɪt/', 'C1', 'review', 'tomorrow', 80],
+    ['candid', '/ˈkændɪd/', 'C1', 'learning', 'in 6 minutes', 60],
+    ['undermine', '/ˌʌndəˈmaɪn/', 'C1', 'new', '—', null],
+    ['ambiguous', '/æmˈbɪɡjuəs/', 'B2', 'review', 'in 5 days', 62],
+    ['plausible', '/ˈplɔːzəbl/', 'C1', 'review', 'in 2 days', 83],
+    ['equanimity', '/ˌekwəˈnɪməti/', 'C2', 'new', '—', null],
+    ['thorough', '/ˈθʌrə/', 'B1', 'mastered', 'in 2 months', 97],
+    ['reliable', '/rɪˈlaɪəbl/', 'B1', 'mastered', 'in 5 weeks', 95],
+    ['scrutinise', '/ˈskruːtənaɪz/', 'C1', 'learning', 'in 1 minute', 42],
+  ];
+  function drawWords() {
+    const q = $('#wordFilter').value.trim().toLowerCase();
+    const s = $('#stateFilter [aria-pressed="true"]').dataset.s;
+    const rows = words.filter(([w, , , st]) => (s === 'all' || st === s) && w.includes(q));
+    $('#wordRows').innerHTML = rows.length ? rows.map(([w, ipa, lv, st, next, acc]) => `
+      <tr class="l-${lv}">
+        <td class="w"><b>${w}</b><small class="ipa">${ipa}</small></td>
+        <td><span class="chip">${lv}</span></td>
+        <td><span class="state state--${st}"><i></i>${st}</span></td>
+        <td class="num" style="color: var(--ink-2)">${next}</td>
+        <td>${acc === null ? '<span style="color: var(--ink-3)">not yet</span>' : `<div class="acc"><div class="bar" style="--fill: ${acc >= 80 ? 'var(--ok)' : acc >= 60 ? 'var(--warn)' : 'var(--bad)'}"><i style="width: ${acc}%"></i></div><span class="num">${acc}%</span></div>`}</td>
+      </tr>`).join('') : '<tr><td colspan="5" style="color: var(--ink-3)">No words match that.</td></tr>';
+  }
+  $('#wordFilter').addEventListener('input', drawWords);
+  for (const b of $$('#stateFilter button')) {
+    b.addEventListener('click', () => { for (const o of $$('#stateFilter button')) o.setAttribute('aria-pressed', String(o === b)); drawWords(); });
+  }
+  drawWords();
+
+  // ── settings ──────────────────────────────────────────────────────────
+  for (const sw of $$('.switch')) sw.addEventListener('click', () => sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')));
+  for (const st of $$('.stepper')) {
+    const out = st.querySelector('output');
+    const [less, more] = st.querySelectorAll('button');
+    const step = Number(st.dataset.step); const min = Number(st.dataset.min); const maxv = Number(st.dataset.max);
+    less.addEventListener('click', () => { out.textContent = Math.max(min, Number(out.textContent) - step); });
+    more.addEventListener('click', () => { out.textContent = Math.min(maxv, Number(out.textContent) + step); });
+  }
+
+  // ── assist ────────────────────────────────────────────────────────────
+  const answers = {
+    next: `<p><b>Finish IELTS set 7 tonight.</b> You're four words from its exam, and passing it moves twelve C1 words into review — the band you're weakest in at 71%.</p>
+           <p>Then leave new words alone until tomorrow. Twelve cards are already due, and 22 more land on Saturday; adding new words now makes that day heavier rather than lighter.</p>
+           <p>If you have ten more minutes after that, the four words that keep slipping — <b>scrutinise</b>, <b>discrepancy</b>, <b>ambiguous</b>, <b>inherent</b> — are worth one round in Test › Spelling. Typing a word fixes it harder than recognising it.</p>`,
+    how: `<p><b>Well, and steadily.</b> 86% right over the week is the range where spaced repetition works best: high enough that you're not drowning, low enough that the reviews are doing something.</p>
+          <p>The weak spot is clear — C1 at 71% and C2 at 58%, against 84% or better everywhere below. That's normal at B2: those words are rarer, so you meet them less outside the app.</p>
+          <p>Fourteen days running is your second-longest streak. The longest was 21.</p>`,
+    week: `<p><b>Thursday:</b> 18 due — do them, plus 10 new from IELTS.</p>
+           <p><b>Friday:</b> 9 due. A light day: take the IELTS set 7 exam.</p>
+           <p><b>Saturday:</b> 22 due — your heaviest. No new words; reviews only.</p>
+           <p><b>Sunday to Tuesday:</b> 14, 6 and 11. Ten new a day, and one Written exam on Monday to check C1 is moving.</p>`,
+  };
+  const reply = $('#assistReply');
+  reply.innerHTML = answers.next;
+  for (const p of $$('#assistPrompts .prompt')) {
+    p.addEventListener('click', () => {
+      for (const o of $$('#assistPrompts .prompt')) o.setAttribute('aria-pressed', String(o === p));
+      reply.innerHTML = answers[p.dataset.a];
+      reply.scrollTop = 0;
+    });
+  }
+  const sheet = $('#assist');
+  $('#assistOpen').addEventListener('click', () => { sheet.hidden = false; $('#assistClose').focus(); });
+  $('#assistClose').addEventListener('click', () => { sheet.hidden = true; $('#assistOpen').focus(); });
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.hidden = true; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) sheet.hidden = true; });
+
+  // ── start ─────────────────────────────────────────────────────────────
+  go((location.hash || '#home').slice(1), false);
+  addEventListener('hashchange', () => go(location.hash.slice(1), false));
+})();
+</script>
+</body>
+</html>
