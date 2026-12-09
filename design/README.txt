@@ -22,8 +22,8 @@ Earlier directions are in git history: Frost at 1a3f1f6, Voltage at
 
 THE IDEA
 
-  A learner's notebook that someone actually writes in: index cards, a
-  highlighter and a blue pen. Three voices, each with one job.
+  A learner's notebook that someone actually writes in: index cards and a
+  blue pen. Three voices, each with one job.
 
     The book    Alegreya, a humanist serif with a calligraphic hand behind
                 it. Page titles and every word you are learning.
@@ -37,33 +37,18 @@ THE IDEA
   example, stays in type and is signed.
 
 
-THE OPENING WORD
-
-  VocabX opens on one word, ephemeral (lasting for a very short time), set
-  huge on highlighter yellow with its IPA, meaning, an example and the
-  Bangla, plus a pen note beside the meaning: "So is this page." Then it
-  does what it says. After about four and a half seconds the letters lift
-  off one by one and the page fades into the app. A thin line along the
-  bottom shows the time left.
-
-  A click or any key skips straight to the fade. Settings, Opening, "Play
-  it again" shows it once more. While it is up the app behind it is inert,
-  so keys and screen readers stay on the opening. With reduced motion on,
-  nothing moves: it shows for three and a half seconds, then goes.
-
-
 COLOUR
 
-  White paper and warm ink (#1c1a16), neutrals leaning warm.
-  Highlighter yellow (#ffe46b) is the one big field: the opening, the
-  overview hero, and the swipe behind the current page in the sidebar.
-  Ballpoint blue (#2340b5) does the work: buttons, chart marks, links and
+  White paper, ink #161a22 and cool greys. Ballpoint blue (#2340b5) does the
+  work: the cover band on the overview that today's cards sit on, buttons,
+  chart marks, links, the pale blue marker behind the current page, and
   every handwritten note. Red only for Again and slipping words, green only
-  for done. Index cards are white stock with a red rule under the head and
+  for done, orange for words still being learned. There is no yellow
+  anywhere. Index cards are white stock with a red rule under the head and
   faint blue lines, as real ones are.
 
-  Dark is the same notebook by lamplight: warm near-black, cream ink, and
-  the yellow field turned down to a deep olive so it does not glare.
+  Dark is the same notebook at night: cool near-black, the cover band a
+  deep navy, the cards dark stock with the same red rule.
 
 
 THEMES
@@ -87,11 +72,11 @@ TYPE AND IPA
 
 WHAT IS IN IT
 
-  Overview (yellow hero with a 3D deck of index cards that leans toward
-  the pointer; a figures row; a flat chart of reviews done and due;
+  Overview (a blue cover band with a 3D deck of index cards that leans
+  toward the pointer, ephemeral on the top card; a figures row; a flat chart of reviews done and due;
   today's session; word of the day as an index card; words by level; a
   signed Gemini suggestion), Learn (an index card that flips over, with the
-  memory aid in pen; grade keys; Next word and Undo; a pen tick and
+  memory aid in pen, starting with ephemeral; grade keys; Next word and Undo; a pen tick and
   confetti at the end of a round; keys Space, 1 to 4, U), Modules (all
   fourteen real modules), Test (five real formats and a live quiz; keys A
   to D), Ask a tutor, Progress, My words, Profile (achievements as rubber

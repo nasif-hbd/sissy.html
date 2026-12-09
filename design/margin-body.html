@@ -1,38 +1,37 @@
 <title>VocabX Margin</title>
-<meta name="claude:search" content="An interactive prototype of a vocabulary study app made to feel like a learner's notebook. It opens on the word ephemeral, set large on highlighter yellow, which fades away after a few seconds. Then an overview with a tilting deck of index cards, a flashcard that flips, a quiz, a tutor chat, progress charts, a word list, rubber-stamp achievements and settings, in light and dark. Humanist type throughout, with handwritten pen notes in the margins.">
+<meta name="claude:search" content="An interactive prototype of a vocabulary study app made to feel like a learner's notebook. An overview with a blue notebook-cover band and a tilting deck of index cards with ephemeral on top, a flashcard that flips, a quiz, a tutor chat, progress charts, a word list, rubber-stamp achievements and settings, in light and dark. Humanist type throughout, red-ruled index cards and handwritten blue-pen notes in the margins.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..800&family=Caveat:wght@400..700&family=Source+Sans+3:ital,wght@0,400..800;1,400..800&family=Tiro+Bangla&display=swap">
 
 <style>
-/* VOICE   everyday study, warm and human: a notebook someone actually writes in.
-   IDEA    a learner's notebook. Index cards, a highlighter and a blue pen. The
-           book speaks in a humanist serif, the tool in a humanist sans, and the
-           learner's own notes are handwritten in the margins.
-   PICTURE the opening word, ephemeral, set huge on highlighter yellow, which
-           then does what it means and fades away. Then today's deck of index
-           cards on the same yellow, leaning toward the pointer.
-   COLOUR  white paper and warm ink #1c1a16; highlighter #ffe46b as the field;
-           ballpoint blue #2340b5 for actions, chart marks and handwriting; red
-           only for Again and slipping words, green only for done.
+/* VOICE   everyday study, calm and human: a notebook someone actually writes in.
+   IDEA    a learner's notebook: index cards and a blue pen. The book speaks in
+           a humanist serif, the tool in a humanist sans, and the learner's own
+           notes are handwritten in the margins.
+   PICTURE today's deck of index cards on a blue notebook-cover band, leaning
+           toward the pointer, with ephemeral on the top card.
+   COLOUR  white paper, ink #161a22, cool greys; ballpoint blue #2340b5 for the
+           cover band, actions, chart marks and handwriting; red only for Again
+           and slipping words, green only for done.
    TYPE    Alegreya for titles and the words you learn; Source Sans 3 for the
            interface and the IPA (it has every symbol); Caveat for pen notes.
-   LAYOUT  laptop: sidebar, a yellow hero with the deck on the right, a ruled
+   LAYOUT  laptop: sidebar, a blue hero with the deck on the right, a ruled
            figures row, panels 2:1. phone: the hero stacks, five tabs below. */
 
 :root {
   color-scheme: light dark;
-  --bg:        light-dark(#ffffff, #12110e);
-  --side:      light-dark(#f8f7f2, #0e0d0b);
-  --panel:     light-dark(#ffffff, #1a1915);
-  --sunk:      light-dark(#f3f1ea, #25231d);
-  --hover:     light-dark(#efede5, #27251f);
-  --line:      light-dark(#e7e4da, #2f2c25);
-  --line-2:    light-dark(#d3cfc2, #454035);
-  --ink:       light-dark(#1c1a16, #f1ede4);
-  --ink-2:     light-dark(#4f4a40, #c9c2b4);
-  --ink-3:     light-dark(#6e685c, #9d9688);
+  --bg:        light-dark(#ffffff, #0f1115);
+  --side:      light-dark(#f6f7f9, #0b0d10);
+  --panel:     light-dark(#ffffff, #161920);
+  --sunk:      light-dark(#f1f3f6, #1f232b);
+  --hover:     light-dark(#edf0f4, #222630);
+  --line:      light-dark(#e3e6eb, #2a2f39);
+  --line-2:    light-dark(#cfd4dc, #3b424f);
+  --ink:       light-dark(#161a22, #eef0f5);
+  --ink-2:     light-dark(#474e5c, #c0c6d1);
+  --ink-3:     light-dark(#667080, #9098a7);
   /* ballpoint blue: actions, chart marks and every handwritten note */
   --blue:      light-dark(#2340b5, #94a9ff);
   --blue-btn:  light-dark(#2340b5, #3a57d1);
@@ -41,24 +40,29 @@
   --blue-tint: light-dark(#eef1fc, #1b2140);
   --blue-tint-2: light-dark(#d9e0fa, #27315c);
   --blue-edge: light-dark(#14287a, #1f3389);
-  /* the highlighter: a field you can stand words on, and a swipe behind them */
-  --hl:        light-dark(#ffe14f, #ffd84a);
-  --hl-field:  light-dark(#ffe46b, #2b2711);
-  --hl-edge:   light-dark(#efcd3c, #463f1c);
-  --hl-ink:    light-dark(#1c1a16, #f6efd6);
-  --hl-ink-2:  light-dark(#564d2c, #d2c8a2);
-  --hl-mark:   light-dark(rgba(255, 219, 56, .78), rgba(255, 214, 64, .26));
+  /* the cover: a blue band the day's cards sit on */
+  --cover:     light-dark(#2340b5, #1b2552);
+  --cover-edge:light-dark(#1c3597, #2b3872);
+  --cover-ink: light-dark(#ffffff, #eef1ff);
+  --cover-ink-2: light-dark(#dbe3ff, #b7c2ea);
+  --cover-btn: light-dark(#ffffff, #3a57d1);
+  --cover-btn-h: light-dark(#eef1fc, #3150c2);
+  --cover-btn-ink: light-dark(#1c3597, #ffffff);
+  --cover-btn-edge: light-dark(#14287a, #10183a);
+  /* a pale blue marker, for the page you are on */
+  --mark:      light-dark(#dde5fb, rgba(148, 169, 255, .2));
+  --tab:       light-dark(#dfe6fb, #34417c);
   --red:       light-dark(#c4321f, #ff8b74);
   --red-tint:  light-dark(#fcefec, #34191a);
   --green:     light-dark(#1d7a45, #6fcf97);
   --green-tint:light-dark(#e9f5ee, #12291c);
-  --amber:     light-dark(#8f5c08, #ebb256);
-  --amber-tint:light-dark(#fbf1dc, #2e2412);
-  --gold:      light-dark(#e08a00, #f5b13d);
-  --shade:     light-dark(rgba(40, 32, 16, .06), rgba(0, 0, 0, .4));
-  --shade-2:   light-dark(rgba(40, 32, 16, .16), rgba(0, 0, 0, .6));
+  --amber:     light-dark(#b0500c, #f29a5a);
+  --amber-tint:light-dark(#fdeee4, #33200f);
+  --gold:      light-dark(#e4572e, #ff8a5c);
+  --shade:     light-dark(rgba(16, 24, 40, .06), rgba(0, 0, 0, .4));
+  --shade-2:   light-dark(rgba(16, 24, 40, .16), rgba(0, 0, 0, .6));
   /* index cards: white stock, a red rule at the head, faint blue lines */
-  --paper-card:light-dark(#ffffff, #211f1a);
+  --paper-card:light-dark(#ffffff, #1c2029);
   --rule-red:  light-dark(rgba(214, 70, 58, .75), rgba(226, 104, 90, .7));
   --rule-blue: light-dark(rgba(64, 110, 210, .2), rgba(140, 170, 255, .14));
   --hi:        light-dark(rgba(255, 255, 255, .85), rgba(255, 255, 255, .06));
@@ -97,7 +101,7 @@ a { color: inherit; }
 .nav h2 { margin: 0 0 4px; padding: 0 10px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
 .nav a { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 7px; color: var(--ink-2); font-size: 15px; font-weight: 500; text-decoration: none; }
 .nav a:hover { background: var(--hover); color: var(--ink); }
-.nav a[aria-current="page"] { background: var(--hl-mark); color: var(--ink); font-weight: 650; border-radius: 4px 12px 5px 14px / 12px 5px 14px 4px; }
+.nav a[aria-current="page"] { background: var(--mark); color: var(--ink); font-weight: 650; border-radius: 4px 12px 5px 14px / 12px 5px 14px 4px; }
 .nav a .count { margin-left: auto; }
 .count { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--sunk); color: var(--ink-2); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .nav a[aria-current="page"] .count { background: var(--ink); color: var(--bg); }
@@ -108,7 +112,7 @@ a { color: inherit; }
 .me:hover { background: var(--hover); }
 .me b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
 .me small { display: block; font-size: 14px; color: var(--ink-3); line-height: 1.3; }
-.avatar { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--hl); color: #1c1a16; font-size: 14px; font-weight: 650; border: 0; padding: 0; cursor: pointer; }
+.avatar { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--blue-tint-2); color: var(--blue-ink); font-size: 14px; font-weight: 650; border: 0; padding: 0; cursor: pointer; }
 
 .stage { min-width: 0; display: flex; flex-direction: column; }
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 max(28px, env(safe-area-inset-right, 0px)) 0 28px; background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
@@ -493,15 +497,15 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 .theme b { padding: 0 4px; font-size: 15px; font-weight: 600; }
 .pv { display: grid; grid-template-columns: 26% 1fr; gap: 5px; height: 72px; padding: 6px; border-radius: 6px; }
 .pv i { display: block; border-radius: 3px; }
-.pv-light { background: #f8f7f2; box-shadow: inset 0 0 0 1px #e7e4da; }
-.pv-light i:last-child { background: linear-gradient(#ffe46b, #ffe46b) 8px 9px / 46% 10px no-repeat, linear-gradient(#e7e4da, #e7e4da) 8px 28px / 62% 4px no-repeat, #fff; box-shadow: 0 0 0 1px #e7e4da; }
-.pv-light i:first-child { background: linear-gradient(rgba(255, 219, 56, .78), rgba(255, 219, 56, .78)) 4px 10px / 80% 6px no-repeat, #efede5; }
-.pv-dark { background: #0e0d0b; box-shadow: inset 0 0 0 1px #2f2c25; }
-.pv-dark i:last-child { background: linear-gradient(#2b2711, #2b2711) 8px 9px / 46% 10px no-repeat, linear-gradient(#454035, #454035) 8px 28px / 62% 4px no-repeat, #1a1915; }
-.pv-dark i:first-child { background: linear-gradient(rgba(255, 214, 64, .35), rgba(255, 214, 64, .35)) 4px 10px / 80% 6px no-repeat, #25231d; }
-.pv-auto { grid-template-columns: 1fr 1fr; background: linear-gradient(90deg, #f8f7f2 50%, #0e0d0b 50%); box-shadow: inset 0 0 0 1px var(--line); }
-.pv-auto i:first-child { background: linear-gradient(#ffe46b, #ffe46b) 8px 9px / 60% 10px no-repeat, #fff; box-shadow: 0 0 0 1px #e7e4da; }
-.pv-auto i:last-child { background: linear-gradient(#2b2711, #2b2711) 8px 9px / 60% 10px no-repeat, #1a1915; }
+.pv-light { background: #f6f7f9; box-shadow: inset 0 0 0 1px #e3e6eb; }
+.pv-light i:last-child { background: linear-gradient(#2340b5, #2340b5) 8px 9px / 46% 10px no-repeat, linear-gradient(#e3e6eb, #e3e6eb) 8px 28px / 62% 4px no-repeat, #fff; box-shadow: 0 0 0 1px #e3e6eb; }
+.pv-light i:first-child { background: linear-gradient(#dde5fb, #dde5fb) 4px 10px / 80% 6px no-repeat, #edf0f4; }
+.pv-dark { background: #0b0d10; box-shadow: inset 0 0 0 1px #2a2f39; }
+.pv-dark i:last-child { background: linear-gradient(#1b2552, #1b2552) 8px 9px / 46% 10px no-repeat, linear-gradient(#3b424f, #3b424f) 8px 28px / 62% 4px no-repeat, #161920; }
+.pv-dark i:first-child { background: linear-gradient(rgba(148, 169, 255, .3), rgba(148, 169, 255, .3)) 4px 10px / 80% 6px no-repeat, #1f232b; }
+.pv-auto { grid-template-columns: 1fr 1fr; background: linear-gradient(90deg, #f6f7f9 50%, #0b0d10 50%); box-shadow: inset 0 0 0 1px var(--line); }
+.pv-auto i:first-child { background: linear-gradient(#2340b5, #2340b5) 8px 9px / 60% 10px no-repeat, #fff; box-shadow: 0 0 0 1px #e3e6eb; }
+.pv-auto i:last-child { background: linear-gradient(#1b2552, #1b2552) 8px 9px / 60% 10px no-repeat, #161920; }
 
 /* ── assistant drawer ──────────────────────────────────────────────────── */
 .scrim { position: fixed; inset: 0; z-index: 60; background: rgba(10, 14, 22, .32); animation: fade .15s ease-out; }
@@ -525,20 +529,26 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 /* ── 3D: the hero deck ─────────────────────────────────────────────────
    Real index cards in perspective: each has a face, a thickness along its
    lower edge, and sits a step further back than the one above it. */
-.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: clamp(22px, 3vw, 40px); margin-bottom: 20px; border: 1px solid var(--hl-edge); border-radius: 12px; background: var(--hl-field); color: var(--hl-ink); overflow: hidden; }
-.hero-date { margin: 0; font-size: 16px; font-weight: 600; color: var(--hl-ink-2); }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: clamp(22px, 3vw, 40px); margin-bottom: 20px; border: 1px solid var(--cover-edge); border-radius: 12px; background: var(--cover); color: var(--cover-ink); overflow: hidden; }
+.hero-date { margin: 0; font-size: 16px; font-weight: 600; color: var(--cover-ink-2); }
+.hero :focus-visible { outline-color: var(--cover-ink); }
+.hero .btn-primary { background: var(--cover-btn); color: var(--cover-btn-ink); box-shadow: 0 2px 0 var(--cover-btn-edge); }
+.hero .btn-primary:hover { background: var(--cover-btn-h); }
+.hero .btn-primary:active:not(:disabled) { box-shadow: 0 0 0 transparent; }
+.hero .btn-secondary { background: transparent; color: var(--cover-ink); border-color: color-mix(in srgb, var(--cover-ink) 45%, transparent); box-shadow: 0 2px 0 rgba(0, 0, 0, .22); }
+.hero .btn-secondary:hover { background: color-mix(in srgb, var(--cover-ink) 10%, transparent); }
 .hero h1 { margin: 4px 0 0; font-family: var(--serif); font-size: clamp(36px, 4.4vw, 54px); font-weight: 800; letter-spacing: -.015em; line-height: 1.02; }
-.hero-copy > p:not(.hero-date) { margin: 14px 0 0; max-width: 44ch; font-size: 18px; line-height: 1.5; color: var(--hl-ink-2); }
+.hero-copy > p:not(.hero-date) { margin: 14px 0 0; max-width: 44ch; font-size: 18px; line-height: 1.5; color: var(--cover-ink-2); }
 .hero .actions { margin-top: 22px; }
 .stage3d { position: relative; height: 300px; display: grid; place-items: center; perspective: 850px; cursor: pointer; outline-offset: 6px; }
 .float { position: relative; left: -24px; top: 0; width: min(370px, 78%); aspect-ratio: 8 / 5; transform-style: preserve-3d; animation: bob 7s ease-in-out infinite; }
 @keyframes bob { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
 .deck { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(22deg + var(--rx, 0deg))) rotateY(calc(-28deg + var(--ry, 0deg))) rotateZ(-4deg); transition: transform .4s ease-out; }
-.ix { position: absolute; inset: 0; border-radius: 6px; background: color-mix(in srgb, var(--paper-card) 94%, var(--ink)); border: 1px solid color-mix(in srgb, var(--hl-edge) 50%, var(--line-2)); transform-style: preserve-3d; transform: translate3d(calc(var(--i) * 12px), calc(var(--i) * 14px), calc(var(--i) * -30px)) rotateZ(calc(var(--i) * 3deg)); }
+.ix { position: absolute; inset: 0; border-radius: 6px; background: color-mix(in srgb, var(--paper-card) 94%, var(--ink)); border: 1px solid var(--line-2); transform-style: preserve-3d; transform: translate3d(calc(var(--i) * 12px), calc(var(--i) * 14px), calc(var(--i) * -30px)) rotateZ(calc(var(--i) * 3deg)); }
 .ix::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: -1px; height: 4px; background: var(--line-2); transform-origin: bottom; transform: rotateX(-90deg); }
 .ix-top { display: flex; flex-direction: column; padding: 14px 18px 16px; background: var(--paper-card); box-shadow: 0 1px 0 var(--hi) inset; }
 .ix-top::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(55% 60% at var(--gx, 28%) var(--gy, 18%), var(--glare), transparent 70%); pointer-events: none; }
-.ix-tab { position: absolute; top: -26px; right: 24px; display: grid; place-items: center; height: 26px; padding: 0 12px; border-radius: 6px 6px 0 0; background: var(--blue-btn); color: #fff; font-size: 15px; font-weight: 700; }
+.ix-tab { position: absolute; top: -26px; right: 24px; display: grid; place-items: center; height: 26px; padding: 0 12px; border-radius: 6px 6px 0 0; background: var(--tab); color: var(--blue-ink); font-size: 15px; font-weight: 700; }
 .ix-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid var(--rule-red); font-size: 14px; font-weight: 600; color: var(--ink-3); }
 .ix-word { font-family: var(--serif); font-size: clamp(34px, 3.6vw, 46px); font-weight: 700; color: var(--ink); letter-spacing: -.01em; line-height: 1.05; }
 .ix-ipa { margin-top: 4px; font-size: 16px; color: var(--ink-2); }
@@ -574,44 +584,8 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 .s-none b { color: var(--ink-2); }
 
 /* A note in pen beside the deck. */
-.hand-note { position: absolute; left: -9%; bottom: 18px; display: flex; align-items: flex-end; gap: 2px; font-family: var(--hand); font-size: 28px; font-weight: 600; line-height: 1; color: var(--blue); transform: rotate(-7deg); pointer-events: none; }
-.hand-note svg { width: 62px; height: 48px; margin-bottom: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-
-/* ── the opening word ─────────────────────────────────────────────────
-   Ephemeral means lasting a very short time, so the screen that shows it
-   does exactly that: the letters ink in, the meaning arrives, and then the
-   word lifts off the page letter by letter and the page fades. */
-.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow-y: auto; padding: max(28px, env(safe-area-inset-top, 0px)) max(5vw, 16px, env(safe-area-inset-right, 0px)) max(84px, env(safe-area-inset-bottom, 0px)) max(5vw, 16px, env(safe-area-inset-left, 0px)); background: var(--hl-field); color: var(--hl-ink); transition: opacity .55s ease; }
-.intro.gone { opacity: 0; pointer-events: none; }
-.intro-sheet { width: min(800px, 100%); }
-.intro-brand { display: flex; align-items: center; gap: 10px; margin: 0; font: 800 21px var(--serif); }
-.intro-brand svg { width: 28px; height: 28px; }
-.intro-label { margin: 34px 0 0; font-size: 18px; font-weight: 600; color: var(--hl-ink-2); }
-.intro-word { position: relative; display: inline-block; margin: 6px 0 0; font-family: var(--serif); font-size: clamp(64px, 14vw, 168px); font-weight: 800; letter-spacing: -.02em; line-height: .95; }
-.intro-word .l { display: inline-block; animation: ink-in .6s cubic-bezier(.2, .7, .2, 1) calc(250ms + var(--i) * 80ms) both; }
-@keyframes ink-in { from { opacity: 0; transform: translateY(.2em) rotate(-5deg); } }
-.intro-line { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 104%; height: .2em; overflow: visible; fill: none; stroke: light-dark(var(--blue), var(--hl)); stroke-width: 3.6; stroke-linecap: round; }
-.intro-line path { stroke-dasharray: 1; animation: draw .8s 1.15s ease-out both; }
-.intro-say { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 30px 0 0; font-size: clamp(20px, 2.4vw, 26px); }
-.intro-say .ipa { color: inherit; }
-.intro-say .pos { font-size: 1.05em; color: var(--hl-ink-2); }
-.intro-def { display: grid; grid-template-columns: 26px auto minmax(0, 1fr); align-items: center; gap: 4px; margin: 14px 0 0; font-size: clamp(21px, 2.6vw, 28px); line-height: 1.35; font-weight: 500; }
-.intro-def b { color: var(--hl-ink-2); }
-.intro-ex { margin: 10px 0 0 30px; max-width: 46ch; font-family: var(--serif); font-style: italic; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.45; color: var(--hl-ink-2); }
-.intro-ex b { font-style: normal; color: var(--hl-ink); }
-.intro-bn { display: flex; align-items: baseline; gap: 10px; margin: 12px 0 0 30px; font-size: 16px; color: var(--hl-ink-2); }
-.intro-bn .bn { font-size: 22px; color: var(--hl-ink); }
-.intro-rise { animation: fade-up .5s ease-out calc(1.5s + var(--d)) both; }
-@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
-.intro-note { display: flex; align-items: center; gap: 4px; margin-left: 18px; font-family: var(--hand); font-size: clamp(28px, 3.4vw, 36px); font-weight: 600; line-height: 1; white-space: nowrap; color: var(--blue); rotate: -4deg; animation: fade-up .5s ease-out 2.6s both; }
-.intro-note svg { width: 60px; height: 32px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.intro-skip { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); }
-.intro-time { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; background: var(--blue); transform-origin: left; animation: shrink 4.6s linear both; }
-@keyframes shrink { to { transform: scaleX(0); } }
-.intro.leaving .intro-word .l { animation: drift .7s ease-in calc(var(--i) * 55ms) forwards; }
-@keyframes drift { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-.55em) rotate(var(--r)); } }
-.intro.leaving .intro-fade { animation: fade-out .45s ease-in forwards; }
-@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+.hand-note { position: absolute; left: -19%; bottom: 22px; display: flex; align-items: flex-end; gap: 2px; font-family: var(--hand); font-size: 28px; font-weight: 600; line-height: 1; color: var(--cover-ink); transform: rotate(-7deg); pointer-events: none; }
+.hand-note svg { width: 46px; height: 38px; margin-bottom: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ── phone ─────────────────────────────────────────────────────────────── */
 .tabbar, .more { display: none; }
@@ -659,14 +633,10 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   .stage3d { height: 230px; }
   .float { left: -16px; top: -10px; width: min(260px, 72%); }
   .ix-word { font-size: 34px; }
-  .hand-note { font-size: 23px; left: 0; bottom: 6px; }
-  .intro-def { grid-template-columns: 26px minmax(0, 1fr); }
-  .intro-note { grid-column: 2; margin: 10px 0 0; }
-  .intro-note svg { rotate: 40deg; }
+  .hand-note { display: none; }
   .study-bar { flex-wrap: wrap; gap: 8px 14px; }
   .study-bar .meter { order: 9; flex: 1 0 100%; }
   .study-bar .btn { margin-left: auto; }
-  .hand-note svg { width: 46px; height: 36px; }
   .grade kbd { display: none; }
   .back .gloss, .examples, .syn, .aid { margin-left: 0; }
   .themes { gap: 8px; }
@@ -728,26 +698,10 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   </defs>
 </svg>
 
-<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introWord" aria-describedby="introDef">
-  <div class="intro-sheet">
-    <p class="intro-brand intro-fade"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#ffe14f"/><path d="M8.2 8.6c1.9 3.9 3.5 7.6 5.6 11.4 1.8-4.2 3.6-8 6-11.8" fill="none" stroke="#1c1a16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>VocabX</p>
-    <p class="intro-label intro-fade">A word to open with</p>
-    <h1 class="intro-word" id="introWord" aria-label="ephemeral"><span aria-hidden="true" style="display: contents"><span class="l" style="--i: 0; --r: -9deg">e</span><span class="l" style="--i: 1; --r: -5deg">p</span><span class="l" style="--i: 2; --r: -14deg">h</span><span class="l" style="--i: 3; --r: 15deg">e</span><span class="l" style="--i: 4; --r: 6deg">m</span><span class="l" style="--i: 5; --r: 6deg">e</span><span class="l" style="--i: 6; --r: -9deg">r</span><span class="l" style="--i: 7; --r: -14deg">a</span><span class="l" style="--i: 8; --r: -14deg">l</span></span><svg class="intro-line" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12C70 6 130 15 200 10s150-6 196 1"/></svg></h1>
-    <div class="intro-fade">
-      <p class="intro-say intro-rise" style="--d: 0ms"><span class="ipa">/ɪˈfem(ə)rəl/</span><span class="pos">adjective</span></p>
-      <p class="intro-def intro-rise" style="--d: 120ms" id="introDef"><b>1</b><span>Lasting for a very short time.</span><span class="intro-note" aria-hidden="true"><svg viewBox="0 0 64 34"><path d="M60 26C46 29 28 26 10 13"/><path d="M11 24 8 12l11-3"/></svg>So is this page.</span></p>
-      <p class="intro-ex intro-rise" style="--d: 240ms">The mist on the river was <b>ephemeral</b>, gone before the first ferry crossed.</p>
-      <p class="intro-bn intro-rise" style="--d: 360ms">Bangla <span class="bn">ক্ষণস্থায়ী</span></p>
-    </div>
-  </div>
-  <button class="btn btn-secondary intro-skip" type="button" id="introSkip">Open VocabX<svg class="ico"><use href="#i-arrow"/></svg></button>
-  <span class="intro-time" aria-hidden="true"></span>
-</div>
-
 <div class="app">
   <aside class="side" aria-label="VocabX">
     <a class="brand" href="#overview" data-go="overview">
-      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#ffe14f"/><path d="M8.2 8.6c1.9 3.9 3.5 7.6 5.6 11.4 1.8-4.2 3.6-8 6-11.8" fill="none" stroke="#1c1a16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#2340b5"/><path d="M8.2 8.6c1.9 3.9 3.5 7.6 5.6 11.4 1.8-4.2 3.6-8 6-11.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <b>VocabX</b>
     </a>
     <nav class="nav" aria-label="Study">
@@ -779,7 +733,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   <div class="stage">
     <header class="top">
       <a class="brand" href="#overview" data-go="overview" aria-label="VocabX overview">
-        <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#ffe14f"/><path d="M8.2 8.6c1.9 3.9 3.5 7.6 5.6 11.4 1.8-4.2 3.6-8 6-11.8" fill="none" stroke="#1c1a16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#2340b5"/><path d="M8.2 8.6c1.9 3.9 3.5 7.6 5.6 11.4 1.8-4.2 3.6-8 6-11.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <b>VocabX</b>
       </a>
       <div class="crumbs">VocabX / <b id="crumb">Overview</b></div>
@@ -809,7 +763,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
               <button class="btn btn-secondary btn-lg" type="button" data-go="modules">Learn new words</button>
             </div>
           </div>
-          <div class="stage3d" data-tilt="9" data-tilt-target=".deck" data-go="learn" role="button" tabindex="0" aria-label="Start review: 12 cards due, resilient first">
+          <div class="stage3d" data-tilt="9" data-tilt-target=".deck" data-go="learn" role="button" tabindex="0" aria-label="Start review: 12 cards due, ephemeral first">
             <div class="float">
               <div class="deck">
                 <div class="ix" style="--i: 3"></div>
@@ -817,9 +771,9 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
                 <div class="ix" style="--i: 1"></div>
                 <div class="ix ix-top" style="--i: 0">
                   <span class="ix-tab">12 due</span>
-                  <div class="ix-head"><span>Up first</span><i data-lv="B2"></i></div>
-                  <b class="ix-word">resilient</b>
-                  <span class="ix-ipa">/rɪˈzɪliənt/ <em>adjective</em></span>
+                  <div class="ix-head"><span>Up first</span><i data-lv="C1"></i></div>
+                  <b class="ix-word">ephemeral</b>
+                  <span class="ix-ipa">/ɪˈfem(ə)rəl/ <em>adjective</em></span>
                   <span class="ix-lines"></span>
                 </div>
               </div>
@@ -863,7 +817,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
               <div class="queue-total"><span>23 cards</span><span>About 9 minutes</span></div>
               <p class="sub-h">First up</p>
               <ul class="firstup">
-                <li><span>resilient</span><i data-lv="B2"></i></li>
+                <li><span>ephemeral</span><i data-lv="C1"></i></li>
                 <li><span>meticulous</span><i data-lv="B2"></i></li>
                 <li><span>pragmatic</span><i data-lv="C1"></i></li>
                 <li><span>alleviate</span><i data-lv="C1"></i></li>
@@ -926,16 +880,16 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
                   <article class="face face-front" id="faceFront" tabindex="0" aria-label="Flashcard. Select it, or press Space, to turn it over.">
                     <div class="card-meta"><span class="tag" data-k="state">Learning</span><span class="tag" data-k="src">IELTS, set 7</span><span data-k="lv"></span></div>
                     <div class="front-main">
-                      <h2 class="headword" data-k="term">resilient</h2>
-                      <div class="say"><span class="ipa" data-k="ipa">/rɪˈzɪliənt/</span><span class="pos" data-k="pos">adjective</span><button class="speak" type="button" aria-label="Hear the word"><svg class="ico"><use href="#i-speak"/></svg></button></div>
+                      <h2 class="headword" data-k="term">ephemeral</h2>
+                      <div class="say"><span class="ipa" data-k="ipa">/ɪˈfem(ə)rəl/</span><span class="pos" data-k="pos">adjective</span><button class="speak" type="button" aria-label="Hear the word"><svg class="ico"><use href="#i-speak"/></svg></button></div>
                     </div>
                     <p class="turn-hint"><svg class="ico"><use href="#i-turn"/></svg>Tap the card to turn it over</p>
                   </article>
                   <article class="face face-back" id="faceBack" inert>
                     <div class="card-meta"><span class="tag" data-k="state">Learning</span><span class="tag" data-k="src">IELTS, set 7</span><span data-k="lv"></span></div>
                     <div>
-                      <h2 class="headword" data-k="term">resilient</h2>
-                      <div class="say"><span class="ipa" data-k="ipa">/rɪˈzɪliənt/</span><span class="pos" data-k="pos">adjective</span><button class="speak" type="button" aria-label="Hear the word"><svg class="ico"><use href="#i-speak"/></svg></button></div>
+                      <h2 class="headword" data-k="term">ephemeral</h2>
+                      <div class="say"><span class="ipa" data-k="ipa">/ɪˈfem(ə)rəl/</span><span class="pos" data-k="pos">adjective</span><button class="speak" type="button" aria-label="Hear the word"><svg class="ico"><use href="#i-speak"/></svg></button></div>
                     </div>
                     <div class="back">
                       <p class="def"><b>1</b><span id="cardDef"></span></p>
@@ -960,7 +914,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
                 <div id="graded" hidden style="display: flex; flex-direction: column; gap: 12px">
                   <div class="verdict" id="verdict"><svg class="ico"><use href="#i-check"/></svg><span></span></div>
                   <button class="btn btn-primary btn-lg btn-block" type="button" id="nextWord">Next word<svg class="ico"><use href="#i-arrow"/></svg></button>
-                  <div class="undo"><span>Graded <b id="undoWord">resilient</b></span><button class="btn btn-quiet btn-sm" type="button" id="undo"><svg class="ico"><use href="#i-undo"/></svg>Undo</button></div>
+                  <div class="undo"><span>Graded <b id="undoWord">ephemeral</b></span><button class="btn btn-quiet btn-sm" type="button" id="undo"><svg class="ico"><use href="#i-undo"/></svg>Undo</button></div>
                 </div>
                 <p class="keyhint"><kbd>Space</kbd> turn the card, grade Good, then next. <kbd>1</kbd> to <kbd>4</kbd> grade. <kbd>U</kbd> undo.</p>
             </div>
@@ -1069,7 +1023,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
             <form class="composer" id="composer">
               <div class="chips">
                 <button class="chip-btn" type="button" data-q="Quiz me on today's words">Quiz me on today's words</button>
-                <button class="chip-btn" type="button" data-q="Explain resilient in simpler words">Explain a word simply</button>
+                <button class="chip-btn" type="button" data-q="Explain ephemeral in simpler words">Explain a word simply</button>
                 <button class="chip-btn" type="button" data-q="Check my sentence: The results were ambiguous to interpretate.">Check my sentence</button>
               </div>
               <div class="row">
@@ -1207,12 +1161,6 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
             <button class="theme" type="button" role="radio" data-skin="day"><span class="pv pv-light"><i></i><i></i></span><b>Light</b></button>
             <button class="theme" type="button" role="radio" data-skin="night"><span class="pv pv-dark"><i></i><i></i></span><b>Dark</b></button>
             <button class="theme" type="button" role="radio" data-skin="auto"><span class="pv pv-auto"><i></i><i></i></span><b>System</b></button>
-          </div>
-        </div>
-        <div class="set-sec">
-          <div><h3>Opening</h3><p>What you see for a few seconds when VocabX opens.</p></div>
-          <div class="panel set-rows">
-            <div class="set-row"><div><b>The opening word</b><small>Ephemeral: lasting a very short time, like the screen it is on.</small></div><button class="btn btn-secondary btn-sm" type="button" id="replayIntro">Play it again</button></div>
           </div>
         </div>
         <div class="set-sec">
@@ -1428,10 +1376,10 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 
   // ── learn ──────────────────────────────────────────────────────────
   const deck = [
-    { term: 'resilient', ipa: '/rɪˈzɪliənt/', pos: 'adjective', level: 'B2', state: 'learning', src: 'IELTS, set 7',
-      def: 'Able to recover quickly from difficulty; able to spring back into shape.', bn: 'স্থিতিস্থাপক',
-      ex: ['The team proved remarkably resilient after losing three games in a row.', 'Bamboo is resilient: it bends in a storm instead of snapping.'],
-      syn: ['tough', 'hardy', 'adaptable'], aid: 'Re- (again) + salire (to jump): something that jumps back.', gaps: ['1 min', '6 min', '10 min', '4 days'] },
+    { term: 'ephemeral', ipa: '/ɪˈfem(ə)rəl/', pos: 'adjective', level: 'C1', state: 'learning', src: 'IELTS, set 7',
+      def: 'Lasting for a very short time.', bn: 'ক্ষণস্থায়ী',
+      ex: ['The mist on the river was ephemeral, gone before the first ferry crossed.', 'Most online trends are ephemeral: everywhere for a week, then forgotten.'],
+      syn: ['fleeting', 'short-lived', 'transient'], aid: 'Greek epi (on) + hemera (day): something that lasts only a day.', gaps: ['1 min', '6 min', '10 min', '4 days'] },
     { term: 'meticulous', ipa: '/məˈtɪkjələs/', pos: 'adjective', level: 'B2', state: 'review', src: 'IELTS, set 6',
       def: 'Showing great attention to detail; very careful and precise.', bn: 'অতি যত্নশীল',
       ex: ['She kept meticulous notes of every experiment.', 'His meticulous planning left nothing to chance.'],
@@ -1529,7 +1477,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   const say = (n) => ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][n] || String(n);
   function burst() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const hues = ['var(--hl)', 'var(--blue)', 'var(--red)', 'var(--green)', 'var(--hl)'];
+    const hues = ['var(--blue)', 'var(--blue-tint-2)', 'var(--red)', 'var(--green)', 'var(--blue)'];
     $('#confetti').innerHTML = Array.from({ length: 40 }, (_, i) => `<i style="--x: ${Math.round(rand() * 100)}%; --dx: ${Math.round((rand() - 0.5) * 180)}px; --r: ${Math.round(360 + rand() * 720)}deg; --d: ${(1.5 + rand() * 1.3).toFixed(2)}s; --w: ${(rand() * 0.5).toFixed(2)}s; --c: ${hues[i % hues.length]}"></i>`).join('');
     clearTimeout(burst.t);
     burst.t = setTimeout(() => { $('#confetti').innerHTML = ''; }, 3600);
@@ -1740,7 +1688,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 
   // ── words ──────────────────────────────────────────────────────────
   const words = [
-    ['resilient', '/rɪˈzɪliənt/', 'B2', 'learning', 'In 10 minutes', 0.007, 75],
+    ['ephemeral', '/ɪˈfem(ə)rəl/', 'C1', 'learning', 'In 10 minutes', 0.007, 75],
     ['meticulous', '/məˈtɪkjələs/', 'B2', 'review', 'In 3 days', 3, 88],
     ['pragmatic', '/præɡˈmætɪk/', 'C1', 'new', 'Not scheduled', 999, null],
     ['alleviate', '/əˈliːvieɪt/', 'C1', 'review', 'Tomorrow', 1, 80],
@@ -1876,46 +1824,8 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   $('#assistClose').addEventListener('click', closeAssist);
   scrim.addEventListener('click', closeAssist);
 
-  // ── the opening word ───────────────────────────────────────────────
-  const intro = $('#intro');
-  const blocked = [$('.app'), $('.tabbar')];
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let introTimers = [];
-  const clearIntro = () => { introTimers.forEach(clearTimeout); introTimers = []; };
-  function endIntro() {
-    clearIntro();
-    intro.hidden = true;
-    intro.classList.remove('leaving', 'gone');
-    for (const el of blocked) el.inert = false;
-    if (intro.contains(document.activeElement)) document.activeElement.blur();
-  }
-  /* Left alone, the word lifts off letter by letter and the page fades. A
-     click or a key skips straight to the fade. */
-  function closeIntro(quick) {
-    if (intro.hidden || intro.classList.contains('gone')) return;
-    clearIntro();
-    if (still) { endIntro(); return; }
-    if (quick) { intro.classList.add('gone'); introTimers.push(setTimeout(endIntro, 560)); return; }
-    intro.classList.add('leaving');
-    introTimers.push(setTimeout(() => intro.classList.add('gone'), 900));
-    introTimers.push(setTimeout(endIntro, 1500));
-  }
-  function openIntro() {
-    clearIntro();
-    intro.classList.remove('leaving', 'gone');
-    intro.hidden = true;
-    void intro.offsetWidth;
-    intro.hidden = false;
-    for (const el of blocked) el.inert = true;
-    $('#introSkip').focus({ preventScroll: true });
-    introTimers.push(setTimeout(() => closeIntro(false), still ? 3500 : 4600));
-  }
-  intro.addEventListener('click', () => closeIntro(true));
-  $('#replayIntro').addEventListener('click', openIntro);
-
   // ── keys ───────────────────────────────────────────────────────────
   addEventListener('keydown', (e) => {
-    if (!intro.hidden) { if (e.key !== 'Tab') { e.preventDefault(); closeIntro(true); } return; }
     if (e.key === 'Escape') { if (!drawer.hidden) closeAssist(); $('#more').hidden = true; return; }
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey || !drawer.hidden) return;
     if (e.key === '/') { e.preventDefault(); $('#lookup').focus(); return; }
@@ -1947,6 +1857,5 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   applySkin(store.get('margin-skin') || 'auto');
   go((location.hash || '#overview').slice(1));
   addEventListener('hashchange', () => go(location.hash.slice(1)));
-  openIntro();
 }
 </script>
