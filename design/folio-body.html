@@ -1,17 +1,20 @@
 <title>VocabX Folio</title>
-<meta name="claude:search" content="An interactive prototype of a vocabulary study app in a calm, professional style. Move between an overview dashboard, a flashcard review with grading, a modules table, a quiz, a tutor chat, progress charts, a word list, a profile and settings, with light and dark themes. It looks like a clean business web app with a sidebar, white panels, one blue accent and dictionary-style serif headwords.">
+<meta name="claude:search" content="An interactive prototype of a vocabulary study app in a calm, professional style. Move between an overview dashboard, a flashcard review with grading, a modules table, a quiz, a tutor chat, progress charts, a word list, a profile and settings, with light and dark themes. It looks like a clean business web app with a sidebar, white panels, one blue accent and dictionary-style serif headwords, with charming 3D touches: a floating deck of index cards, a flashcard that flips over, medals that turn, tactile buttons and confetti when a round is done.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..600&family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
 
 <style>
-/* VOICE   work. A study tool you would open at a desk, every day, without it shouting.
+/* VOICE   work, with charm. A study tool you would open at a desk every day; it
+           is calm where you read and playful where you act.
    IDEA    a learner's dictionary bound into a ledger: serif marks a word you are
            learning, sans is the tool around it. Levels are ordinal, so they are
            drawn as a six-step signal in one blue, not six colours.
-   PICTURE Overview: one chart, reviews done and reviews due on one axis, today
-           marked. Learn: the dictionary entry itself, set large.
+   PICTURE Overview: a 3D deck of index cards with today's first word on top,
+           tilting toward the pointer, then one flat chart of reviews done and
+           due. Learn: an index card that really flips. Profile: medals that
+           turn over. Depth lives in objects you handle, never in the charts.
    COLOUR  white, ink #101521, dictionary blue #1f4fbf leading; red only for
            Again and slipping words; green only for done. Cool neutrals.
    TYPE    Source Serif 4 for headwords and examples; Inter for the interface
@@ -45,6 +48,12 @@
   --amber-tint:light-dark(#fdf4e3, #2d2212);
   --shade:     light-dark(rgba(16, 24, 40, .05), rgba(0, 0, 0, .4));
   --shade-2:   light-dark(rgba(16, 24, 40, .14), rgba(0, 0, 0, .6));
+  --paper-card:light-dark(#fffefb, #171c27);
+  --blue-edge: light-dark(#163a8f, #1d3f94);
+  --gold:      light-dark(#e9a30c, #f4bf48);
+  --gold-ink:  #3d2900;
+  --hi:        light-dark(rgba(255, 255, 255, .85), rgba(255, 255, 255, .07));
+  --glare:     light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .07));
   --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --sans:  "Inter", "Anek Bangla", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --bangla: "Anek Bangla", "Noto Sans Bengali", sans-serif;
@@ -104,19 +113,24 @@ kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; 
 .icon-btn:hover { background: var(--hover); color: var(--ink); }
 .top .tools { display: flex; align-items: center; gap: 8px; }
 .streak { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 8px; color: var(--ink-2); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.streak .ico { color: var(--amber); }
+.streak .ico { color: var(--gold); fill: color-mix(in srgb, var(--gold) 30%, transparent); transform-origin: 50% 90%; animation: flicker 2.6s ease-in-out infinite; }
+@keyframes flicker { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(-5deg); } }
 
 .main { padding: 28px max(28px, env(safe-area-inset-right, 0px)) 72px 28px; max-width: 1280px; width: 100%; }
 .view { animation: rise .2s ease-out; }
 @keyframes rise { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 /* ── shared parts ──────────────────────────────────────────────────────── */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background .15s, border-color .15s; }
+/* Buttons are keys: an edge underneath, and they travel down onto it when pressed. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color .15s, border-color .15s, transform .08s, box-shadow .08s; }
+.btn:active:not(:disabled) { transform: translateY(2px); }
 .btn .ico { width: 16px; height: 16px; }
-.btn-primary { background: var(--blue-btn); color: #fff; box-shadow: 0 1px 2px var(--shade); }
-.btn-primary:hover { background: var(--blue-btn-h); }
-.btn-secondary { background: var(--panel); color: var(--ink); border-color: var(--line-2); box-shadow: 0 1px 2px var(--shade); }
+.btn-primary { background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 60%) var(--blue-btn); color: #fff; box-shadow: 0 2px 0 var(--blue-edge), 0 8px 18px -10px color-mix(in srgb, var(--blue-btn) 80%, transparent); }
+.btn-primary:hover { background-color: var(--blue-btn-h); }
+.btn-primary:active:not(:disabled) { box-shadow: 0 0 0 var(--blue-edge); }
+.btn-secondary { background: var(--panel); color: var(--ink); border-color: var(--line-2); box-shadow: 0 2px 0 var(--line-2); }
 .btn-secondary:hover { background: var(--hover); }
+.btn-secondary:active:not(:disabled) { box-shadow: 0 0 0 var(--line-2); }
 .btn-quiet { background: none; color: var(--ink-2); }
 .btn-quiet:hover { background: var(--hover); color: var(--ink); }
 .btn-sm { height: 32px; padding: 0 11px; font-size: 13px; }
@@ -271,14 +285,14 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 .lvl-row .num { text-align: right; font-size: 14px; font-weight: 600; }
 
 .insight-head { display: flex; align-items: center; gap: 10px; }
-.bot { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 8px; background: var(--blue-tint); color: var(--blue); }
+.bot { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 8px; background: linear-gradient(160deg, var(--blue-tint), var(--blue-tint-2)); color: var(--blue); box-shadow: inset 0 1px 0 var(--hi), 0 2px 0 color-mix(in srgb, var(--blue) 24%, transparent); }
 .insight-head b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
 .insight-head small { display: block; font-size: 13px; color: var(--ink-3); line-height: 1.3; }
 .insight p { margin: 12px 0 0; font-size: 14px; line-height: 1.55; }
 .insight .actions { margin-top: 14px; }
 .signed { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--line-2); font-size: 13px; color: var(--ink-3); line-height: 1.45; }
 .resume { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
-.mod-ico { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 8px; background: var(--blue-tint); color: var(--blue); }
+.mod-ico { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 9px; background: linear-gradient(160deg, var(--blue-tint), var(--blue-tint-2)); color: var(--blue); box-shadow: inset 0 1px 0 var(--hi), 0 2px 0 color-mix(in srgb, var(--blue) 24%, transparent); }
 .resume b { display: block; font-size: 14px; font-weight: 600; }
 .resume small { display: block; font-size: 13px; color: var(--ink-3); margin-bottom: 8px; }
 
@@ -287,14 +301,32 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 .study-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 14px; color: var(--ink-2); }
 .study-bar .meter { flex: 1; }
 .study-bar b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-.card { display: flex; flex-direction: column; gap: 18px; min-height: 540px; padding: clamp(22px, 3vw, 36px); }
-.card-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.card-meta .lv { margin-left: auto; }
-.headword { margin: 10px 0 0; font-family: var(--serif); font-size: clamp(48px, 6.6vw, 80px); font-weight: 600; letter-spacing: -.015em; line-height: 1; overflow-wrap: anywhere; }
-.card .say { margin-top: 12px; }
-.card .say .ipa { font-size: 18px; }
-.card .say .pos { font-size: 17px; }
-.back { display: flex; flex-direction: column; gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); animation: rise .2s ease-out; }
+/* The card is an index card with two faces. The deck underneath peeks out
+   below it; the card tilts a little toward the pointer and flips on reveal. */
+.flip-wrap { position: relative; perspective: 1600px; }
+.flip-wrap::before, .flip-wrap::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -8px; height: 48px; border-radius: 0 0 16px 16px; background: var(--paper-card); border: 1px solid var(--line); box-shadow: 0 1px 2px var(--shade); }
+.flip-wrap::after { left: 30px; right: 30px; bottom: -16px; opacity: .75; z-index: -1; }
+.flip-tilt { position: relative; z-index: 1; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease-out; }
+.flip-tilt.deal { animation: deal .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes deal { from { transform: translateY(-28px) rotateX(22deg) scale(.97); opacity: .3; } to { transform: none; opacity: 1; } }
+.flip { display: grid; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.3, .7, .2, 1); }
+.flip[data-side="back"] { transform: rotateY(180deg); }
+.flip.instant { transition: none; }
+.face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 16px; min-height: 460px; padding: clamp(22px, 3vw, 36px); border-radius: 16px; background: var(--paper-card); border: 1px solid var(--line); box-shadow: 0 1px 2px var(--shade), 0 28px 50px -28px var(--shade-2); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.face-back { transform: rotateY(180deg); }
+.face-front { cursor: pointer; }
+.card-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 2px solid color-mix(in srgb, var(--blue) 45%, transparent); }
+.card-meta [data-k="lv"] { margin-left: auto; }
+.headword { margin: 4px 0 0; font-family: var(--serif); font-size: clamp(36px, 4.4vw, 52px); font-weight: 600; letter-spacing: -.015em; line-height: 1; overflow-wrap: anywhere; }
+.front-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px 0; }
+.face-front .headword { font-size: clamp(54px, 7.4vw, 92px); margin: 0; }
+.face .say { margin-top: 12px; }
+.face-front .say { justify-content: center; margin-top: 16px; }
+.face .say .ipa { font-size: 18px; }
+.face .say .pos { font-size: 17px; }
+.turn-hint { margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
+.turn-hint .ico { width: 16px; height: 16px; }
+.back { display: flex; flex-direction: column; gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
 .def { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; margin: 0; font-size: 19px; line-height: 1.5; max-width: 62ch; }
 .def b { font-size: 17px; color: var(--ink-3); }
 .back .gloss { margin: 0 0 0 28px; padding: 0; border: 0; }
@@ -306,10 +338,11 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 .aid { display: flex; gap: 10px; align-items: flex-start; margin-left: 28px; padding: 12px 14px; border-radius: 8px; background: var(--sunk); font-size: 14px; color: var(--ink-2); }
 .aid .ico { color: var(--amber); margin-top: 1px; }
 .aid b { color: var(--ink); font-weight: 600; }
-.card-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.card-foot { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; }
 .grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.grade { --g: var(--ink-3); --gt: var(--hover); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 64px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel); cursor: pointer; transition: border-color .15s, background .15s; }
-.grade:hover { border-color: var(--g); background: var(--gt); }
+.grade { --g: var(--ink-3); --gt: var(--hover); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 64px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel); cursor: pointer; box-shadow: 0 3px 0 var(--line-2); transition: border-color .15s, background .15s, transform .08s, box-shadow .08s; }
+.grade:hover { border-color: var(--g); background: var(--gt); box-shadow: 0 3px 0 color-mix(in srgb, var(--g) 55%, transparent); }
+.grade:active { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
 .grade b { font-size: 15px; font-weight: 600; color: var(--g); }
 .grade span { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .grade kbd { position: absolute; top: 6px; right: 6px; }
@@ -321,7 +354,11 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 .undo { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--ink-3); }
 .undo b { color: var(--ink); font-weight: 600; }
 .keyhint { margin: 0; text-align: center; font-size: 13px; color: var(--ink-3); }
-.done-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; min-height: 540px; padding: clamp(24px, 4vw, 48px); }
+.done-card { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; min-height: 480px; padding: clamp(24px, 4vw, 48px); border-radius: 16px; }
+.confetti { position: absolute; inset: 0; pointer-events: none; perspective: 700px; }
+.done-card > :not(.confetti) { position: relative; z-index: 1; }
+.confetti i { position: absolute; top: -24px; left: var(--x); width: 9px; height: 13px; border-radius: 2px; background: var(--c); animation: drop var(--d) cubic-bezier(.25, .6, .4, 1) var(--w) both; }
+@keyframes drop { from { transform: translate3d(0, 0, 0) rotate3d(1, .5, .2, 0deg); opacity: 1; } 80% { opacity: 1; } to { transform: translate3d(var(--dx), 560px, 0) rotate3d(1, .5, .2, var(--r)); opacity: 0; } }
 .done-card .tick { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--green-tint); color: var(--green); }
 .done-card h3 { margin: 4px 0 0; font-size: 28px; font-weight: 650; letter-spacing: -.02em; }
 .done-card p { margin: 0; max-width: 52ch; font-size: 15px; color: var(--ink-2); }
@@ -471,6 +508,57 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 .drawer-foot .text-input { flex: 1; }
 .drawer-foot small { display: block; margin-top: 8px; font-size: 13px; color: var(--ink-3); }
 
+/* ── 3D: the hero deck ─────────────────────────────────────────────────
+   Real index cards in perspective: each has a face, a thickness along its
+   lower edge, and sits a step further back than the one above it. */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: clamp(22px, 3vw, 36px); margin-bottom: 20px; border: 1px solid var(--line); border-radius: 16px; background: radial-gradient(70% 110% at 82% 45%, color-mix(in srgb, var(--blue) 15%, transparent), transparent 70%), linear-gradient(160deg, var(--blue-tint), var(--panel) 62%); overflow: hidden; }
+.hero-date { margin: 0; font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.hero h1 { margin: 6px 0 0; font-size: clamp(30px, 3.6vw, 44px); font-weight: 700; letter-spacing: -.025em; line-height: 1.08; }
+.hero-copy > p:not(.hero-date) { margin: 12px 0 0; max-width: 46ch; font-size: 16px; color: var(--ink-2); }
+.hero .actions { margin-top: 22px; }
+.stage3d { position: relative; height: 300px; display: grid; place-items: center; perspective: 850px; cursor: pointer; outline-offset: 6px; }
+.float { position: relative; left: -24px; top: 0; width: min(370px, 78%); aspect-ratio: 8 / 5; transform-style: preserve-3d; animation: bob 7s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
+.deck { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(22deg + var(--rx, 0deg))) rotateY(calc(-28deg + var(--ry, 0deg))) rotateZ(-4deg); transition: transform .4s ease-out; }
+.ix { position: absolute; inset: 0; border-radius: 12px; background: color-mix(in srgb, var(--paper-card) 90%, var(--blue)); border: 1px solid var(--line-2); transform-style: preserve-3d; transform: translate3d(calc(var(--i) * 12px), calc(var(--i) * 14px), calc(var(--i) * -30px)) rotateZ(calc(var(--i) * 3deg)); }
+.ix::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: -1px; height: 4px; background: var(--line-2); transform-origin: bottom; transform: rotateX(-90deg); }
+.ix-top { display: flex; flex-direction: column; padding: 14px 18px 16px; background: var(--paper-card); box-shadow: 0 1px 0 var(--hi) inset; }
+.ix-top::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(55% 60% at var(--gx, 28%) var(--gy, 18%), var(--glare), transparent 70%); pointer-events: none; }
+.ix-tab { position: absolute; top: -25px; right: 24px; display: grid; place-items: center; height: 25px; padding: 0 12px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 80%, #fff), var(--gold)); color: var(--gold-ink); font-size: 13px; font-weight: 700; }
+.ix-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid color-mix(in srgb, var(--blue) 45%, transparent); font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.ix-word { font-family: var(--serif); font-size: clamp(32px, 3.4vw, 42px); font-weight: 600; letter-spacing: -.01em; line-height: 1.05; }
+.ix-ipa { margin-top: 4px; font-size: 15px; color: var(--ink-2); }
+.ix-ipa em { font-family: var(--serif); }
+.ix-lines { flex: 1; margin-top: 12px; background: repeating-linear-gradient(to bottom, transparent 0 15px, color-mix(in srgb, var(--blue) 16%, transparent) 15px 16px); }
+.ground { position: absolute; left: 21%; right: 21%; bottom: 4px; height: 28px; border-radius: 50%; background: radial-gradient(closest-side, var(--shade-2), transparent); animation: ground 7s ease-in-out infinite; }
+@keyframes ground { 0%, 100% { transform: scaleX(.9); opacity: .65; } 50% { transform: scaleX(1.04); opacity: 1; } }
+
+/* A panel you can pick up: it leans toward the pointer and catches the light. */
+.tilt-card { position: relative; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease-out, box-shadow .3s ease-out; }
+.tilt-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(60% 50% at var(--gx, 50%) var(--gy, 0%), var(--glare), transparent 70%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.tilt-card:hover { box-shadow: 0 1px 2px var(--shade), 0 22px 44px -22px var(--shade-2); }
+.tilt-card:hover::after { opacity: 1; }
+.index { background: var(--paper-card); }
+.index .panel-head { padding-bottom: 12px; margin: 0 20px; padding-left: 0; padding-right: 0; border-bottom: 2px solid color-mix(in srgb, var(--blue) 45%, transparent); }
+
+/* Medals are coins: two faces and a milled edge, resting at an angle so the
+   edge shows. Point at one, or tap it, and it turns over to its date. */
+.medals { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 18px 12px; }
+.medal { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border: 0; border-radius: 12px; background: none; text-align: center; cursor: pointer; perspective: 600px; }
+.medal b { margin-top: 10px; font-size: 14px; font-weight: 600; }
+.medal small { font-size: 13px; color: var(--ink-3); line-height: 1.35; }
+.coin { position: relative; width: 92px; height: 92px; transform-style: preserve-3d; transform: rotateY(-24deg) rotateX(8deg); transition: transform .8s cubic-bezier(.3, .7, .2, 1); }
+.medal:hover .coin, .medal.turned .coin { transform: rotateY(156deg) rotateX(8deg); }
+.coin i { position: absolute; inset: 0; border-radius: 50%; background: var(--coin-edge); transform: translateZ(calc(var(--z) * 1px)); }
+.coin-face { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; border-radius: 50%; color: var(--coin-ink); background: radial-gradient(circle at 34% 28%, var(--coin-hi), var(--coin) 58%, var(--coin-lo)); box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--coin-lo) 70%, transparent), inset 0 0 0 5px rgba(255, 255, 255, .35); -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: translateZ(4px); }
+.coin-face .ico { width: 30px; height: 30px; stroke-width: 2; }
+.coin-back { transform: rotateY(180deg) translateZ(4px); font-size: 12px; font-weight: 700; line-height: 1.25; }
+.coin-back span { display: block; font-size: 15px; }
+.m-gold { --coin: #f2b632; --coin-hi: #ffe7a6; --coin-lo: #c8890a; --coin-edge: #a56f05; --coin-ink: #4a3200; }
+.m-blue { --coin: #3d6be6; --coin-hi: #a9c2ff; --coin-lo: #1d43a8; --coin-edge: #17368a; --coin-ink: #ffffff; }
+.m-locked { --coin: #cfd5df; --coin-hi: #f2f4f8; --coin-lo: #a6aebb; --coin-edge: #8e97a6; --coin-ink: #5b6474; }
+.m-locked b, .m-locked small { opacity: .7; }
+
 /* ── phone ─────────────────────────────────────────────────────────────── */
 .tabbar, .more { display: none; }
 
@@ -512,7 +600,12 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   .grid-three > :last-child { grid-column: auto; }
   .options { grid-template-columns: minmax(0, 1fr); }
   .act-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card, .done-card { min-height: 420px; }
+  .face, .done-card { min-height: 400px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .stage3d { height: 230px; }
+  .float { left: -16px; top: -10px; width: min(260px, 72%); }
+  .ix-word { font-size: 32px; }
+  .grade kbd { display: none; }
   .back .gloss, .examples, .syn, .aid { margin-left: 0; }
   .themes { gap: 8px; }
   .pv { height: 56px; }
@@ -538,6 +631,8 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 <!-- body -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <linearGradient id="g-logo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6ee8"/><stop offset="1" stop-color="#18399a"/></linearGradient>
+    <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.6"/><path d="M20 4v4.6h-4.6"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.4"/><path d="M4 20v-4.6h4.6"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.4 12 4l8 6.4V19a1 1 0 0 1-1 1h-4.6v-5.4H9.6V20H5a1 1 0 0 1-1-1z"/></symbol>
     <symbol id="i-learn" viewBox="0 0 24 24"><rect x="3.5" y="7" width="12.5" height="13" rx="2.2"/><path d="M8 3.6h9.4a3 3 0 0 1 3 3V16"/></symbol>
     <symbol id="i-modules" viewBox="0 0 24 24"><path d="m12 3.8 8.4 4.4L12 12.6 3.6 8.2z"/><path d="m3.6 12.2 8.4 4.4 8.4-4.4"/><path d="m3.6 16.2 8.4 4.4 8.4-4.4"/></symbol>
@@ -574,7 +669,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 <div class="app">
   <aside class="side" aria-label="VocabX">
     <a class="brand" href="#overview" data-go="overview">
-      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="var(--blue-btn)"/><path d="M8 8.5h3.2L14 17l2.8-8.5H20L15.6 20h-3.2z" fill="#fff"/></svg>
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="url(#g-logo)"/><rect x="1" y="1" width="26" height="13" rx="6.5" fill="#fff" fill-opacity=".14"/><path d="M8 8.5h3.2L14 17l2.8-8.5H20L15.6 20h-3.2z" fill="#fff"/></svg>
       <b>VocabX</b>
     </a>
     <nav class="nav" aria-label="Study">
@@ -606,7 +701,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   <div class="stage">
     <header class="top">
       <a class="brand" href="#overview" data-go="overview" aria-label="VocabX overview">
-        <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="var(--blue-btn)"/><path d="M8 8.5h3.2L14 17l2.8-8.5H20L15.6 20h-3.2z" fill="#fff"/></svg>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="url(#g-logo)"/><rect x="1" y="1" width="26" height="13" rx="6.5" fill="#fff" fill-opacity=".14"/><path d="M8 8.5h3.2L14 17l2.8-8.5H20L15.6 20h-3.2z" fill="#fff"/></svg>
         <b>VocabX</b>
       </a>
       <div class="crumbs">VocabX / <b id="crumb">Overview</b></div>
@@ -626,14 +721,32 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 
       <!-- ═══ OVERVIEW ═══ -->
       <section class="view" data-view="overview" data-crumb="Overview">
-        <div class="page-head">
-          <div>
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="hero-date" id="heroDate">Wednesday 9 December</p>
             <h1 id="greeting">Good evening, Rafi</h1>
-            <p id="todayLine">12 cards are due and 8 new words are ready. About nine minutes at your usual pace.</p>
+            <p id="todayLine">Your deck is ready: 12 cards due and 8 new words. About nine minutes at your usual pace.</p>
+            <div class="actions">
+              <button class="btn btn-primary btn-lg" type="button" data-go="learn">Start review<svg class="ico"><use href="#i-arrow"/></svg></button>
+              <button class="btn btn-secondary btn-lg" type="button" data-go="modules">Learn new words</button>
+            </div>
           </div>
-          <div class="actions">
-            <button class="btn btn-secondary" type="button" data-go="modules">Learn new words</button>
-            <button class="btn btn-primary" type="button" data-go="learn">Start review<svg class="ico"><use href="#i-arrow"/></svg></button>
+          <div class="stage3d" data-tilt="9" data-tilt-target=".deck" data-go="learn" role="button" tabindex="0" aria-label="Start review: 12 cards due, resilient first">
+            <div class="float">
+              <div class="deck">
+                <div class="ix" style="--i: 3"></div>
+                <div class="ix" style="--i: 2"></div>
+                <div class="ix" style="--i: 1"></div>
+                <div class="ix ix-top" style="--i: 0">
+                  <span class="ix-tab">12 due</span>
+                  <div class="ix-head"><span>Up first</span><i data-lv="B2"></i></div>
+                  <b class="ix-word">resilient</b>
+                  <span class="ix-ipa">/rɪˈzɪliənt/ <em>adjective</em></span>
+                  <span class="ix-lines"></span>
+                </div>
+              </div>
+            </div>
+            <span class="ground"></span>
           </div>
         </div>
 
@@ -682,7 +795,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
         </div>
 
         <div class="grid-three">
-          <section class="panel">
+          <section class="panel index tilt-card" data-tilt="5">
             <div class="panel-head"><div><h3>Word of the day</h3><p>From the Elite module</p></div><i data-lv="C2"></i></div>
             <div class="panel-body entry">
               <h4>equanimity</h4>
@@ -728,26 +841,36 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
               <button class="btn btn-quiet btn-sm" type="button" data-go="overview">End session</button>
             </div>
 
-            <article class="panel card" id="card">
-              <div class="card-meta">
-                <span class="tag" id="cardState">Learning</span>
-                <span class="tag" id="cardSource">IELTS, set 7</span>
-                <i id="cardLv" data-lv="B2"></i>
+            <div class="flip-wrap" id="card" data-tilt="3" data-tilt-target="#flipTilt">
+              <div class="flip-tilt" id="flipTilt">
+                <div class="flip" id="flip" data-side="front">
+                  <article class="face face-front" id="faceFront" tabindex="0" aria-label="Flashcard. Select it, or press Space, to turn it over.">
+                    <div class="card-meta"><span class="tag" data-k="state">Learning</span><span class="tag" data-k="src">IELTS, set 7</span><span data-k="lv"></span></div>
+                    <div class="front-main">
+                      <h2 class="headword" data-k="term">resilient</h2>
+                      <div class="say"><span class="ipa" data-k="ipa">/rɪˈzɪliənt/</span><span class="pos" data-k="pos">adjective</span><button class="speak" type="button" aria-label="Hear the word"><svg class="ico"><use href="#i-speak"/></svg></button></div>
+                    </div>
+                    <p class="turn-hint"><svg class="ico"><use href="#i-turn"/></svg>Tap the card to turn it over</p>
+                  </article>
+                  <article class="face face-back" id="faceBack" inert>
+                    <div class="card-meta"><span class="tag" data-k="state">Learning</span><span class="tag" data-k="src">IELTS, set 7</span><span data-k="lv"></span></div>
+                    <div>
+                      <h2 class="headword" data-k="term">resilient</h2>
+                      <div class="say"><span class="ipa" data-k="ipa">/rɪˈzɪliənt/</span><span class="pos" data-k="pos">adjective</span><button class="speak" type="button" aria-label="Hear the word"><svg class="ico"><use href="#i-speak"/></svg></button></div>
+                    </div>
+                    <div class="back">
+                      <p class="def"><b>1</b><span id="cardDef"></span></p>
+                      <div class="gloss">Bangla <span class="bn" id="cardBn"></span></div>
+                      <ul class="examples" id="cardEx"></ul>
+                      <div class="syn" id="cardSyn"></div>
+                      <div class="aid"><svg class="ico"><use href="#i-bulb"/></svg><span><b>Memory aid.</b> <span id="cardAid"></span></span></div>
+                    </div>
+                  </article>
+                </div>
               </div>
-              <div>
-                <h2 class="headword" id="cardTerm">resilient</h2>
-                <div class="say"><span class="ipa" id="cardIpa">/rɪˈzɪliənt/</span><span class="pos" id="cardPos">adjective</span><button class="speak" type="button" aria-label="Hear the word"><svg class="ico"><use href="#i-speak"/></svg></button></div>
-              </div>
+            </div>
 
-              <div class="back" id="cardBack" hidden>
-                <p class="def"><b>1</b><span id="cardDef"></span></p>
-                <div class="gloss">Bangla <span class="bn" id="cardBn"></span></div>
-                <ul class="examples" id="cardEx"></ul>
-                <div class="syn" id="cardSyn"></div>
-                <div class="aid"><svg class="ico"><use href="#i-bulb"/></svg><span><b>Memory aid.</b> <span id="cardAid"></span></span></div>
-              </div>
-
-              <div class="card-foot">
+            <div class="card-foot" id="cardFoot">
                 <button class="btn btn-primary btn-lg btn-block" type="button" id="reveal">Show meaning</button>
                 <div class="grades" id="grades" hidden>
                   <button class="grade g-again" type="button" data-g="0"><kbd>1</kbd><b>Again</b><span>1 min</span></button>
@@ -760,11 +883,11 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
                   <button class="btn btn-primary btn-lg btn-block" type="button" id="nextWord">Next word<svg class="ico"><use href="#i-arrow"/></svg></button>
                   <div class="undo"><span>Graded <b id="undoWord">resilient</b></span><button class="btn btn-quiet btn-sm" type="button" id="undo"><svg class="ico"><use href="#i-undo"/></svg>Undo</button></div>
                 </div>
-                <p class="keyhint"><kbd>Space</kbd> show meaning, grade Good, then next. <kbd>1</kbd> to <kbd>4</kbd> grade. <kbd>U</kbd> undo.</p>
-              </div>
-            </article>
+                <p class="keyhint"><kbd>Space</kbd> turn the card, grade Good, then next. <kbd>1</kbd> to <kbd>4</kbd> grade. <kbd>U</kbd> undo.</p>
+            </div>
 
             <article class="panel done-card" id="doneCard" hidden>
+              <div class="confetti" id="confetti" aria-hidden="true"></div>
               <span class="tick"><svg class="ico"><use href="#i-check"/></svg></span>
               <h3>Round complete</h3>
               <p id="doneLine"></p>
@@ -990,18 +1113,10 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
             </div>
           </section>
         </div>
-        <div class="table-wrap">
-          <table class="stack">
-            <thead><tr><th>Achievement</th><th>What it takes</th><th>Earned</th></tr></thead>
-            <tbody>
-              <tr><td class="wide"><b>First hundred</b></td><td data-l="Takes">Learn 100 words</td><td data-l="Earned" class="num">14 Sep</td></tr>
-              <tr><td class="wide"><b>Two weeks running</b></td><td data-l="Takes">A 14-day streak</td><td data-l="Earned" class="num">Today</td></tr>
-              <tr><td class="wide"><b>IELTS set 5</b></td><td data-l="Takes">Pass a set exam</td><td data-l="Earned" class="num">2 Dec</td></tr>
-              <tr><td class="wide"><b>Clean sheet</b></td><td data-l="Takes">Score 10 of 10 in an exam</td><td data-l="Earned" class="num">28 Nov</td></tr>
-              <tr><td class="wide"><b>C1 reached</b></td><td data-l="Takes">Pass a C1 level check</td><td data-l="Earned" class="muted">Not yet</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <section class="panel">
+          <div class="panel-head"><div><h3>Achievements</h3><p>4 of 5 earned. Point at a medal, or tap it, to turn it over.</p></div></div>
+          <div class="panel-body"><div class="medals" id="medals"></div></div>
+        </section>
       </section>
 
       <!-- ═══ SETTINGS ═══ -->
@@ -1169,6 +1284,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   const hour = now.getHours();
   $('#greeting').textContent = `Good ${hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}, Rafi`;
   const dayFmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  $('#heroDate').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
   const weekday = (d) => d.toLocaleDateString('en-GB', { weekday: 'long' });
   const addDays = (n) => { const d = new Date(now); d.setDate(d.getDate() + n); return d; };
 
@@ -1260,25 +1376,29 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   const bolden = (s, term) => esc(s).replace(new RegExp(`\\b(${term.replace(/(ate|e|ous|ic|id)$/i, '')}\\w*)`, 'i'), '<b>$1</b>');
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
+  const flip = $('#flip'), flipTilt = $('#flipTilt');
+  const each = (k, fn) => { for (const el of $$(`[data-k="${k}"]`, $('#card'))) fn(el); };
   function drawCard() {
     const w = deck[run.at];
     $('#card').hidden = false;
+    $('#cardFoot').hidden = false;
     $('#doneCard').hidden = true;
-    $('#cardTerm').textContent = w.term;
-    $('#cardIpa').textContent = w.ipa;
-    $('#cardPos').textContent = w.pos;
-    $('#cardState').textContent = cap(w.state);
-    $('#cardState').className = `tag tag-dot tag-${w.state}`;
-    $('#cardSource').textContent = w.src;
-    const lvEl = $('#card .card-meta .lv');
-    if (lvEl) lvEl.outerHTML = lv(w.level);
+    each('term', (el) => { el.textContent = w.term; });
+    each('ipa', (el) => { el.textContent = w.ipa; });
+    each('pos', (el) => { el.textContent = w.pos; });
+    each('state', (el) => { el.textContent = cap(w.state); el.className = `tag tag-dot tag-${w.state}`; });
+    each('src', (el) => { el.textContent = w.src; });
+    each('lv', (el) => { el.innerHTML = lv(w.level); });
     $('#cardDef').textContent = w.def;
     $('#cardBn').textContent = w.bn;
     $('#cardEx').innerHTML = w.ex.map((e) => `<li>${bolden(e, w.term)}</li>`).join('');
-    $('#cardSyn').innerHTML = `Synonyms ${w.syn.map((s) => `<span class="tag">${s}</span>`).join('')}`;
+    $('#cardSyn').innerHTML = `Synonyms ${w.syn.map((x) => `<span class="tag">${x}</span>`).join('')}`;
     $('#cardAid').textContent = w.aid;
-    $$('#grades .grade span').forEach((s, i) => { s.textContent = w.gaps[i]; });
-    $('#cardBack').hidden = run.phase === 'front';
+    $$('#grades .grade span').forEach((x, i) => { x.textContent = w.gaps[i]; });
+    const side = run.phase === 'front' ? 'front' : 'back';
+    flip.dataset.side = side;
+    $('#faceFront').inert = side === 'back';
+    $('#faceBack').inert = side === 'front';
     $('#reveal').hidden = run.phase !== 'front';
     $('#grades').hidden = run.phase !== 'back';
     $('#graded').hidden = run.phase !== 'graded';
@@ -1289,10 +1409,20 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
     $('#sReviewed').textContent = graded;
     $('#sRight').textContent = `${run.right} of ${graded}`;
     $('#sXp').textContent = `+${run.xp}`;
-    const next = deck.slice(run.at + 1, run.at + 5);
-    $('#upnext').innerHTML = next.length
-      ? next.map((n) => `<li><span>${n.term}</span><small>${cap(n.state)}</small>${lv(n.level)}</li>`).join('')
+    const upcoming = deck.slice(run.at + 1, run.at + 5);
+    $('#upnext').innerHTML = upcoming.length
+      ? upcoming.map((n) => `<li><span>${n.term}</span><small>${cap(n.state)}</small>${lv(n.level)}</li>`).join('')
       : '<li><small>Last card of this round</small></li>';
+  }
+  /* A new card is dealt face up: no flip back through the old answer. */
+  function deal() {
+    flip.classList.add('instant');
+    drawCard();
+    void flip.offsetWidth;
+    flip.classList.remove('instant');
+    flipTilt.classList.remove('deal');
+    void flipTilt.offsetWidth;
+    flipTilt.classList.add('deal');
   }
   function reveal() { if (run.phase === 'front') { run.phase = 'back'; drawCard(); } }
   function grade(g) {
@@ -1312,6 +1442,13 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
     drawCard();
   }
   const say = (n) => ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][n] || String(n);
+  function burst() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const hues = ['var(--blue)', 'var(--blue-tint-2)', 'var(--gold)', 'var(--green)', 'var(--blue-btn)'];
+    $('#confetti').innerHTML = Array.from({ length: 40 }, (_, i) => `<i style="--x: ${Math.round(rand() * 100)}%; --dx: ${Math.round((rand() - 0.5) * 180)}px; --r: ${Math.round(360 + rand() * 720)}deg; --d: ${(1.5 + rand() * 1.3).toFixed(2)}s; --w: ${(rand() * 0.5).toFixed(2)}s; --c: ${hues[i % hues.length]}"></i>`).join('');
+    clearTimeout(burst.t);
+    burst.t = setTimeout(() => { $('#confetti').innerHTML = ''; }, 3600);
+  }
   function next() {
     if (run.phase !== 'graded') return;
     if (run.at === deck.length - 1) {
@@ -1320,14 +1457,16 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
       const p = Math.round((run.right / graded) * 100);
       $('#doneLine').textContent = `${say(graded)} cards, ${p === 100 ? 'all answered correctly' : `${p}% correct`}. ${say(left)} more ${left === 1 ? 'is' : 'are'} due today, and your streak is already safe.`;
       $('#card').hidden = true;
+      $('#cardFoot').hidden = true;
       $('#doneCard').hidden = false;
       $('#upnext').innerHTML = '<li><small>Round finished</small></li>';
       run.phase = 'done';
+      burst();
       return;
     }
     run.at += 1;
     run.phase = 'front';
-    drawCard();
+    deal();
   }
   function undo() {
     if (run.phase !== 'graded' || !run.last) return;
@@ -1340,7 +1479,8 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   for (const b of $$('#grades .grade')) b.addEventListener('click', () => grade(Number(b.dataset.g)));
   $('#nextWord').addEventListener('click', next);
   $('#undo').addEventListener('click', undo);
-  $('#again').addEventListener('click', () => { run.at = 0; run.phase = 'front'; drawCard(); });
+  $('#again').addEventListener('click', () => { run.at = 0; run.phase = 'front'; deal(); });
+  $('#faceFront').addEventListener('click', (e) => { if (!e.target.closest('.speak')) reveal(); });
 
   // ── modules ────────────────────────────────────────────────────────
   const modules = [
@@ -1567,6 +1707,47 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
     more.addEventListener('click', () => { out.textContent = Math.min(max, Number(out.textContent) + step); });
   }
 
+  // ── medals ─────────────────────────────────────────────────────────
+  const medals = [
+    ['First hundred', 'Learn 100 words', '14 Sep', 'm-gold', 'i-words'],
+    ['Two weeks running', 'A 14-day streak', 'Today', 'm-gold', 'i-flame'],
+    ['IELTS set 5', 'Pass a set exam', '2 Dec', 'm-blue', 'i-exam'],
+    ['Clean sheet', '10 of 10 in an exam', '28 Nov', 'm-blue', 'i-check'],
+    ['C1 reached', 'Pass a C1 level check', null, 'm-locked', 'i-cap'],
+  ];
+  const edge = [-3, -2, -1, 0, 1, 2, 3].map((z) => `<i style="--z: ${z}"></i>`).join('');
+  $('#medals').innerHTML = medals.map(([name, takes, when, tier, icon]) => `
+    <button class="medal ${tier}" type="button" aria-label="${name}: ${when ? `earned ${when}` : 'not earned yet'}">
+      <span class="coin">${edge}<span class="coin-face"><svg class="ico"><use href="#${icon}"/></svg></span><span class="coin-face coin-back">${when ? `Earned<span>${when}</span>` : 'Not<span>yet</span>'}</span></span>
+      <b>${name}</b><small>${takes}</small>
+    </button>`).join('');
+  for (const m of $$('#medals .medal')) m.addEventListener('click', () => m.classList.toggle('turned'));
+
+  // ── tilt ───────────────────────────────────────────────────────────
+  /* Only for a mouse or trackpad, and never when motion is reduced. */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const stage of $$('[data-tilt]')) {
+      const target = stage.dataset.tiltTarget ? $(stage.dataset.tiltTarget, stage) : stage;
+      const max = Number(stage.dataset.tilt);
+      let frame = 0;
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          target.style.setProperty('--ry', `${((px - 0.5) * 2 * max).toFixed(2)}deg`);
+          target.style.setProperty('--rx', `${((0.5 - py) * 2 * max).toFixed(2)}deg`);
+          target.style.setProperty('--gx', `${Math.round(px * 100)}%`);
+          target.style.setProperty('--gy', `${Math.round(py * 100)}%`);
+        });
+      });
+      stage.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(frame);
+        for (const k of ['--rx', '--ry', '--gx', '--gy']) target.style.removeProperty(k);
+      });
+    }
+  }
+
   // ── assistant ──────────────────────────────────────────────────────
   const answers = {
     next: `<p><strong>Finish IELTS set 7 tonight.</strong> You are four words from its exam, and passing it moves twelve C1 words into review. C1 is your weakest level at 71%.</p>
@@ -1601,6 +1782,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
     if (e.key === 'Escape') { if (!drawer.hidden) closeAssist(); $('#more').hidden = true; return; }
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey || !drawer.hidden) return;
     if (e.key === '/') { e.preventDefault(); $('#lookup').focus(); return; }
+    if (e.target.classList?.contains('stage3d') && (e.key === 'Enter' || e.code === 'Space')) { e.preventDefault(); go('learn'); return; }
     if (!$('[data-view="test"]').hidden) {
       const i = ['a', 'b', 'c', 'd'].indexOf(e.key.toLowerCase());
       if (i >= 0) answer($$('#options .option')[i]);

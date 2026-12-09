@@ -17,7 +17,7 @@ Edit folio-body.html and rebuild the standalone from it, or the two drift:
   PY
 
 Earlier directions are in git history: Frost at 1a3f1f6, Voltage at
-6e2ce9b, Prism at b1e7a50.
+6e2ce9b, Prism at b1e7a50, flat Folio at 575fcae.
 
 
 THE IDEA
@@ -38,6 +38,32 @@ THE IDEA
   CEFR levels are ordinal, so they are drawn as order: a six-step signal,
   lit up to the level (or across a module's range), in the one blue. It
   reads without colour and stays quiet in a dense table.
+
+
+DEPTH AND CHARM
+
+  3D goes on the things you handle, never on the data. Charts, tables and
+  figures stay flat so they read honestly; the objects get depth.
+
+  Overview hero     a deck of index cards in perspective with today's first
+                    word on top, a gold "12 due" divider tab, a slow float
+                    and a ground shadow. It leans toward the pointer and
+                    catches the light. Select it to start the review.
+  Learn             the flashcard is an index card with two faces and really
+                    flips over (rotateY, backface hidden). The rest of the
+                    deck peeks out underneath, the card leans a few degrees
+                    toward the pointer, and each new card is dealt in.
+  Profile           achievements are coins with a milled edge (seven stacked
+                    layers), resting at an angle. Point at one, or tap it,
+                    and it turns over to the date it was earned.
+  Round complete    confetti cards tumble down behind the message.
+  Buttons           keys: an edge underneath, and they travel down onto it
+                    when pressed. Grade buttons are keycaps.
+  Small things      the word of the day is an index card you can tilt, icon
+                    tiles have a lit top edge, the streak flame flickers.
+
+  Tilt only runs for a mouse or trackpad. With reduced motion on, nothing
+  floats, tilts or falls, and the card and coins swap faces instantly.
 
 
 TYPE
@@ -67,7 +93,7 @@ WHAT IS IN IT
   Overview (figures row; a chart of reviews done and due on one axis, with
   today's remainder hatched; today's session; word of the day as a
   dictionary entry; words by level; a signed Gemini suggestion), Learn (a
-  working deck: reveal, grade, the graded pause with Next word and Undo,
+  working deck: turn the card, grade, the graded pause with Next word and Undo,
   the end of a round; keys Space, 1 to 4, U), Modules (all fourteen real
   modules as a grouped table, tabs and filter), Test (setup form with the
   five real formats and a live quiz; keys A to D), Ask a tutor, Progress
