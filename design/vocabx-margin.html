@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VocabX Margin</title>
-<meta name="claude:search" content="An interactive prototype of a vocabulary study app made to feel like a learner's notebook. An overview with a blue notebook-cover band and a tilting deck of index cards with ephemeral on top, a flashcard that flips, a quiz, a tutor chat, progress charts, a word list, rubber-stamp achievements and settings, in light and dark. Humanist type throughout, red-ruled index cards and handwritten blue-pen notes in the margins.">
+<meta name="claude:search" content="An interactive prototype of a vocabulary study app made to feel like a learner's notebook. An overview on a quiet dotted desk with a tilting deck of blue index cards and ephemeral on top, a flashcard that flips, a quiz, a tutor chat, progress charts, a word list, rubber-stamp achievements and settings, in light and dark. Humanist type throughout; the blue lives on the cards themselves (the deck, the flashcard front and the word of the day) while the page stays white, with handwritten blue-pen notes in the margins.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,14 +15,16 @@
    IDEA    a learner's notebook: index cards and a blue pen. The book speaks in
            a humanist serif, the tool in a humanist sans, and the learner's own
            notes are handwritten in the margins.
-   PICTURE today's deck of index cards on a blue notebook-cover band, leaning
+   PICTURE today's deck of blue index cards on a quiet dotted desk, leaning
            toward the pointer, with ephemeral on the top card.
-   COLOUR  white paper, ink #161a22, cool greys; ballpoint blue #2340b5 for the
-           cover band, actions, chart marks and handwriting; red only for Again
-           and slipping words, green only for done.
+   COLOUR  the page stays white and cool grey, ink #161a22. Blue belongs to the
+           cards: the deck, the flashcard front and the word of the day are
+           cut from blue stock #2340b5, fading paler toward the back of the
+           pile. The same blue marks actions, charts and handwriting. Red only
+           for Again and slipping words, green only for done. No yellow.
    TYPE    Alegreya for titles and the words you learn; Source Sans 3 for the
            interface and the IPA (it has every symbol); Caveat for pen notes.
-   LAYOUT  laptop: sidebar, a blue hero with the deck on the right, a ruled
+   LAYOUT  laptop: sidebar, a desk hero with the deck on the right, a ruled
            figures row, panels 2:1. phone: the hero stacks, five tabs below. */
 
 :root {
@@ -45,18 +47,25 @@
   --blue-tint: light-dark(#eef1fc, #1b2140);
   --blue-tint-2: light-dark(#d9e0fa, #27315c);
   --blue-edge: light-dark(#14287a, #1f3389);
-  /* the cover: a blue band the day's cards sit on */
-  --cover:     light-dark(#2340b5, #1b2552);
-  --cover-edge:light-dark(#1c3597, #2b3872);
-  --cover-ink: light-dark(#ffffff, #eef1ff);
-  --cover-ink-2: light-dark(#dbe3ff, #b7c2ea);
-  --cover-btn: light-dark(#ffffff, #3a57d1);
-  --cover-btn-h: light-dark(#eef1fc, #3150c2);
-  --cover-btn-ink: light-dark(#1c3597, #ffffff);
-  --cover-btn-edge: light-dark(#14287a, #10183a);
+  /* the desk the day's cards lie on: a quiet surface with a dot grid */
+  --desk:      light-dark(#f5f7fb, #13161c);
+  --dot:       light-dark(#c9d0dc, #2e3440);
+  /* blue card stock: the top card is a soft gradient, the cards behind it
+     fade paler (or, at night, darker) toward the back of the pile */
+  --card-a:    light-dark(#3a5ad8, #2f4bc0);
+  --card-b:    light-dark(#2643b8, #22389e);
+  --card-c:    light-dark(#1c3598, #192b7c);
+  --card-2:    light-dark(#5c77de, #27409f);
+  --card-3:    light-dark(#90a3ea, #20337f);
+  --card-4:    light-dark(#c3cef4, #1a2862);
+  --card-edge: light-dark(#14287a, #0d1747);
+  --card-back: light-dark(#f6f8ff, #171d33);
+  --card-glow: light-dark(rgba(35, 64, 181, .42), rgba(0, 0, 0, .7));
+  --card-glow-2: light-dark(rgba(35, 64, 181, .2), rgba(0, 0, 0, .45));
   /* a pale blue marker, for the page you are on */
   --mark:      light-dark(#dde5fb, rgba(148, 169, 255, .2));
-  --tab:       light-dark(#dfe6fb, #34417c);
+  --tab:       light-dark(#ffffff, #dfe6ff);
+  --tab-ink:   #1d3594;
   --red:       light-dark(#c4321f, #ff8b74);
   --red-tint:  light-dark(#fcefec, #34191a);
   --green:     light-dark(#1d7a45, #6fcf97);
@@ -323,8 +332,8 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 /* The card is an index card with two faces. The deck underneath peeks out
    below it; the card tilts a little toward the pointer and flips on reveal. */
 .flip-wrap { position: relative; perspective: 1600px; }
-.flip-wrap::before, .flip-wrap::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -8px; height: 48px; border-radius: 0 0 10px 10px; background: var(--paper-card); border: 1px solid var(--line); box-shadow: 0 1px 2px var(--shade); }
-.flip-wrap::after { left: 30px; right: 30px; bottom: -16px; opacity: .75; z-index: -1; }
+.flip-wrap::before, .flip-wrap::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -9px; height: 48px; border-radius: 0 0 10px 10px; background: var(--card-2); box-shadow: 0 1px 2px var(--shade); }
+.flip-wrap::after { left: 30px; right: 30px; bottom: -18px; background: var(--card-3); z-index: -1; }
 .flip-tilt { position: relative; z-index: 1; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease-out; }
 .flip-tilt.deal { animation: deal .5s cubic-bezier(.2, .8, .2, 1); }
 @keyframes deal { from { transform: translateY(-28px) rotateX(22deg) scale(.97); opacity: .3; } to { transform: none; opacity: 1; } }
@@ -332,7 +341,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 .flip[data-side="back"] { transform: rotateY(180deg); }
 .flip.instant { transition: none; }
 .face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 16px; min-height: 460px; padding: clamp(22px, 3vw, 36px); border-radius: 10px; background: var(--paper-card); border: 1px solid var(--line); box-shadow: 0 1px 2px var(--shade), 0 28px 50px -28px var(--shade-2); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.face-back { transform: rotateY(180deg); }
+.face-back { transform: rotateY(180deg); background: var(--card-back); border-color: color-mix(in srgb, var(--blue) 18%, var(--line)); }
 .face-front { cursor: pointer; }
 .card-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 2px solid var(--rule-red); }
 .card-meta [data-k="lv"] { margin-left: auto; }
@@ -534,32 +543,28 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 /* ── 3D: the hero deck ─────────────────────────────────────────────────
    Real index cards in perspective: each has a face, a thickness along its
    lower edge, and sits a step further back than the one above it. */
-.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: clamp(22px, 3vw, 40px); margin-bottom: 20px; border: 1px solid var(--cover-edge); border-radius: 12px; background: var(--cover); color: var(--cover-ink); overflow: hidden; }
-.hero-date { margin: 0; font-size: 16px; font-weight: 600; color: var(--cover-ink-2); }
-.hero :focus-visible { outline-color: var(--cover-ink); }
-.hero .btn-primary { background: var(--cover-btn); color: var(--cover-btn-ink); box-shadow: 0 2px 0 var(--cover-btn-edge); }
-.hero .btn-primary:hover { background: var(--cover-btn-h); }
-.hero .btn-primary:active:not(:disabled) { box-shadow: 0 0 0 transparent; }
-.hero .btn-secondary { background: transparent; color: var(--cover-ink); border-color: color-mix(in srgb, var(--cover-ink) 45%, transparent); box-shadow: 0 2px 0 rgba(0, 0, 0, .22); }
-.hero .btn-secondary:hover { background: color-mix(in srgb, var(--cover-ink) 10%, transparent); }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: clamp(22px, 3vw, 40px); margin-bottom: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--desk); overflow: hidden; isolation: isolate; }
+/* a dot grid, as on the page of a bullet journal, fading in behind the deck */
+.hero::before { content: ""; position: absolute; inset: 0 0 0 38%; z-index: -1; background: radial-gradient(circle, var(--dot) 1.15px, transparent 1.7px) 0 0 / 20px 20px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%); }
+.hero-date { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink-3); }
 .hero h1 { margin: 4px 0 0; font-family: var(--serif); font-size: clamp(36px, 4.4vw, 54px); font-weight: 800; letter-spacing: -.015em; line-height: 1.02; }
-.hero-copy > p:not(.hero-date) { margin: 14px 0 0; max-width: 44ch; font-size: 18px; line-height: 1.5; color: var(--cover-ink-2); }
+.hero-copy > p:not(.hero-date) { margin: 14px 0 0; max-width: 44ch; font-size: 18px; line-height: 1.5; color: var(--ink-2); }
 .hero .actions { margin-top: 22px; }
 .stage3d { position: relative; height: 300px; display: grid; place-items: center; perspective: 850px; cursor: pointer; outline-offset: 6px; }
 .float { position: relative; left: -24px; top: 0; width: min(370px, 78%); aspect-ratio: 8 / 5; transform-style: preserve-3d; animation: bob 7s ease-in-out infinite; }
 @keyframes bob { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
 .deck { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(22deg + var(--rx, 0deg))) rotateY(calc(-28deg + var(--ry, 0deg))) rotateZ(-4deg); transition: transform .4s ease-out; }
-.ix { position: absolute; inset: 0; border-radius: 6px; background: color-mix(in srgb, var(--paper-card) 94%, var(--ink)); border: 1px solid var(--line-2); transform-style: preserve-3d; transform: translate3d(calc(var(--i) * 12px), calc(var(--i) * 14px), calc(var(--i) * -30px)) rotateZ(calc(var(--i) * 3deg)); }
-.ix::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: -1px; height: 4px; background: var(--line-2); transform-origin: bottom; transform: rotateX(-90deg); }
-.ix-top { display: flex; flex-direction: column; padding: 14px 18px 16px; background: var(--paper-card); box-shadow: 0 1px 0 var(--hi) inset; }
+.ix { position: absolute; inset: 0; border-radius: 7px; background: var(--c, var(--card-2)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); transform-style: preserve-3d; transform: translate3d(calc(var(--i) * 12px), calc(var(--i) * 14px), calc(var(--i) * -30px)) rotateZ(calc(var(--i) * 3deg)); }
+.ix::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 4px; background: color-mix(in srgb, var(--c, var(--card-c)) 62%, var(--card-edge)); transform-origin: bottom; transform: rotateX(-90deg); }
+.ix-top { --c: var(--card-c); display: flex; flex-direction: column; padding: 14px 18px 16px; }
 .ix-top::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(55% 60% at var(--gx, 28%) var(--gy, 18%), var(--glare), transparent 70%); pointer-events: none; }
-.ix-tab { position: absolute; top: -26px; right: 24px; display: grid; place-items: center; height: 26px; padding: 0 12px; border-radius: 6px 6px 0 0; background: var(--tab); color: var(--blue-ink); font-size: 15px; font-weight: 700; }
+.ix-tab { position: absolute; top: -26px; right: 24px; display: grid; place-items: center; height: 26px; padding: 0 12px; border-radius: 6px 6px 0 0; background: var(--tab); color: var(--tab-ink); box-shadow: 0 -1px 3px var(--card-glow-2); font-size: 15px; font-weight: 700; }
 .ix-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid var(--rule-red); font-size: 14px; font-weight: 600; color: var(--ink-3); }
 .ix-word { font-family: var(--serif); font-size: clamp(34px, 3.6vw, 46px); font-weight: 700; color: var(--ink); letter-spacing: -.01em; line-height: 1.05; }
 .ix-ipa { margin-top: 4px; font-size: 16px; color: var(--ink-2); }
 .ix-ipa em { font-family: var(--serif); }
 .ix-lines { flex: 1; margin-top: 12px; background: repeating-linear-gradient(to bottom, transparent 0 15px, var(--rule-blue) 15px 16px); }
-.ground { position: absolute; left: 21%; right: 21%; bottom: 4px; height: 28px; border-radius: 50%; background: radial-gradient(closest-side, var(--shade-2), transparent); animation: ground 7s ease-in-out infinite; }
+.ground { position: absolute; left: 19%; right: 23%; bottom: 2px; height: 30px; border-radius: 50%; background: radial-gradient(closest-side, var(--card-glow), transparent); animation: ground 7s ease-in-out infinite; }
 @keyframes ground { 0%, 100% { transform: scaleX(.9); opacity: .65; } 50% { transform: scaleX(1.04); opacity: 1; } }
 
 /* A panel you can pick up: it leans toward the pointer and catches the light. */
@@ -569,6 +574,29 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 .tilt-card:hover::after { opacity: 1; }
 .index { background: var(--paper-card); }
 .index .panel-head { padding-bottom: 12px; margin: 0 20px; padding-left: 0; padding-right: 0; border-bottom: 2px solid var(--rule-red); }
+
+/* Blue card stock. Everything printed on a blue card re-maps to white ink,
+   so tags, level signals, rules and buttons adapt without their own rules. */
+.blue-card {
+  --ink: #ffffff; --ink-2: #dce4ff; --ink-3: #b3c1f4;
+  --line: rgba(255, 255, 255, .2); --line-2: rgba(255, 255, 255, .36);
+  --panel: transparent; --sunk: rgba(255, 255, 255, .13); --hover: rgba(255, 255, 255, .18);
+  --blue: #ffffff; --blue-ink: #ffffff; --blue-tint: rgba(255, 255, 255, .14);
+  --amber: #ffffff; --amber-tint: rgba(255, 255, 255, .14);
+  --green: #ffffff; --green-tint: rgba(255, 255, 255, .14);
+  --rule-red: rgba(255, 176, 160, .85); --rule-blue: rgba(255, 255, 255, .12);
+  --glare: rgba(255, 255, 255, .2);
+  color: var(--ink);
+  background: linear-gradient(155deg, var(--card-a), var(--card-b) 55%, var(--card-c)) border-box;
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 1px 2px var(--card-glow-2), 0 26px 48px -26px var(--card-glow);
+}
+.blue-card ::selection { background: rgba(255, 255, 255, .3); color: #fff; }
+.blue-card.tilt-card:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 2px 4px var(--card-glow-2), 0 30px 56px -24px var(--card-glow); }
+.blue-card .btn-secondary { background: #ffffff; color: var(--tab-ink); border-color: transparent; box-shadow: 0 2px 0 var(--card-edge); }
+.blue-card .btn-secondary:hover { background: #eef1fc; }
+.blue-card .speak:hover { background: rgba(255, 255, 255, .14); }
+.face.blue-card { border: 1px solid transparent; }
 
 /* Achievements are rubber stamps: two rings, the date set round the edge,
    a little uneven where the ink missed. Each sits at its own angle and
@@ -589,7 +617,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
 .s-none b { color: var(--ink-2); }
 
 /* A note in pen beside the deck. */
-.hand-note { position: absolute; left: -19%; bottom: 22px; display: flex; align-items: flex-end; gap: 2px; font-family: var(--hand); font-size: 28px; font-weight: 600; line-height: 1; color: var(--cover-ink); transform: rotate(-7deg); pointer-events: none; }
+.hand-note { position: absolute; left: -19%; bottom: 22px; display: flex; align-items: flex-end; gap: 2px; font-family: var(--hand); font-size: 28px; font-weight: 600; line-height: 1; color: var(--blue); transform: rotate(-7deg); pointer-events: none; }
 .hand-note svg { width: 46px; height: 38px; margin-bottom: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ── phone ─────────────────────────────────────────────────────────────── */
@@ -627,6 +655,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   .more:not([hidden]) { position: fixed; right: 12px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); z-index: 31; display: flex; flex-direction: column; min-width: 200px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 12px 32px var(--shade-2); }
   .more a { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px; border-radius: 8px; font-size: 16px; font-weight: 500; text-decoration: none; }
   .more a:hover { background: var(--hover); }
+  .hand-note { display: none; }
 }
 @media (max-width: 640px) {
   .grid-three, .learn .side-stack { grid-template-columns: minmax(0, 1fr); }
@@ -635,6 +664,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
   .act-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .face, .done-card { min-height: 400px; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .hero::before { inset: 52% 0 0 0; -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%); mask-image: linear-gradient(180deg, transparent, #000 30%); }
   .stage3d { height: 230px; }
   .float { left: -16px; top: -10px; width: min(260px, 72%); }
   .ix-word { font-size: 34px; }
@@ -772,10 +802,10 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
           <div class="stage3d" data-tilt="9" data-tilt-target=".deck" data-go="learn" role="button" tabindex="0" aria-label="Start review: 12 cards due, ephemeral first">
             <div class="float">
               <div class="deck">
-                <div class="ix" style="--i: 3"></div>
-                <div class="ix" style="--i: 2"></div>
-                <div class="ix" style="--i: 1"></div>
-                <div class="ix ix-top" style="--i: 0">
+                <div class="ix" style="--i: 3; --c: var(--card-4)"></div>
+                <div class="ix" style="--i: 2; --c: var(--card-3)"></div>
+                <div class="ix" style="--i: 1; --c: var(--card-2)"></div>
+                <div class="ix ix-top blue-card" style="--i: 0">
                   <span class="ix-tab">12 due</span>
                   <div class="ix-head"><span>Up first</span><i data-lv="C1"></i></div>
                   <b class="ix-word">ephemeral</b>
@@ -834,7 +864,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
         </div>
 
         <div class="grid-three">
-          <section class="panel index tilt-card" data-tilt="5">
+          <section class="panel index blue-card tilt-card" data-tilt="5">
             <div class="panel-head"><div><h3>Word of the day</h3><p>From the Elite module</p></div><i data-lv="C2"></i></div>
             <div class="panel-body entry">
               <h4>equanimity</h4>
@@ -883,7 +913,7 @@ tr.group td span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
             <div class="flip-wrap" id="card" data-tilt="3" data-tilt-target="#flipTilt">
               <div class="flip-tilt" id="flipTilt">
                 <div class="flip" id="flip" data-side="front">
-                  <article class="face face-front" id="faceFront" tabindex="0" aria-label="Flashcard. Select it, or press Space, to turn it over.">
+                  <article class="face face-front blue-card" id="faceFront" tabindex="0" aria-label="Flashcard. Select it, or press Space, to turn it over.">
                     <div class="card-meta"><span class="tag" data-k="state">Learning</span><span class="tag" data-k="src">IELTS, set 7</span><span data-k="lv"></span></div>
                     <div class="front-main">
                       <h2 class="headword" data-k="term">ephemeral</h2>

@@ -17,7 +17,8 @@ Edit margin-body.html and rebuild the standalone from it, or the two drift:
   PY
 
 Earlier directions are in git history: Frost at 1a3f1f6, Voltage at
-6e2ce9b, Prism at b1e7a50, Folio at 575fcae and Folio with 3D at be972da.
+6e2ce9b, Prism at b1e7a50, Folio at 575fcae, Folio with 3D at be972da and
+Margin with a blue cover band behind the deck at b6c1732.
 
 
 THE IDEA
@@ -39,16 +40,26 @@ THE IDEA
 
 COLOUR
 
-  White paper, ink #161a22 and cool greys. Ballpoint blue (#2340b5) does the
-  work: the cover band on the overview that today's cards sit on, buttons,
-  chart marks, links, the pale blue marker behind the current page, and
-  every handwritten note. Red only for Again and slipping words, green only
-  for done, orange for words still being learned. There is no yellow
-  anywhere. Index cards are white stock with a red rule under the head and
-  faint blue lines, as real ones are.
+  The page stays white paper, ink #161a22 and cool greys. The blue lives
+  on the cards, not behind them. The overview hero is a quiet desk (#f5f7fb)
+  with a dot grid fading in behind today's deck, and the deck itself is cut
+  from blue stock: the top card a soft gradient (#3a5ad8 to #1c3598), the
+  cards behind it paler each step back. The flashcard front and the word of
+  the day are the same blue card; turning the flashcard over shows its pale
+  reverse (#f6f8ff), where the long reading is.
 
-  Dark is the same notebook at night: cool near-black, the cover band a
-  deep navy, the cards dark stock with the same red rule.
+  One class, .blue-card, does this. It re-maps the ink, line, tint and rule
+  tokens to white inside the card, so tags, level signals, the speak button,
+  rules and buttons printed on it adapt without rules of their own.
+
+  The same ballpoint blue (#2340b5) still marks buttons, chart marks, links,
+  the marker behind the current page and every handwritten note. Red only
+  for Again and slipping words, green only for done, orange for words still
+  being learned. There is no yellow anywhere.
+
+  Dark is the same notebook at night: cool near-black desk and page, the
+  cards a deeper blue that fades darker toward the back of the pile, and the
+  reverse of the flashcard a dark navy.
 
 
 THEMES
@@ -72,11 +83,11 @@ TYPE AND IPA
 
 WHAT IS IN IT
 
-  Overview (a blue cover band with a 3D deck of index cards that leans
+  Overview (a dotted desk with a 3D deck of blue index cards that leans
   toward the pointer, ephemeral on the top card; a figures row; a flat chart of reviews done and due;
-  today's session; word of the day as an index card; words by level; a
-  signed Gemini suggestion), Learn (an index card that flips over, with the
-  memory aid in pen, starting with ephemeral; grade keys; Next word and Undo; a pen tick and
+  today's session; word of the day as a blue card; words by level; a
+  signed Gemini suggestion), Learn (a blue card that flips over to its pale
+  reverse, with the memory aid in pen, starting with ephemeral; grade keys; Next word and Undo; a pen tick and
   confetti at the end of a round; keys Space, 1 to 4, U), Modules (all
   fourteen real modules), Test (five real formats and a live quiz; keys A
   to D), Ask a tutor, Progress, My words, Profile (achievements as rubber
